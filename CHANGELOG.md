@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — 2026-12-22
+
+- Carry quotation/bracket scope across punctuation and line breaks to avoid false grammar frames in quoted fragments; hard stop on exhausted search. Reviewed alternative polite copulas and locative topics. Add 216 deterministic quotation/span regressions. [Audit](docs/AUDIT-0.9.1.md).
+
 ## 0.9.0 — 2026-12-22
 
 - Add opt-in conservative N5 whole-clause grammar frame analysis, exact original spans and role labels, 11 frame types, explicit abstention, 4,000 UTF-16 boundary and JSON schema. Existing lexical, reader, handoff and native pack contracts unchanged. [Audit](docs/AUDIT-0.9.0.md).

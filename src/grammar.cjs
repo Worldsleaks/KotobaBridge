@@ -15,13 +15,13 @@ const noun=c=>c.inflection==='dictionary'&&c.posTags.includes('noun');
 const polite=c=>['polite-nonpast','polite-negative','polite-past','polite-past-negative'].includes(c.inflection);
 const slot=(role,accept)=>({role,accept});
 const literal=(role,...forms)=>({role,forms});
-const topic=slot('topic-nominal',nominal),nounSlot=slot('noun',noun),
+const topic=slot('topic-nominal',c=>nominal(c)||(locations.has(c.id)&&c.id!=='kb.lex.doko'&&c.inflection==='dictionary')),nounSlot=slot('noun',noun),
   topicParticle=literal('topic-particle','は','も'),
   place=slot('place',c=>noun(c)&&places.has(c.id)),
   moving=slot('motion-verb',c=>polite(c)&&motion.has(c.id)),
   action=slot('transitive-verb',c=>polite(c)&&transitive.has(c.id)),
   object=slot('object-nominal',noun),
-  copula=literal('copula','です','じゃないです','ではありません','でした','ではありませんでした'),
+  copula=literal('copula','です','じゃないです','ではないです','じゃありません','ではありません','でした','じゃなかったです','ではなかったです','じゃありませんでした','ではありませんでした'),
   question=literal('question-particle','か');
 const templates=[
  ['identity',[topic,topicParticle,slot('predicate-noun',noun),copula]],
@@ -61,21 +61,21 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
    // Only sentence boundaries; quotations, comma clauses, emoji, unknown
    // slot words and unexplained trailing text cannot be silently skipped.
    const white=/[ \t\u3000]/u,trim=(i,end)=>{while(i<end&&white.test(text[i]))i++;return i;};
-   function clause(start,end){
+   function clause(start,end,blocked){
      start=trim(start,end);while(end>start&&white.test(text[end-1]))end--;
      if(start===end)return;
      // Bound pathological ambiguous/path search and exceptionally long clauses.
-     if(end-start>160){sentences.push({span:span(start,end),status:'unrecognized',frame:null});return;}
+     if(blocked||end-start>160){sentences.push({span:span(start,end),status:'unrecognized',frame:null});return;}
      const found=new Map();let visited=0,exhausted=false;
      for(const [id,parts] of patterns){
        function walk(n,i,roles){
-         if(++visited>4096){exhausted=true;return;}
+         if(exhausted||++visited>4096){exhausted=true;return;}
          if(n===parts.length){
            if(i===end){const frame={id,roles};found.set(JSON.stringify(frame),frame);}return;
          }
          i=trim(i,end);const p=parts[n];const choices=p.forms?p.forms.filter(f=>text.startsWith(f,i)).map(f=>i+f.length):
            (starts.get(i)??[]).filter(m=>p.accept(m.c)).map(m=>m.end);
-         for(const stop of new Set(choices))if(stop<=end&&stop>i)walk(n+1,stop,[...roles,{role:p.role==='topic-particle'&&text.slice(i,stop)==='も'?'additive-particle':p.role,surface:text.slice(i,stop),span:span(i,stop)}]);
+         for(const stop of new Set(choices))if(!exhausted&&stop<=end&&stop>i)walk(n+1,stop,[...roles,{role:p.role==='topic-particle'&&text.slice(i,stop)==='も'?'additive-particle':p.role,surface:text.slice(i,stop),span:span(i,stop)}]);
        }
        walk(0,start,[]);
        if(exhausted)break;
@@ -83,9 +83,23 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
      const single=!exhausted&&found.size===1;
      sentences.push({span:span(start,end),status:single?'matched':found.size>1||exhausted?'ambiguous':'unrecognized',frame:single?[...found.values()][0]:null});
    }
-   let start=0;
-   for(let i=0;i<text.length;i++)if('。！？!?\r\n'.includes(text[i])){clause(start,i);start=i+1;}
-   clause(start,text.length);
+   // A punctuation/newline inside a quote or bracket does not establish a
+   // safe independent clause. Carry scope across all boundaries, even when
+   // the opening and closing delimiters are in other sentences.
+   const pairs=new Map([['「','」'],['『','』'],['“','”'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],['[',']'],['{','}']]);
+   const closers=new Set(pairs.values()),scope=[];
+   let start=0,blocked=false;
+   for(let i=0;i<text.length;i++){
+     const ch=text[i];
+     if(ch==='"'){blocked=true;if(scope.at(-1)==='"')scope.pop();else scope.push('"');}
+     else if(pairs.has(ch)){blocked=true;scope.push(pairs.get(ch));}
+     else if(closers.has(ch)){blocked=true;if(scope.at(-1)===ch)scope.pop();}
+     if(scope.length)blocked=true;
+     if('。！？!?\r\n'.includes(ch)){
+       clause(start,i,blocked);start=i+1;blocked=scope.length>0;
+     }
+   }
+   clause(start,text.length,blocked);
    return {schemaVersion:GRAMMAR_SCHEMA_VERSION,engineVersion:version,sourceText:text,sentences,
      limitations:['Conservative complete-clause templates using exact authored lexical slots; not a full syntactic or semantic parse.',
        'Unrecognized or ambiguous clauses do not imply incorrect Japanese or learner difficulty.',

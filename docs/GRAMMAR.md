@@ -35,3 +35,17 @@ arbitrary proper names, question particles other than か, and many valid
 Japanese clauses are intentionally beyond the initial templates. No grammar
 frame automatically creates a context request, selection, learning credit or
 new course mapping. Local source text and offsets must not be sent as progress.
+
+
+## 0.9.1 review
+
+The parser carries Japanese/ASCII quotation and bracket scope over
+sentence punctuation and line breaks. It deliberately abstains from
+any clause containing or inside delimiters; a separately delimited
+sentence after balanced scope can be matched again. Malformed/unclosed
+scope is handled conservatively. This is a safe limitation, not semantic
+analysis of quoted content. Reviewed alternatives include じゃありません,
+ではないです, じゃなかったです, ではなかったです and
+じゃありませんでした; locative demonstratives can be topics
+(ここは学校です), not arbitrary objects. Existing course links and
+portable handoff mapping remain unchanged.

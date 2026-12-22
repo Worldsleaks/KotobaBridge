@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.9.0**
+**Japanese text analysis for immersive learning · v0.9.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.9.1 — Grammar regression and scope hardening
+
+Quoted/bracketed fragments now abstain across sentence and newline boundaries. Reviewed alternate polite copula forms and locative topics are supported without changing the existing mapping. A 216-case generated quotation corpus checks recovery after scope and exact original offsets. [Audit](docs/AUDIT-0.9.1.md).
 
 ## 0.9.0 — Conservative N5 grammar frames
 

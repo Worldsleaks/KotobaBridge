@@ -45,3 +45,36 @@ test('0.9 grammar matches do not create or alter context links or handoff eviden
  assert.deepEqual(kb.contextRequest(t,[]),before);assert.deepEqual(before.conceptIds,[]);
  assert.equal(kb.courseMapping().conceptIds.length,13);
 });
+test('0.9.1 quotation, bracket and malformed scope suppress interior fragments across sentence boundaries',()=>{
+ const bad=['「説明。私は学生です。終わり」','『例。駅はどこですか。』','（例。学校に行きます。補足）',
+  '"example. 学校に行きます。end"','「説明\n私は学生です\n','【例。『説明。駅はどこですか。』終】',
+  '（例。私は学生です。』学校に行きます。','[例。私は学生です。]','「説明。私は学生です。','「文。私は学生です。』'];
+ for(const text of bad)assert.ok(kb.analyzeGrammar(text).sentences.every(r=>r.status==='unrecognized'&&r.frame===null),text);
+ const mixed='「説明。私は学生です。終わり」。駅はどこですか。';
+ assert.deepEqual(kb.analyzeGrammar(mixed).sentences.map(r=>r.status),['unrecognized','unrecognized','unrecognized','matched']);
+});
+test('0.9.1 reviewed Genki-aligned copula alternatives and location topic do not expand mapping',()=>{
+ for(const t of ['私は学生じゃありません。','私は学生ではないです。','私は学生じゃなかったです。',
+  '私は学生ではなかったです。','私は学生じゃありませんでした。','ここは学校です。','そこは病院です。','あそこは駅です。']){
+  const r=kb.analyzeGrammar(t).sentences[0];assert.equal(r.frame?.id,'identity',t);
+  assert.deepEqual(kb.contextRequest(t,[]).conceptIds,[]);
+ }
+ for(const t of ['どこは学校です。','ここを食べます。','ここのでんわです。','私は学生ではありませんじゃないです。']){
+  assert.equal(kb.analyzeGrammar(t).sentences[0].status,'unrecognized',t);
+ }
+});
+test('0.9.1 deterministic quote corpus and span boundaries after supplementary text',()=>{
+ const pairs=[['「','」'],['『','』'],['“','”'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],['[',']'],['{','}'],['"','"']];
+ const phrases=golden.map(x=>x[0]);let n=0;
+ for(const [l,r] of pairs)for(const p of phrases){
+  const text='𠮷。'+l+'例。'+p+'終'+r+'。'+p;
+  const rows=kb.analyzeGrammar(text).sentences;assert.equal(rows.filter(x=>x.status==='matched').length,1,text);
+  const last=rows.at(-1);assert.equal(last.status,'matched');
+  for(const x of last.frame.roles){
+   assert.equal(text.slice(x.span.utf16Start,x.span.utf16End),x.surface);
+   assert.equal([...text].slice(x.span.codePointStart,x.span.codePointEnd).join(''),x.surface);
+  }
+  n++;
+ }
+ assert.equal(n,216);
+});
