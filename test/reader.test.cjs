@@ -72,3 +72,15 @@ test('deterministic mixed Unicode regressions preserve every span and never synt
  for(let i=0;i<120;i++){let s='';for(let j=0;j<i%37;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;s+=parts[seed%parts.length];}for(const furigana of ['off','unambiguous'])validate(s,kb.analyzeReader(s,{furigana}));}
  assert.throws(()=>kb.analyzeReader('水。'.repeat(5000),{furigana:'unambiguous'}),RangeError);
 });
+
+test('deep scan: customized arrays, getters and spoofed byte lengths cannot bypass reader limits',()=>{
+ let invoked=false;const chosen={matchIndex:0,candidateIndex:0};const iterator=[chosen];iterator[Symbol.iterator]=function*(){invoked=true;for(let i=0;i<1000;i++)yield chosen;};
+ const getter=[];Object.defineProperty(getter,'0',{enumerable:true,get(){invoked=true;return chosen;}});
+ const wrapped={...chosen};Object.defineProperty(wrapped,'candidateIndex',{enumerable:true,get(){invoked=true;return 0;}});
+ const opt={};Object.defineProperty(opt,'furigana',{enumerable:true,get(){invoked=true;return 'off';}});
+ const hidden={...chosen};Object.defineProperty(hidden,'source',{value:'private'});
+ for(const selections of [iterator,getter,[wrapped],[hidden],Object.assign([chosen],{source:'private'})])assert.throws(()=>kb.analyzeReader('水',{furigana:'selected',selections}),TypeError);
+ assert.throws(()=>kb.analyzeReader('水',opt),TypeError);assert.equal(invoked,false);
+ const large=new Uint8Array(kb.MAX_UTF16*4+1);Object.defineProperty(large,'byteLength',{value:1});assert.throws(()=>kb.importText(large),RangeError);
+ const spoof=new Uint16Array(1);Object.defineProperty(spoof,Symbol.toStringTag,{value:'Uint8Array'});assert.throws(()=>kb.importText(spoof),TypeError);
+});
