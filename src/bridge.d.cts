@@ -54,11 +54,12 @@ export function importText(input:string|Uint8Array):string;
 export function analyzeReader(input:string|Uint8Array,options?:ReaderOptions):ReaderAnalysis;
 
 export type SubtitleFormat = 'srt'|'vtt';
+export type SubtitleCompatibility = 'strict'|'common';
 export interface SubtitleCue {index:number;identifier:string|null;startMs:number;endMs:number;text:string;span:Span;}
 export interface SubtitleTrack {schemaVersion:'1.0.0';format:SubtitleFormat;sourceLengthUtf16:number;sourceLengthCodePoints:number;ignoredNotes:number;cues:SubtitleCue[];limitations:string[];}
 export interface SubtitleCueAnalysis {schemaVersion:'1.0.0';format:SubtitleFormat;cue:SubtitleCue;analysis:ReaderAnalysis;}
 export const SUBTITLE_SCHEMA_VERSION:'1.0.0';
 export const SUBTITLE_LIMITS:Readonly<{utf16:number;lines:number;cues:number;cueUtf16:number;identifierUtf16:number;timeMs:number}>;
-export function importSubtitles(input:string|Uint8Array,options:{format:SubtitleFormat}):SubtitleTrack;
-export function analyzeSubtitleCue(input:string|Uint8Array,options:{format:SubtitleFormat;cueIndex:number;readerOptions?:ReaderOptions}):SubtitleCueAnalysis;
-export function subtitleCuesAt(input:string|Uint8Array,options:{format:SubtitleFormat;timeMs:number}):SubtitleCue[];
+export function importSubtitles(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility}):SubtitleTrack;
+export function analyzeSubtitleCue(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility;cueIndex:number;readerOptions?:ReaderOptions}):SubtitleCueAnalysis;
+export function subtitleCuesAt(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility;timeMs:number}):SubtitleCue[];

@@ -75,3 +75,43 @@ test('deep scan: deterministic mixed Unicode tracks preserve spans across hundre
  assert.equal(k.subtitleCuesAt(source,{...V,timeMs:0}).length,limit);
  assert.equal(k.subtitleCuesAt(source,{...V,timeMs:1000}).length,0);
 });
+
+test('0.6.1 common compatibility explicitly accepts increasing SRT counters and retains their exact spelling',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../examples/subtitles-common.srt'),'utf8'),options={format:'srt',compatibility:'common'};
+ assert.throws(()=>k.importSubtitles(source,S));
+ const track=k.importSubtitles(source,options);
+ assert.deepEqual(track.cues.map(c=>c.identifier),['0007','0011','0015']);
+ assert.deepEqual(track.cues.map(c=>c.index),[0,1,2]);
+ assert.equal(k.subtitleCuesAt(source,{...options,timeMs:2500})[0].identifier,'0011');
+ assert.equal(k.analyzeSubtitleCue(source,{...options,cueIndex:2}).cue.text,'ありがとうございます。');
+ for(const counter of ['0000','-1','1.2','0000000001',' 1','1 ','0007','0006']){
+   const bad=source.replace('0011',counter);
+   assert.throws(()=>k.importSubtitles(bad,options));
+ }
+ assert.throws(()=>k.importSubtitles(source,{...options,compatibility:'guess'}),TypeError);
+});
+
+test('0.6.1 common WebVTT validates only bounded positioning settings and preserves cue payloads and spans',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../examples/subtitles-common.vtt'),'utf8'),options={format:'vtt',compatibility:'common'};
+ assert.throws(()=>k.importSubtitles(source,V));
+ const track=k.importSubtitles(source,options);
+ assert.match(track.limitations[0],/ignored on 3 cue/);
+ assert.equal(track.cues.length,3);
+ for(const cue of track.cues){assert.equal(source.slice(cue.span.utf16Start,cue.span.utf16End),cue.text);assert.ok(!cue.text.includes('align:'));}
+ assert.equal(k.subtitleCuesAt(source,{...options,timeMs:2500})[0].index,1);
+ assert.equal(k.analyzeSubtitleCue(source,{...options,cueIndex:2}).analysis.course.analysis.base.sourceText,'ありがとうございます。');
+ for(const setting of ['region:foo','align:wrong','align:center align:left','size:101%','size:100.000001%','size:-1%','size:NaN%','size:0x50%','position:50%,auto','position:50%,center,center','line:2,wrong','line:1000010','vertical:up','style:<x>','line:99.1','foo:bar','position:12.%','size:50% extra','position:20%,line-left\u2028weird']){
+   assert.throws(()=>k.importSubtitles(vtt().replace('00:01.000','00:01.000 '+setting),options),undefined,setting);
+ }
+ assert.throws(()=>k.importSubtitles(srt().replace('00:00:01,000','00:00:01,000 align:center'),{...S,compatibility:'common'}));
+ const long=vtt().replace('00:01.000','00:01.000'+' '.repeat(100000)+'\u2028x');
+ assert.throws(()=>k.importSubtitles(long,options),/timing line exceeds limit/);
+});
+test('0.6.1 CLI common mode requires explicit subtitle format and supports selected cue analysis',()=>{
+ const pathName=path.join(__dirname,'../examples/subtitles-common.vtt'),args=['--file',pathName,'--subtitles','vtt'];
+ assert.equal(cli(...args).status,2);
+ const r=cli(...args,'--subtitle-compat','common','--cue','1');
+ assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).cue.text,'はい、どうぞ。');
+ assert.equal(cli('--text','駅','--subtitle-compat','common').status,2);
+ assert.equal(cli(...args,'--subtitle-compat','guess').status,2);
+});

@@ -184,7 +184,16 @@ test('frozen fixture and base schema compatibility',()=>{
  // A frozen fixture preserves one runtime's boundaries; other ICU builds may differ.
  candidate(current,'行きました','kb.lex.iku','polite-past','いきました');
  candidate(current,'飲まなかった','kb.lex.nomu','plain-past-negative','のまなかった');
- if(JSON.stringify(fixture.base.tokens)===JSON.stringify(current.base.tokens))assert.deepEqual({...fixture,engineVersion:b.VERSION,base:{...fixture.base,engineVersion:b.VERSION}},current);
+ if(JSON.stringify(fixture.base.tokens)===JSON.stringify(current.base.tokens)){
+   // The authored snapshot version advances; historical IDs, forms, spans,
+   // candidates and every other field in the frozen fixture must still match.
+   const expected=structuredClone(fixture),source=b.richLexiconInfo().source;
+   const oldId=expected.sources[0].id;
+   expected.sources[0]={...expected.sources[0],id:source.id,version:source.version};
+   for(const m of expected.matches)for(const c of m.candidates)if(c.sourceId===oldId)c.sourceId=source.id;
+   expected.engineVersion=b.VERSION;expected.base.engineVersion=b.VERSION;
+   assert.deepEqual(expected,current);
+ }
  const schema=JSON.parse(fs.readFileSync(path.join(root,'schemas/rich-analysis-v2.schema.json'),'utf8'));
  const base=JSON.parse(fs.readFileSync(path.join(root,'schemas/analysis-v1.schema.json'),'utf8'));
  delete base.$schema;delete base.title;assert.deepEqual(schema.properties.base,base);

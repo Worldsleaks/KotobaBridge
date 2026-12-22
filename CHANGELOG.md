@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-22
+
+- Opt-in common subtitle compatibility for positive increasing SRT counters and validated, ignored WebVTT positioning settings; strict default preserved.
+- Twelve additional authored sense IDs and selected kana aliases; rich source authored-4, legacy v1 untouched.
+- Hotfix: suppress misleading course hints contained in exact fixed expressions while preserving all lexical candidates. Bound cue timing lines to prevent pathological separator input.
+- Historical rich source ID/version pairs stay schema-valid, as does authored-4; mixed pairs rejected. [Deep scan](docs/AUDIT-0.6.1.md).
+
 ## 0.6.0 — 2026-12-22
 
 - Add strict local SRT/WebVTT plain-text parsing with exact dual spans, overlapping timed cues and selected-cue reader analysis.

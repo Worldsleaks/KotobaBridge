@@ -1,4 +1,4 @@
-# Local subtitle reader (0.6.0)
+# Local subtitle reader (0.6.1)
 
 ```js
 import { importSubtitles, analyzeSubtitleCue, subtitleCuesAt, contextRequest } from '@worldsleaks/kotobabridge';
@@ -46,3 +46,30 @@ are supported only for a selected cue. See the original sample dialogues in
 [examples](../examples). For format reference:
 [Library of Congress SRT description](https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml)
 and [W3C WebVTT specification](https://www.w3.org/TR/webvtt/).
+
+
+## Opt-in common compatibility (0.6.1)
+
+Pass `compatibility: "common"` with the explicit format to any subtitle API,
+or `--subtitle-compat common` to the CLI. The default is still `strict`.
+
+- SRT identifiers may be positive strictly increasing decimal counters of
+  one to nine digits, including leading zeroes; they need not start at one
+  or be consecutive. The original spelling and zero-based cue index are
+  preserved separately.
+- WebVTT accepts at most one each of `vertical`, `line`, `position`, `size`
+  and `align`. Values are validated against a bounded subset of the
+  [WebVTT cue-settings syntax](https://www.w3.org/TR/webvtt/#webvtt-cue-settings).
+  Percentages are 0–100 with up to six decimal places, integer line values
+  up to six digits (optional minus), and the usual explicit alignment
+  suffixes. Unknown, duplicate or region settings are rejected. Settings
+  never affect text, timestamps, reading or output styling; track limitations
+  explicitly report how many cues contained settings. The selected-cue and
+  time APIs remain reading projections, not positioning APIs.
+- Both modes cap a timing line at 512 UTF-16 units; settings text at 256 units.
+  The original payload restrictions, no markup/entity rendering, no
+  unsupported metadata, and UTF-8/track/line/cue bounds remain in force.
+
+Samples are original learning material, not proof of broad real-world
+subtitle compatibility. Styled captions, SSA/ASS, X-TIMESTAMP-MAP,
+legacy encodings and embedded media are out of scope.

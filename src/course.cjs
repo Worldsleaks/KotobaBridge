@@ -3,6 +3,7 @@
 // stable KanaForge curriculum. A link identifies a related lesson, NOT a parse,
 // a selected sense, an exercise answer or evidence of learner proficiency.
 const authored=require('./rich-lexicon.cjs');
+const formulaIds=new Set(authored.formulaIds);
 const {readSelections}=require('./selection.cjs');
 const COURSE_SCHEMA_VERSION='1.0.0', MAPPING_VERSION='1.0.0';
 const verbClasses=new Set(['godan','ichidan','suru','kuru','iku','aru']);
@@ -36,14 +37,23 @@ function conceptsFor(c){
 function createCourseAPI(analyzeRich){
  function analyzeCourse(text,options){
    const analysis=analyzeRich(text,options),links=[];
+   // Only exact authored fixed expressions establish a conservative exclusion
+   // of strictly contained course hints. Keep the rich candidates/spans intact.
+   const ends=new Uint32Array(analysis.base.tokens.length);
+   for(const m of analysis.matches)if(m.candidates.some(c=>c.sourceId==='authored:'+authored.version&&formulaIds.has(c.id)))ends[m.tokenStart]=Math.max(ends[m.tokenStart],m.tokenEnd);
+   let maxEnd=0;
+   for(let i=0;i<ends.length;i++){maxEnd=Math.max(maxEnd,ends[i]);ends[i]=maxEnd;}
    for(const match of analysis.matches)for(const [candidateIndex,candidate] of match.candidates.entries()){
+     if(match.tokenEnd<ends[match.tokenStart]||
+       (match.tokenEnd===ends[match.tokenStart]&&match.tokenStart>0&&ends[match.tokenStart-1]>=match.tokenEnd))continue;
      const conceptIds=conceptsFor(candidate);
      if(conceptIds.length)links.push({matchIndex:match.index,candidateIndex,conceptIds});
    }
    return {schemaVersion:COURSE_SCHEMA_VERSION,mappingVersion:MAPPING_VERSION,analysis,links,
      limitations:['Candidate-level topic associations only; lexical and overlap ambiguity is not resolved.',
       'Unlinked candidates and unmatched text imply no lack of knowledge.',
-      'Links do not record study activity, assess proficiency or modify scheduling.']};
+      'Links do not record study activity, assess proficiency or modify scheduling.',
+      'Course hints inside recognized authored fixed expressions are conservatively suppressed; lexical candidates remain visible.']};
  }
  // The caller must explicitly choose a candidate. Recompute from the original
  // passage instead of trusting arbitrary external concept IDs or copied links.

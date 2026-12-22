@@ -26,16 +26,45 @@ function timestamp(value,format){
  if(ms>LIMIT.timeMs)throw new RangeError('subtitle timestamp exceeds limit');
  return ms;
 }
-function timing(s,format){
- const m=/^([^ \t]+)[ \t]+-->[ \t]+([^ \t]+)[ \t]*$/.exec(s);
- if(!m)throw new TypeError('expected plain subtitle timing line (cue settings unsupported)');
+// Compatibility is opt-in. Accept only known presentation-only settings,
+// validate their values, and never expose them as executable style.
+function percentage(value){
+ return /^[0-9]{1,3}(?:\.[0-9]{1,6})?%$/.test(value)&&Number(value.slice(0,-1))<=100;
+}
+function validateSettings(raw){
+ if(raw.length>256)throw new RangeError('subtitle cue settings exceed limit');
+ const seen=new Set();
+ for(const setting of raw.split(/[ \t]+/)){
+   const match=/^([a-z]+):([^:]+)$/.exec(setting);
+   if(!match||seen.has(match[1]))throw new TypeError('invalid or duplicate WebVTT cue setting');
+   const [,name,value]=match;seen.add(name);
+   const parts=value.split(','),v=parts[0],suffix=parts[1];
+   const optional=(allowed)=>parts.length===1||parts.length===2&&allowed.includes(suffix);
+   const valid=name==='vertical'?['rl','lr'].includes(value):
+     name==='align'?['start','center','end','left','right'].includes(value):
+     name==='size'?percentage(value):
+     name==='position'?(percentage(v)&&optional(['line-left','center','line-right'])):
+     name==='line'?((/^-?[0-9]{1,6}$/.test(v)||percentage(v))&&optional(['start','center','end'])):false;
+   if(!valid)throw new TypeError('unsupported or invalid WebVTT cue setting');
+ }
+}
+function timing(s,format,compatibility){
+ if(s.length>512)throw new RangeError('subtitle timing line exceeds limit');
+ const m=/^([^ \t]+)[ \t]+-->[ \t]+([^ \t]+)(?:[ \t]+(.*?))?[ \t]*$/.exec(s);
+ if(!m)throw new TypeError('expected plain subtitle timing line');
+ const settings=m[3];
+ if(settings){
+   if(format!=='vtt'||compatibility!=='common')throw new TypeError('cue settings unsupported in strict mode');
+   validateSettings(settings);
+ }
  const start=timestamp(m[1],format),end=timestamp(m[2],format);
  if(end<=start)throw new RangeError('subtitle end must follow start');
- return [start,end];
+ return [start,end,Boolean(settings)];
 }
 function createSubtitleAPI(analyzeReader,wellFormed){
  function importSubtitles(input,options){
-   const {format}=ownData(options,['format']);
+   const {format,compatibility='strict'}=ownData(options,['format','compatibility']);
+   if(!['strict','common'].includes(compatibility))throw new TypeError('subtitle compatibility must be strict or common');
    if(format!=='srt'&&format!=='vtt')throw new TypeError('subtitle format must be srt or vtt');
    const source=strictText(input,LIMIT.utf16,wellFormed);
    const withoutBOM=source.replace(/^\uFEFF/,'');
@@ -43,7 +72,7 @@ function createSubtitleAPI(analyzeReader,wellFormed){
    const lines=scanLines(source);
    // Remove leading BOM only from header/index parsing, never from source offsets.
    lines[0].value=lines[0].value.replace(/^\uFEFF/,'');
-   let i=0,prior=-1,ignoredNotes=0;
+   let i=0,prior=-1,ignoredNotes=0,priorCounter=0,settingsCues=0;
    if(format==='vtt'){
      if(!/^WEBVTT(?:[ \t][^\r\n]*)?$/.test(lines[0].value)||lines[0].value.includes('-->')||!lines[1]||!BLANK.test(lines[1].value))throw new TypeError('expected WEBVTT header followed by blank line (header metadata unsupported)');
      i=2;
@@ -60,14 +89,21 @@ function createSubtitleAPI(analyzeReader,wellFormed){
      if(cues.length>=LIMIT.cues)throw new RangeError('subtitle cue limit exceeded');
      let identifier=null,t=first;
      if(format==='srt'){
-       if(head!==String(cues.length+1))throw new TypeError('SRT requires consecutive counters starting at 1');
+       if(compatibility==='strict'){
+         if(head!==String(cues.length+1))throw new TypeError('SRT requires consecutive counters starting at 1');
+       }else{
+         // Keep original identifier spelling; compare normalized numeric value.
+         if(!/^[0-9]{1,9}$/.test(head)||Number(head)<=priorCounter)throw new TypeError('SRT requires positive increasing counters');
+         priorCounter=Number(head);
+       }
        identifier=head;t++;
      }else if(!head.includes('-->')){
        if(head.length>LIMIT.identifierUtf16||ids.has(head)||/[<>]/.test(head))throw new TypeError('invalid or duplicate WEBVTT cue identifier');
        identifier=head;t++;
      }
      if(t+1>=end)throw new TypeError('missing subtitle timing or text');
-     const [startMs,endMs]=timing(lines[t].value,format);
+     const [startMs,endMs,hasSettings]=timing(lines[t].value,format,compatibility);
+     if(hasSettings)settingsCues++;
      if(startMs<prior)throw new RangeError('subtitle start times must be nondecreasing');
      prior=startMs;
      const a=lines[t+1],b=lines[end-1];
@@ -79,19 +115,19 @@ function createSubtitleAPI(analyzeReader,wellFormed){
      cues.push({index:cues.length,identifier,startMs,endMs,text,span:{utf16Start:a.start,utf16End:b.end,codePointStart:a.cp,codePointEnd:b.cpEnd}});
    }
    if(!cues.length)throw new TypeError('subtitle track contains no cues');
-   return {schemaVersion:SUBTITLE_SCHEMA_VERSION,format,sourceLengthUtf16:source.length,sourceLengthCodePoints:[...source].length,ignoredNotes,cues,limitations:['Strict plain-text subset; no styling, entities, cue settings, regions, media playback or encoding guesses.','Timings are milliseconds, overlapping cues are preserved in source order. Spans refer to the unmodified decoded input.']};
+   return {schemaVersion:SUBTITLE_SCHEMA_VERSION,format,sourceLengthUtf16:source.length,sourceLengthCodePoints:[...source].length,ignoredNotes,cues,limitations:[compatibility==='strict'?'Strict plain-text subset; no styling, entities, cue settings, regions, media playback or encoding guesses.':'Common plain-text subset; positive increasing SRT counters allowed. Validated WebVTT positioning settings ignored on '+settingsCues+' cue(s); no styling, entities, regions, media playback or encoding guesses.','Timings are milliseconds, overlapping cues are preserved in source order. Spans refer to the unmodified decoded input.']};
  }
  function analyzeSubtitleCue(input,options){
-   const {format,cueIndex,readerOptions}=ownData(options,['format','cueIndex','readerOptions']);
+   const {format,cueIndex,readerOptions,compatibility}=ownData(options,['format','cueIndex','readerOptions','compatibility']);
    if(!Number.isSafeInteger(cueIndex)||cueIndex<0||cueIndex>=LIMIT.cues)throw new RangeError('invalid subtitle cue index');
-   const track=importSubtitles(input,{format}),cue=track.cues[cueIndex];
+   const track=importSubtitles(input,{format,compatibility}),cue=track.cues[cueIndex];
    if(!cue)throw new RangeError('subtitle cue index outside track');
    return {schemaVersion:SUBTITLE_SCHEMA_VERSION,format,cue,analysis:analyzeReader(cue.text,readerOptions)};
  }
  function subtitleCuesAt(input,options){
-   const {format,timeMs}=ownData(options,['format','timeMs']);
+   const {format,timeMs,compatibility}=ownData(options,['format','timeMs','compatibility']);
    if(!Number.isSafeInteger(timeMs)||timeMs<0||timeMs>LIMIT.timeMs)throw new RangeError('invalid subtitle time');
-   return importSubtitles(input,{format}).cues.filter(c=>c.startMs<=timeMs&&timeMs<c.endMs);
+   return importSubtitles(input,{format,compatibility}).cues.filter(c=>c.startMs<=timeMs&&timeMs<c.endMs);
  }
  return {SUBTITLE_SCHEMA_VERSION,SUBTITLE_LIMITS,importSubtitles,analyzeSubtitleCue,subtitleCuesAt};
 }

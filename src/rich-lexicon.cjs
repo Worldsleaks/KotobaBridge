@@ -127,4 +127,30 @@ for(const e of seed.entries){
 for(const [id,form,reading,glossEs] of nouns)add({id:'kb.lex.'+id,form,reading,pos:'noun',glossEs});
 for(const [id,form,reading,cls,glossEs] of verbs)add({id:'kb.lex.'+id,form,reading,pos:'verb',glossEs,cls},true);
 for(const [id,form,reading,cls,glossEs] of adjectives)add({id:'kb.lex.'+id,form,reading,pos:cls==='none'?'na-adjective':'i-adjective',glossEs,cls},true);
-module.exports={version:'authored-3',entries:Object.freeze(entries.map(Object.freeze))};
+// Fixed everyday formulae. Their component-like submatches remain visible,
+// but must not generate unsolicited grammatical practice for the interior.
+const formulae=[
+ ['sumimasen','すみません','すみません','disculpe; perdón; en ocasiones agradecimiento cortés'],
+ ['arigatou-gozaimasu','ありがとうございます','ありがとうございます','muchas gracias (registro cortés)'],
+ ['ohayou-gozaimasu','おはようございます','おはようございます','buenos días (registro cortés)'],
+ ['douzo','どうぞ','どうぞ','adelante; aquí tiene; por favor, según la situación'],
+ ['hai','はい','はい','sí; señal de atención o recepción de lo dicho'],
+ ['iie','いいえ','いいえ','no; respuesta negativa o rechazo de lo dicho'],
+ ['kudasai','ください','ください','por favor; pide un objeto o, tras forma て, una acción'],
+ ['onegaishimasu','お願いします','おねがいします','por favor; petición cortés'],
+ ['ittekimasu','いってきます','いってきます','me voy y vuelvo (despedida al salir de casa)'],
+ ['tadaima','ただいま','ただいま','ya estoy en casa (saludo al regresar)']
+];
+for(const [id,form,reading,glossEs] of formulae)add({id:'kb.lex.'+id,form,reading,pos:'expression',glossEs},true);
+for(const [id,form,reading,glossEs] of [
+ ['toshokan','図書館','としょかん','biblioteca'],
+ ['ongaku','音楽','おんがく','música']
+])add({id:'kb.lex.'+id,form,reading,pos:'noun',glossEs},true);
+// Selected beginner-script aliases, appended rather than altering earlier rows.
+for(const id of ['eki','gakkou','ocha','ima','hon','gohan']){
+ const e=entries.find(x=>x.id==='kb.lex.'+id&&x.pos==='noun');
+ if(e&&e.form!==e.reading&&!entries.some(x=>x.id===e.id&&x.form===e.reading))
+   entries.push({...e,form:e.reading});
+}
+module.exports={version:'authored-4',entries:Object.freeze(entries.map(Object.freeze)),
+ formulaIds:Object.freeze(formulae.map(([id])=>'kb.lex.'+id))};

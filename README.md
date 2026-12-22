@@ -4,15 +4,33 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.6.0**
+**Japanese text analysis for immersive learning · v0.6.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.6.1 — Subtitle compatibility and everyday expressions
+
+- Optional `common` subtitle mode supports positive increasing (including
+  zero-padded) SRT counters and validated WebVTT positioning settings. The
+  default strict subset stays unchanged; positioning is not rendered.
+- 12 new authored sense IDs covering everyday formulae and two vocabulary
+  items, plus selected kana aliases. 286 form records, 197 IDs, 1,119 lookup
+  forms and 1,174 candidates. No change to frozen v1.
+- Course hints inside recognized fixed expressions are suppressed to avoid
+  misleading grammar practice (e.g. います inside ありがとうございます).
+  All rich matches remain visible; no automatic sense resolution.
+
+```bash
+node cli.cjs --subtitles vtt --subtitle-compat common --file examples/subtitles-common.vtt --cue 0
+```
+
+[Deep scan](docs/AUDIT-0.6.1.md) · [Subtitle API](docs/SUBTITLES.md)
 
 ## 0.6.0 — Subtitle reading
 

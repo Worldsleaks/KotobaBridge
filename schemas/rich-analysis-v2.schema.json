@@ -294,7 +294,8 @@
               "id": {
                 "enum": [
                   "authored:authored-2",
-                  "authored:authored-3"
+                  "authored:authored-3",
+                  "authored:authored-4"
                 ]
               },
               "name": {
@@ -304,7 +305,8 @@
               "version": {
                 "enum": [
                   "authored-2",
-                  "authored-3"
+                  "authored-3",
+                  "authored-4"
                 ]
               },
               "license": {
@@ -337,6 +339,16 @@
                   },
                   "version": {
                     "const": "authored-3"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "authored:authored-4"
+                  },
+                  "version": {
+                    "const": "authored-4"
                   }
                 }
               }

@@ -1,0 +1,13 @@
+WEBVTT
+
+cue-a
+00:00.000 --> 00:02.500 line:90%,end position:50%,center size:80% align:center
+すみません。お茶をください。
+
+cue-b
+00:02.500 --> 00:04.000 vertical:rl line:-1
+はい、どうぞ。
+
+cue-c
+00:04.000 --> 00:06.000 align:start
+ありがとうございます。

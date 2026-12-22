@@ -10,6 +10,7 @@
 | 0.5.1 (complete, limited) | Linguistic and reader quality | Targeted sourced reading fixes, independent paradigm vectors, selection hardening; real dictionary sample, independent human review and reader accessibility validation remain open |
 | 0.5.2 (selected-data quality) | Pinned Spanish dictionary smoke | Verify selected real-data restriction/reading pairs and runtime pack data integrity; full import, contextual parsing and human review remain outside scope |
 | 0.6.0 (complete, limited) | Subtitle import | Strict plain-text SRT/WebVTT, time-aligned cues, local reader analysis and explicit context requests; native UI, styling and playback deferred |
+| 0.6.1 (complete, limited) | Subtitle quality | Optional bounded common input syntax, fixed formulae and conservative course links; full corpus/UI testing still pending |
 | 0.7.0 | Immersive content | Godot build-time JSON packs, optional in-game contextual help, offline game-native validation |
 | 1.0.0 | Consolidation | Documented licensing, external linguistic review, stable interop, measured coverage and platform tests |
 

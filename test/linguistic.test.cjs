@@ -13,7 +13,7 @@ test('authored readings are atomic, classified and distinct',()=>{
   assert.ok(!seen.has(key),key);seen.add(key);
   if(e.cls!=='none')for(const v of generate(e.form,e.reading,e.cls))assert.match(v.reading,kana);
  }
- assert.equal(new Set(entries.map(e=>e.id)).size,185);
+ assert.equal(new Set(entries.map(e=>e.id)).size,197);
 });
 test('alternate readings retain one sense ID, no automatic ruby, explicit ruby works',()=>{
  for(const [surface,id,readings] of [['何','nani',['なに','なん']],['日本','nihon',['にほん','にっぽん']]]){
@@ -70,4 +70,27 @@ test('course context rejects accessor, iterator, sparse and oversized input with
  const field={matchIndex:0};Object.defineProperty(field,'candidateIndex',{enumerable:true,get(){called=true;return 0;}});
  for(const input of [custom,getter,[field],Array(1),Array(13).fill(p),[Object.assign(Object.create({}),p)]])assert.throws(()=>kb.contextRequest(text,input),TypeError);
  assert.equal(called,false);
+});
+
+test('0.6.1 independently authored formulae and beginner noun aliases match exact spans',()=>{
+ const vectors=[
+ ['すみません','sumimasen'],['ありがとうございます','arigatou-gozaimasu'],['おはようございます','ohayou-gozaimasu'],
+ ['どうぞ','douzo'],['はい','hai'],['いいえ','iie'],['ください','kudasai'],['お願いします','onegaishimasu'],['おねがいします','onegaishimasu'],['いってきます','ittekimasu'],['ただいま','tadaima'],
+ ['駅','eki'],['えき','eki'],['学校','gakkou'],['がっこう','gakkou'],['おちゃ','ocha'],['図書館','toshokan'],['としょかん','toshokan'],['おんがく','ongaku'],['いま','ima']
+ ];
+ for(const [text,id] of vectors){
+  const r=kb.analyzeRich('🍵'+text+'。'),m=r.matches.find(x=>x.surface===text);
+  assert.ok(m?.candidates.some(c=>c.id==='kb.lex.'+id),text);assert.equal(m.span.utf16Start,2);assert.equal(m.span.codePointStart,1);
+ }
+ const info=kb.richLexiconInfo();assert.deepEqual([info.entries,info.senseIds,info.lookupForms,info.indexedCandidates],[286,197,1119,1174]);
+ assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(entries.slice(0,265))).digest('hex'),'c910435541d4a3d38d2c800b28f6621593ca09fd697ecb3ff197fa93b988aaaa');
+});
+test('deep scan: do not propose grammar for a submatch inside a fixed formula; preserve genuine neighbouring associations',()=>{
+ for(const [formula,falseSurface] of [['ありがとうございます','います'],['おはようございます','います'],['お願いします','します']]){
+  const sentence='ここにいます。'+formula+'。学校に行きます。',r=kb.analyzeCourse(sentence);
+  const fixed=r.analysis.matches.find(m=>m.surface===formula),inside=r.analysis.matches.find(m=>m.surface===falseSurface&&m.span.utf16Start>=fixed.span.utf16Start);
+  assert.ok(fixed&&inside);assert.ok(inside.candidates.length);assert.equal(inside.overlapsOtherMatches,true);
+  assert.ok(!r.links.some(l=>l.matchIndex===inside.index));assert.throws(()=>kb.contextRequest(sentence,[{matchIndex:inside.index,candidateIndex:0}]),/no authored course association/);
+  const linked=r.links.map(l=>r.analysis.matches[l.matchIndex].surface);assert.ok(linked.includes('います'));assert.ok(linked.includes('行きます'));
+ }
 });
