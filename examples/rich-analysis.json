@@ -1,9 +1,9 @@
 {
   "schemaVersion": "2.0.0",
-  "engineVersion": "0.2.0",
+  "engineVersion": "0.5.1",
   "base": {
     "schemaVersion": "1.0.0",
-    "engineVersion": "0.2.0",
+    "engineVersion": "0.5.1",
     "lexiconVersion": "seed-1",
     "language": "ja",
     "sourceText": "昨日は学校に行きました。水を飲まなかった。高かった。",
@@ -394,9 +394,9 @@
   },
   "sources": [
     {
-      "id": "authored:authored-2",
+      "id": "authored:authored-3",
       "name": "KotobaBridge original reference lexicon",
-      "version": "authored-2",
+      "version": "authored-3",
       "license": "MIT",
       "sourceUrl": "https://github.com/Worldsleaks/KotobaBridge",
       "attribution": "Worldsleaks; independently written Spanish glosses and rule-generated candidate forms"
@@ -420,7 +420,7 @@
       "candidates": [
         {
           "id": "kb.lex.kinou",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.kinou",
           "senseIndex": null,
           "lemma": "昨日",
@@ -464,7 +464,7 @@
       "candidates": [
         {
           "id": "kb.lex.wa-topic",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.wa-topic",
           "senseIndex": null,
           "lemma": "は",
@@ -508,7 +508,7 @@
       "candidates": [
         {
           "id": "kb.lex.gakkou",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.gakkou",
           "senseIndex": null,
           "lemma": "学校",
@@ -552,7 +552,7 @@
       "candidates": [
         {
           "id": "kb.lex.ni",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.ni",
           "senseIndex": null,
           "lemma": "に",
@@ -596,7 +596,7 @@
       "candidates": [
         {
           "id": "kb.lex.iku",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.iku",
           "senseIndex": null,
           "lemma": "行く",
@@ -640,7 +640,7 @@
       "candidates": [
         {
           "id": "kb.lex.suru",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.suru",
           "senseIndex": null,
           "lemma": "する",
@@ -684,7 +684,7 @@
       "candidates": [
         {
           "id": "kb.lex.mizu",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.mizu",
           "senseIndex": null,
           "lemma": "水",
@@ -728,7 +728,7 @@
       "candidates": [
         {
           "id": "kb.lex.wo",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.wo",
           "senseIndex": null,
           "lemma": "を",
@@ -772,7 +772,7 @@
       "candidates": [
         {
           "id": "kb.lex.nomu",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.nomu",
           "senseIndex": null,
           "lemma": "飲む",
@@ -816,7 +816,7 @@
       "candidates": [
         {
           "id": "kb.lex.aru",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.aru",
           "senseIndex": null,
           "lemma": "ある",
@@ -860,7 +860,7 @@
       "candidates": [
         {
           "id": "kb.lex.takai-high",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.takai-high",
           "senseIndex": null,
           "lemma": "高い",
@@ -887,7 +887,7 @@
         },
         {
           "id": "kb.lex.takai-price",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.takai-price",
           "senseIndex": null,
           "lemma": "高い",
@@ -931,7 +931,7 @@
       "candidates": [
         {
           "id": "kb.lex.ka-question",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.ka-question",
           "senseIndex": null,
           "lemma": "か",
@@ -975,7 +975,7 @@
       "candidates": [
         {
           "id": "kb.lex.kau",
-          "sourceId": "authored:authored-2",
+          "sourceId": "authored:authored-3",
           "entryId": "kb.lex.kau",
           "senseIndex": null,
           "lemma": "買う",

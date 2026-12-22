@@ -1,7 +1,7 @@
 # Linguistic methodology and source boundaries
 
-KotobaBridge 0.2.0 ships a small, **independently authored** MIT reference
-lexicon (261 form records, 185 distinct sense IDs). Spanish glosses are concise
+KotobaBridge 0.5.1 ships a small, **independently authored** MIT reference
+lexicon (265 form records, 185 distinct sense IDs). Spanish glosses are concise
 original aids, not direct quotations from a dictionary or textbook.
 
 The reference for regular verb paradigms and explicit irregular behavior is
@@ -28,6 +28,16 @@ because its surface matches. The 0.2 core generates plausible authored
 candidates; it does not perform general morphological parsing, token-boundary
 disambiguation, semantic interpretation, syntactic analysis, teacher review,
 JLPT measurement or automatic course-objective mappings.
+
+## Reading alternatives (0.5.1)
+
+- [Irodori Starter L11](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L11_au.pdf#page=19): the reading of 何 depends on construction (e.g. なんですか versus なにを).
+- [Japanese government answer 171-570 (2009)](https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b171570.htm): both にほん and にっぽん are accepted readings of 日本.
+
+Rich candidates now store each reading separately, sharing a stable sense ID.
+These are alternatives, not contextual pronunciation decisions. The legacy v1
+display string is retained for compatibility. Compound readings and wider
+dictionary coverage require separate evidence and review.
 
 ## Optional third-party dictionary
 

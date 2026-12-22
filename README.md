@@ -4,15 +4,23 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.5.0**
+**Japanese text analysis for immersive learning · v0.5.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.5.1 — Reading and morphology quality
+
+- Separate **何** (なに / なん) and **日本** (にほん / にっぽん) readings as explicit candidates, not an asserted pronunciation.
+- Preserve the 185 sense IDs and frozen v1 lexicon; no automatic furigana for these ambiguous spans.
+- Independently specified verb-paradigm regression vectors and shared, bounded candidate selection validation.
+
+[Focused linguistic audit](docs/AUDIT-0.5.1.md) · [Sources](docs/LINGUISTIC-SOURCES.md)
 
 ## 0.5.0 — Local reader projection
 
@@ -44,7 +52,7 @@ node cli.cjs --reader --furigana unambiguous --text "これは私の新しい自
 
 ## 0.2.0 — Rich lexical and inflection candidates
 
-- **261 original form records / 185 sense IDs**, 1,096 normalized lookup forms and 1,149 indexed candidates (including rule-generated forms).
+- **265 original form records / 185 sense IDs**, 1,098 normalized lookup forms and 1,153 indexed candidates (including rule-generated forms).
 - Independently authored Spanish glosses and explicit godan/ichidan, irregular verb and i-adjective patterns; no guess based on a る suffix alone.
 - Full conjugation candidates across ICU word boundaries, exact source spans, all same-span alternatives and explicit overlap flags.
 - Optional bounded **selected JMdict-simplified import** from a local verified-hash JSON snapshot, preserving restrictions, language and usage tags; separate CC BY-SA 4.0 pack attribution. No upstream dictionary is bundled.

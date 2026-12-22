@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 — 2026-12-22
+
+- Split 何 candidate readings and add the alternative reading of 日本, preserving sense IDs and v1 behavior.
+- Add kana aliases なに and なん; readers leave ambiguous kanji unresolved until explicit selection.
+- 265 authored records, 185 IDs, 1,098 lookup forms, 1,153 indexed candidates.
+- Hotfix: both reader and course context selection use bounded dense arrays and plain data descriptors, rejecting custom iteration and accessors.
+- [Focused linguistic and regression audit](docs/AUDIT-0.5.1.md); no contextual pronunciation or external dictionary certification.
+
 ## 0.5.0 — 2026-12-22
 
 - Add `importText` and `analyzeReader`, conservative whole-span ruby, explicit selection and lossless UTF-16/code-point partitions.

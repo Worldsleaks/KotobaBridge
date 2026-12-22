@@ -23,7 +23,7 @@ const nouns=[
  ['ringo','りんご','りんご','manzana'],['tamago','卵','たまご','huevo'],
  ['okane','お金','おかね','dinero'],['en','円','えん','yen; círculo (según contexto)'],
  ['jikan','時間','じかん','tiempo; horas'],['shigoto','仕事','しごと','trabajo'],
- ['benkyou','勉強','べんきょう','estudio'],['nihon','日本','にほん','Japón'],
+ ['benkyou','勉強','べんきょう','estudio'],['nihon','日本','にほん','Japón'],['nihon','日本','にっぽん','Japón'],
  ['eigo','英語','えいご','lengua inglesa'],['tegami','手紙','てがみ','carta'],
  ['tenki','天気','てんき','tiempo atmosférico'],['ame','雨','あめ','lluvia'],
  ['yuki','雪','ゆき','nieve'],['kaze-wind','風','かぜ','viento'],
@@ -117,9 +117,14 @@ function add({id,form,reading,pos,glossEs,cls='none'},alias=false){
 }
 const originalForms=new Set(seed.entries.map(e=>e.id+'\0'+e.form));
 for(const e of seed.entries){
+ // V1's display string is frozen. Rich candidates carry ONE reading each.
+ if(e.id==='kb.lex.nani'){
+   for(const reading of ['なに','なん'])add({...e,reading},true);
+   continue;
+ }
  add({...e,cls:e.pos==='i-adjective'?'i-adjective':'none'},e.pos==='i-adjective'&&!originalForms.has(e.id+'\0'+e.reading));
 }
 for(const [id,form,reading,glossEs] of nouns)add({id:'kb.lex.'+id,form,reading,pos:'noun',glossEs});
 for(const [id,form,reading,cls,glossEs] of verbs)add({id:'kb.lex.'+id,form,reading,pos:'verb',glossEs,cls},true);
 for(const [id,form,reading,cls,glossEs] of adjectives)add({id:'kb.lex.'+id,form,reading,pos:cls==='none'?'na-adjective':'i-adjective',glossEs,cls},true);
-module.exports={version:'authored-2',entries:Object.freeze(entries.map(Object.freeze))};
+module.exports={version:'authored-3',entries:Object.freeze(entries.map(Object.freeze))};

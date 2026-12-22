@@ -3,6 +3,7 @@
 // stable KanaForge curriculum. A link identifies a related lesson, NOT a parse,
 // a selected sense, an exercise answer or evidence of learner proficiency.
 const authored=require('./rich-lexicon.cjs');
+const {readSelections}=require('./selection.cjs');
 const COURSE_SCHEMA_VERSION='1.0.0', MAPPING_VERSION='1.0.0';
 const verbClasses=new Set(['godan','ichidan','suru','kuru','iku','aru']);
 const verbForms=new Map([
@@ -47,14 +48,7 @@ function createCourseAPI(analyzeRich){
  // The caller must explicitly choose a candidate. Recompute from the original
  // passage instead of trusting arbitrary external concept IDs or copied links.
  function contextRequest(text,selections){
-   if(!Array.isArray(selections)||selections.length>12)
-     throw new TypeError('Expected at most 12 explicit candidate selections');
-   const request=Array.from(selections);
-   for(const s of request)if(!s||typeof s!=='object'||Array.isArray(s)||
-     !Number.isInteger(s.matchIndex)||s.matchIndex<0||
-     !Number.isInteger(s.candidateIndex)||s.candidateIndex<0||
-     Object.keys(s).length!==2||!Object.hasOwn(s,'matchIndex')||!Object.hasOwn(s,'candidateIndex'))
-     throw new TypeError('Invalid candidate selection');
+   const request=readSelections(selections);
    const result=analyzeCourse(text),byPair=new Map(result.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l]));
    const spans=[],ids=new Set();
    for(const s of request){
