@@ -2,7 +2,7 @@
 
 # KotobaBridge · 言葉の橋
 
-<img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
+<img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
 **Japanese text analysis for immersive learning · v0.9.1**
 
