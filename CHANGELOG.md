@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 — 2026-12-22
+
+- Add separate editorial v2 coverage and mapping, bounded complete-clause templates for nine lesson 10–12 concepts, CJS/ESM/TypeScript, CLI and self-contained schemas.
+- Keep courseMapping, portable context, game pack and practice handoff v1 unchanged.
+
 ## 0.17.1 — 2026-12-22
 
 - Reject impossible distinct-passage totals and cross-scope counts in coverage reports. 64 deterministic differential corpora preserve the complete v1 audit and coverage output.

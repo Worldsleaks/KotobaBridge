@@ -47,3 +47,9 @@ const coverage:kb.CorpusCoverage=kb.mapCorpusCoverage(corpusSource);
 void coverage;
 // @ts-expect-error a coverage map cannot be substituted for source
 kb.mapCorpusCoverage(coverage);
+const editorialCorpus:kb.EditorialCorpusSource={...corpusSource,schemaVersion:'2.0.0'};
+const editorialCoverage:kb.EditorialCorpusCoverage=kb.mapEditorialCoverage(editorialCorpus);
+const editorialMapVersion:'2.0.0'=kb.editorialCoverageMapping().mappingVersion;
+void editorialCoverage;void editorialMapVersion;
+// @ts-expect-error editorial coverage v2 cannot be used as portable v1 source
+kb.mapCorpusCoverage(editorialCorpus);

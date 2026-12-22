@@ -10,17 +10,18 @@ function dense(value,max,min=0){
  const rows=[];for(let i=0;i<value.length;i++){const d=Object.getOwnPropertyDescriptor(value,String(i));if(!d?.enumerable||!Object.hasOwn(d,'value'))throw new TypeError('Expected corpus data properties');rows.push(d.value);}return rows;
 }
 function validId(x){return typeof x==='string'&&x.length<=64&&id.test(x);}
-function createCorpusAPI(buildPassagePacket,courseMapping){
+function createCorpusAPI(buildPassagePacket,courseMapping,extension=null){
+ const schemaVersion=extension?'2.0.0':CORPUS_SCHEMA_VERSION,expectedLimit=extension?courseMapping().conceptIds.length:L.expectedConcepts;
  const supported=new Set(courseMapping().conceptIds);
  function auditCorpus(raw){
   const c=exact(raw,['schemaVersion','corpusId','entries']);
-  if(c.schemaVersion!=='1.0.0'||!validId(c.corpusId))throw new TypeError('Invalid corpus ID or version');
+  if(c.schemaVersion!==schemaVersion||!validId(c.corpusId))throw new TypeError('Invalid corpus ID or version');
   let turns=0,utf16=0;const ids=new Set(),entries=[];
   // Snapshot and enforce corpus-wide bounds before doing linguistic work.
   for(const entry of dense(c.entries,L.entries,1)){
    const e=exact(entry,['id','lesson','expectedConceptIds','source']);
    if(!validId(e.id)||ids.has(e.id)||!Number.isInteger(e.lesson)||e.lesson<1||e.lesson>12)throw new TypeError('Invalid corpus entry');
-   const expected=dense(e.expectedConceptIds,L.expectedConcepts);
+   const expected=dense(e.expectedConceptIds,expectedLimit);
    if(expected.some(x=>typeof x!=='string'||!supported.has(x))||new Set(expected).size!==expected.length)throw new TypeError('Invalid expected concepts');
    const p=snapshotPassage(e.source);
    for(const t of p.turns)if(++turns>L.turns||(utf16+=t.text.length)>L.totalUtf16)throw new RangeError('Corpus budget exceeded');
@@ -30,6 +31,8 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
   for(const e of entries){
    const packet=buildPassagePacket(e.source),concepts=new Set();
    for(const l of packet.pack.lines)for(const h of l.hints)for(const candidate of h.candidates)for(const concept of candidate.conceptIds)concepts.add(concept);
+   const patternConcepts=extension?new Set(e.source.turns.flatMap(t=>extension(t.text).map(m=>m.conceptId))):new Set();
+   for(const concept of patternConcepts)concepts.add(concept);
    const candidateConceptIds=[...concepts].sort();for(const id of concepts)uniqueConcepts.add(id);
    const absentExpectedConceptIds=e.expected.filter(id=>!concepts.has(id));
    const laterLessonCandidateIds=candidateConceptIds.filter(id=>Number(id.slice(4,6))>e.lesson);
@@ -39,7 +42,7 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
    // The key is ephemeral and never returned, hashed or persisted.
    const key=JSON.stringify(e.source.turns.map(t=>t.text)),duplicateOf=seen.get(key)??null;if(duplicateOf===null)seen.set(key,e.id);
    const flags=[];
-   if(!counts.linkedHints)flags.push('no-linked-hints');
+   if(!counts.linkedHints&&!patternConcepts.size)flags.push('no-linked-hints');
    if(counts.ambiguousHints)flags.push('lexical-ambiguity');
    if(counts.overlappingHints)flags.push('overlapping-hints');
    if(counts.unmatchedSentences)flags.push('unmatched-sentences');
@@ -51,7 +54,7 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
   }
   const allCounts=Object.keys(reports[0].counts);
   const totals={entries:reports.length,entriesWithReviewFlags:reports.filter(r=>r.flags.length).length,...Object.fromEntries(allCounts.map(k=>[k,reports.reduce((n,r)=>n+r.counts[k],0)]))};
-  const out={schemaVersion:CORPUS_SCHEMA_VERSION,kind:'editorial-corpus-audit',corpusId:c.corpusId,totals,candidateConceptIds:[...uniqueConcepts].sort(),entries:reports,
+  const out={schemaVersion,kind:extension?'editorial-corpus-audit-v2':'editorial-corpus-audit',corpusId:c.corpusId,totals,candidateConceptIds:[...uniqueConcepts].sort(),entries:reports,
    limitations:['Candidate associations and bounded grammar patterns only; flags request human review and do not establish language errors or approve content.',
     'Expected concepts and lesson scope are supplied by the editor; later-lesson candidates may be intentional. Repeated original text can be deliberate practice.',
     'No text, candidate surfaces, digests, learner data, automatic grades, approval or handoffs are returned.']};
@@ -75,9 +78,9 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
    return {lesson,mappingStatus:concepts.length?'mapped':'unmapped',entries:scoped.length,distinctPassages:distinct(scoped,()=>true),
     entriesWithReviewFlags:count(scoped,e=>e.flags.length>0),unmatchedSentences:scoped.reduce((n,e)=>n+e.counts.unmatchedSentences,0),concepts};
   });
-  const result={schemaVersion:CORPUS_SCHEMA_VERSION,kind:'editorial-corpus-coverage',corpusId:audit.corpusId,mappingVersion:mapping.mappingVersion,curriculum:mapping.curriculum,
+  const result={schemaVersion,kind:extension?'editorial-corpus-coverage-v2':'editorial-corpus-coverage',corpusId:audit.corpusId,mappingVersion:mapping.mappingVersion,curriculum:mapping.curriculum,
    entries:entries.length,distinctPassages:distinct(entries,()=>true),lessons,
-   limitations:['Counts describe candidate associations in editor-assigned lessons, not confirmed meanings, grammatical accuracy or learner mastery.',
+   limitations:[extension?'Counts combine portable authored lexical candidates and separate bounded whole-clause pattern candidates; no grammatical accuracy, mastery or handoff.':'Counts describe candidate associations in editor-assigned lessons, not confirmed meanings, grammatical accuracy or learner mastery.',
     'Unmapped means no authored candidate association for this lesson in the current bridge, not an empty curriculum or a learning gap.',
     'Entries count editor assignments; distinct passages deduplicate exact ordered texts within each scope. Cross-lesson associations are descriptive, not errors.',
     'No original text, speaker, passage ID, digest, learner data or individual approval is returned.']};

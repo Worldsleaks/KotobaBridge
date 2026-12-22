@@ -186,6 +186,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/coverage-parity.cjs .coverage-v1-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 9c1d06d7d4ad37c422452278161985a77a3c9312
+          path: .editorial-v2-baseline
+          persist-credentials: false
+      - run: test "$(git -C .editorial-v2-baseline rev-parse HEAD)" = 9c1d06d7d4ad37c422452278161985a77a3c9312
+        if: matrix.node == 22
+      - run: node test/coverage-parity.cjs .editorial-v2-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -210,6 +221,8 @@ jobs:
       - run: python test/check-corpus-schemas.py
       - run: python test/build-coverage-schema.py --check
       - run: python test/check-coverage-schema.py
+      - run: python test/build-coverage-schema.py --extended --check
+      - run: python test/check-editorial-coverage-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

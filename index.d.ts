@@ -164,3 +164,8 @@ export interface CorpusConceptCoverage {conceptId:string;expectedEntries:number;
 export interface CorpusLessonCoverage {lesson:number;mappingStatus:'mapped'|'unmapped';entries:number;distinctPassages:number;entriesWithReviewFlags:number;unmatchedSentences:number;concepts:CorpusConceptCoverage[]}
 export interface CorpusCoverage {schemaVersion:'1.0.0';kind:'editorial-corpus-coverage';corpusId:string;mappingVersion:string;curriculum:string;entries:number;distinctPassages:number;lessons:CorpusLessonCoverage[];limitations:string[]}
 export function mapCorpusCoverage(source:CorpusSource):CorpusCoverage;
+
+export type EditorialCorpusSource=Omit<CorpusSource,'schemaVersion'>&{schemaVersion:'2.0.0'};
+export type EditorialCorpusCoverage=Omit<CorpusCoverage,'schemaVersion'|'kind'|'mappingVersion'>&{schemaVersion:'2.0.0';kind:'editorial-corpus-coverage-v2';mappingVersion:'2.0.0'};
+export function editorialCoverageMapping():{mappingVersion:'2.0.0';curriculum:string;conceptIds:string[]};
+export function mapEditorialCoverage(source:EditorialCorpusSource):EditorialCorpusCoverage;

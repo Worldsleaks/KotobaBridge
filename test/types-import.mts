@@ -63,3 +63,10 @@ const coverage:CorpusCoverage=mapCorpusCoverage(corpusSource);
 void coverage;
 // @ts-expect-error a coverage map cannot be substituted for source
 mapCorpusCoverage(coverage);
+import {mapEditorialCoverage,editorialCoverageMapping,type EditorialCorpusSource,type EditorialCorpusCoverage} from '@worldsleaks/kotobabridge';
+const editorialCorpus:EditorialCorpusSource={...corpusSource,schemaVersion:'2.0.0'};
+const editorialCoverage:EditorialCorpusCoverage=mapEditorialCoverage(editorialCorpus);
+const editorialMapVersion:'2.0.0'=editorialCoverageMapping().mappingVersion;
+void editorialCoverage;void editorialMapVersion;
+// @ts-expect-error editorial coverage v2 cannot be used as portable v1 source
+kb.mapCorpusCoverage(editorialCorpus);
