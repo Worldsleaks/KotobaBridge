@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.18.1**
+**Japanese text analysis for immersive learning · v0.19.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.18.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.19.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.19.0 — Editorial context review
+
+Local sentence spans, explicit question/reply markers, bounded same-turn connectors and adjacent pattern repetition. Separate read-only report, CLI, ESM/CJS/types and JSON Schema; no semantic inference or portable contract changes. [Contract](docs/EDITORIAL-CONTEXT.md).
 
 ## 0.18.1 — Late-lesson association audit
 

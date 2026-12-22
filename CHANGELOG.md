@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0 — 2026-12-22
+
+- Local sentence spans, explicit question/reply markers, bounded same-turn connectors and adjacent pattern repetition. Separate read-only report, CLI, ESM/CJS/types and JSON Schema; no semantic inference or portable contract changes.
+
 ## 0.18.1 — 2026-12-22
 
 - Add reviewed paired-activity templates with separate authored arguments and reject malformed endings, embedded fragments, quoted and unknown slots. 64 deterministic v2 and 64 v1 exact differential corpora; unchanged mapping and portable handoff.

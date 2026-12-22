@@ -167,3 +167,9 @@ export type EditorialCorpusSource=Omit<CorpusSource,'schemaVersion'>&{schemaVers
 export type EditorialCorpusCoverage=Omit<CorpusCoverage,'schemaVersion'|'kind'|'mappingVersion'>&{schemaVersion:'2.0.0';kind:'editorial-corpus-coverage-v2';mappingVersion:'2.0.0'};
 export function editorialCoverageMapping():{mappingVersion:'2.0.0';curriculum:string;conceptIds:string[]};
 export function mapEditorialCoverage(source:EditorialCorpusSource):EditorialCorpusCoverage;
+
+export const CONTEXT_REVIEW_LIMITS:Readonly<{sentences:128;perTurn:64;sentenceUtf16:160;outputBytes:524288}>;
+export interface EditorialContextSentence {span:Span;status:'quarantined'|'ambiguous'|'supported'|'unrecognized';act:'unknown'|'reply-marker'|'question'|'request'|'statement';legacyStatus:string;frames:string[];lexicalConceptIds:string[];patternConceptIds:string[];patternRules:string[];ambiguousLexicalHints:number}
+export interface EditorialContextLink {fromTurn:number;fromSentence:number;toTurn:number;toSentence:number;kind:'additive-marker'|'sequence-marker'|'contrast-discourse-marker'|'question-reply-marker'|'location-topic-reply'|'adjacent-pattern-repeat';sharedConceptIds:string[]}
+export interface EditorialContextReview {schemaVersion:'1.0.0';kind:'editorial-context-review';turns:{turnIndex:number;sentences:EditorialContextSentence[]}[];links:EditorialContextLink[];limitations:string[]}
+export function analyzeEditorialContext(source:PassageSource):EditorialContextReview;

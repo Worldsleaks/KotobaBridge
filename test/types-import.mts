@@ -70,3 +70,10 @@ const editorialMapVersion:'2.0.0'=editorialCoverageMapping().mappingVersion;
 void editorialCoverage;void editorialMapVersion;
 // @ts-expect-error editorial coverage v2 cannot be used as portable v1 source
 kb.mapCorpusCoverage(editorialCorpus);
+import {analyzeEditorialContext,CONTEXT_REVIEW_LIMITS,type EditorialContextReview} from '@worldsleaks/kotobabridge';
+const contextReview:EditorialContextReview=analyzeEditorialContext(passageSource);
+const contextDefault:EditorialContextReview=kb.analyzeEditorialContext(passageSource);
+const contextCap:128=CONTEXT_REVIEW_LIMITS.sentences;
+void contextReview;void contextDefault;void contextCap;
+// @ts-expect-error editorial coverage is not a passage source
+analyzeEditorialContext(editorialCoverage);

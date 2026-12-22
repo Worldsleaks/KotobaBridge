@@ -53,3 +53,8 @@ const editorialMapVersion:'2.0.0'=kb.editorialCoverageMapping().mappingVersion;
 void editorialCoverage;void editorialMapVersion;
 // @ts-expect-error editorial coverage v2 cannot be used as portable v1 source
 kb.mapCorpusCoverage(editorialCorpus);
+const contextReview:kb.EditorialContextReview=kb.analyzeEditorialContext(passageSource);
+const contextCap:128=kb.CONTEXT_REVIEW_LIMITS.sentences;
+void contextReview;void contextCap;
+// @ts-expect-error editorial coverage is not a passage source
+kb.analyzeEditorialContext(editorialCoverage);

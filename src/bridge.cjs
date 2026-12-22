@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.18.1';
+const VERSION = '0.19.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -126,6 +126,7 @@ const {EDITORIAL_PATTERN_CONCEPTS,editorialPatterns}=require('./editorial-patter
 function editorialCoverageMapping(){const old=course.courseMapping();return {mappingVersion:'2.0.0',curriculum:old.curriculum,conceptIds:[...old.conceptIds,...EDITORIAL_PATTERN_CONCEPTS].sort()};}
 const extendedCorpus=require('./corpus.cjs').createCorpusAPI(passage.buildPassagePacket,editorialCoverageMapping,editorialPatterns);
 const mapEditorialCoverage=extendedCorpus.mapCorpusCoverage;
+const editorialContext=require('./editorial-context.cjs').createEditorialContextAPI(passage.buildPassagePacket,grammar);
 const consumer=require('./consumer.cjs').createConsumerAPI({version:VERSION,courseMapping:course.courseMapping,courseVersion:course.COURSE_SCHEMA_VERSION,contextVersion:'1.0.0',readerVersion:reader.READER_SCHEMA_VERSION,handoffVersion:handoff.HANDOFF_SCHEMA_VERSION,handoffBytes:handoff.HANDOFF_MAX_BYTES,packVersion:gamePack.GAME_PACK_SCHEMA_VERSION,grammarVersion:grammar.GRAMMAR_SCHEMA_VERSION,grammarV2Version:grammar.GRAMMAR_V2_SCHEMA_VERSION,dialogueVersion:dialogue.DIALOGUE_SCHEMA_VERSION,wellFormed});
 const {analyzeDependent,...publicGrammar}=grammar;
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage});
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage,...editorialContext});
