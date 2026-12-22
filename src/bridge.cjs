@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.13.1';
+const VERSION = '0.14.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -126,8 +126,9 @@ const subtitles=require('./subtitles.cjs').createSubtitleAPI(reader.analyzeReade
 const handoff=require('./handoff.cjs').createHandoffAPI(course.contextRequest,course.courseMapping,wellFormed);
 const session=require('./reader-session.cjs').createReaderSessionAPI(reader);
 const gamePack=require('./game-pack.cjs').createGamePackAPI(course.analyzeCourse,course.courseMapping,rich.richLexiconInfo,VERSION,wellFormed);
+const editorial=require('./editorial.cjs').createEditorialAPI(gamePack.buildGamePack,handoff.contextHandoff);
 const grammar=require('./grammar.cjs').createGrammarAPI(rich.analyzeRich,VERSION,wellFormed);
 const dialogue=require('./dialogue.cjs').createDialogueAPI(grammar,VERSION,wellFormed);
 const consumer=require('./consumer.cjs').createConsumerAPI({version:VERSION,courseMapping:course.courseMapping,courseVersion:course.COURSE_SCHEMA_VERSION,contextVersion:'1.0.0',readerVersion:reader.READER_SCHEMA_VERSION,handoffVersion:handoff.HANDOFF_SCHEMA_VERSION,handoffBytes:handoff.HANDOFF_MAX_BYTES,packVersion:gamePack.GAME_PACK_SCHEMA_VERSION,grammarVersion:grammar.GRAMMAR_SCHEMA_VERSION,grammarV2Version:grammar.GRAMMAR_V2_SCHEMA_VERSION,dialogueVersion:dialogue.DIALOGUE_SCHEMA_VERSION,wellFormed});
 const {analyzeDependent,...publicGrammar}=grammar;
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session});
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial});

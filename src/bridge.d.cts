@@ -132,3 +132,11 @@ export interface ReaderSession {
  handoff(handles:readonly ReaderSessionChoice[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
 }
 export function createReaderSession(input:string|Uint8Array):ReaderSession;
+
+export const EDITORIAL_SCHEMA_VERSION:'1.0.0';
+export const EDITORIAL_INPUT_MAX_BYTES:16384;
+export interface EditorialSource {schemaVersion:'1.0.0';packId:string;lines:readonly [{id:'line';text:string}]}
+export interface EditorialConfirmation {schemaVersion:'1.0.0';packetDigest:string;selections:readonly {matchIndex:number;candidateIndex:number}[];requestId:string;createdAt:number}
+export interface EditorialPacket {schemaVersion:'1.0.0';kind:'editorial-candidate-packet';packetDigest:string;pack:ReturnType<typeof buildGamePack>}
+export function buildEditorialPacket(source:EditorialSource):EditorialPacket;
+export function editorialHandoff(source:EditorialSource,confirmation:EditorialConfirmation):PracticeHandoff;

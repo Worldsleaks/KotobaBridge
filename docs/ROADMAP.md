@@ -14,6 +14,7 @@
 | 0.7.0 (complete, limited) | Immersive content | Build-time dialogue packs, native read-only Godot adapter and explicit practice envelopes; actual Nihongo Life UX integration pending |
 | 0.13.0 (complete, limited) | Revision-safe local reader adapter | Explicit opaque per-session choices, immutable projection, exact v1 handoff parity; no runtime app integration |
 | 0.13.1 (engine complete, limited) | Host boundary consolidation | Explicit cancellation, snapshot reuse, local stress and pinned parity; actual host and independent linguistic review still pending |
+| 0.14.0 (engine complete, limited) | Offline editorial boundary | One-line source, digest-bound explicit selection, v1 handoff; actual Studio adoption and independent review remain separate |
 | 1.0.0 | Consolidation | Documented licensing, external linguistic review, stable interop, measured coverage and platform tests |
 
 Do not build an automatic translator, add telemetry, upload source material,

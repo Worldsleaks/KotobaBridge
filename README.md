@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.13.1**
+**Japanese text analysis for immersive learning · v0.14.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.13.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.14.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.14.0 — Offline editorial packet and confirmation
+
+Explicit one-line Studio source adapter, revision/runtime-bound packet digest, and verified candidate selection to the existing minimal reader handoff. No imported candidate claims, project mutation, learner evidence or newer-engine acceptance by Studio 0.4.0. [Editorial workflow](docs/EDITORIAL.md) · [Audit](docs/AUDIT-0.14.0.md).
 
 ## 0.13.1 — Reader lifecycle consolidation
 

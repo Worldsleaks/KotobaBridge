@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge editorial candidate packet v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "packetDigest",
+    "pack"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "editorial-candidate-packet"
+    },
+    "packetDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "packId",
+        "engineVersion",
+        "lexiconVersion",
+        "mappingVersion",
+        "curriculum",
+        "language",
+        "runtime",
+        "lines",
+        "stats",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "packId": {
+          "type": "string",
+          "pattern": "^studio\\.[0-9a-f]{48}$",
+          "minLength": 55,
+          "maxLength": 55
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "lexiconVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mappingVersion": {
+          "const": "1.0.0"
+        },
+        "curriculum": {
+          "const": "kanaforge-genki-aligned-g1"
+        },
+        "language": {
+          "const": "ja"
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "node",
+            "icu",
+            "unicode"
+          ],
+          "properties": {
+            "node": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "icu": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "unicode": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text",
+              "hints"
+            ],
+            "properties": {
+              "id": {
+                "const": "line"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "hints": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "surface",
+                    "span",
+                    "overlaps",
+                    "candidates"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "surface": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "utf16Start",
+                        "utf16End",
+                        "codePointStart",
+                        "codePointEnd"
+                      ],
+                      "properties": {
+                        "utf16Start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "utf16End": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "codePointStart": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "codePointEnd": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        }
+                      }
+                    },
+                    "overlaps": {
+                      "type": "boolean"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "lemma",
+                          "lemmaReading",
+                          "reading",
+                          "pos",
+                          "inflection",
+                          "glossEs",
+                          "conceptIds"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^kb\\.lex\\.[a-z0-9-]+$",
+                            "maxLength": 100
+                          },
+                          "lemma": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "lemmaReading": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "reading": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "pos": {
+                            "enum": [
+                              "demonstrative",
+                              "interrogative",
+                              "pronoun",
+                              "particle",
+                              "noun",
+                              "expression",
+                              "i-adjective",
+                              "proper-noun",
+                              "verb",
+                              "na-adjective"
+                            ]
+                          },
+                          "inflection": {
+                            "enum": [
+                              "dictionary",
+                              "polite-nonpast",
+                              "polite-negative",
+                              "polite-past",
+                              "polite-past-negative",
+                              "plain-negative",
+                              "plain-past-negative",
+                              "plain-past",
+                              "te"
+                            ]
+                          },
+                          "glossEs": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "conceptIds": {
+                            "type": "array",
+                            "minItems": 0,
+                            "maxItems": 2,
+                            "items": {
+                              "enum": [
+                                "g1.l01.identity",
+                                "g1.l02.demonstratives",
+                                "g1.l02.location",
+                                "g1.l03.polite-verbs",
+                                "g1.l04.existence",
+                                "g1.l04.past-polite",
+                                "g1.l05.i-adjectives",
+                                "g1.l05.na-adjectives",
+                                "g1.l06.te-form",
+                                "g1.l07.adjective-link",
+                                "g1.l08.dictionary",
+                                "g1.l08.short-negative",
+                                "g1.l09.short-past"
+                              ]
+                            },
+                            "uniqueItems": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lines",
+            "sourceUtf16",
+            "hints",
+            "candidates"
+          ],
+          "properties": {
+            "lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            "sourceUtf16": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            },
+            "hints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            },
+            "candidates": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      }
+    }
+  }
+}

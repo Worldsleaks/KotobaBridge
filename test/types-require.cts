@@ -24,3 +24,9 @@ session.annotate([choice]);
 session.handoff([{matchIndex:0,candidateIndex:0}],{requestId:'a',createdAt:0,source:'reader'});
 
 session.close();
+
+const editorialSource={schemaVersion:'1.0.0',packId:'studio.'+'a'.repeat(48),lines:[{id:'line',text:'駅はどこですか。'}]} as const;
+const editorialPacket=kb.buildEditorialPacket(editorialSource);
+kb.editorialHandoff(editorialSource,{schemaVersion:'1.0.0',packetDigest:editorialPacket.packetDigest,selections:[],requestId:'00000000-0000-4000-8000-000000000001',createdAt:0});
+// @ts-expect-error editorial source is exactly one line
+kb.buildEditorialPacket({...editorialSource,lines:[]});

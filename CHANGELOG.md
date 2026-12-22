@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — 2026-12-22
+
+- Add separate local one-line Studio editorial packet/confirmation API, CLI and v1 schemas; SHA-256 binding over exact regenerated source/candidates/runtime.
+- Reject stale revision, nonlinked, invalid and overlapping selections; emit existing minimal v1 reader handoff, never source, authoring metadata or credit.
+- Preserve the strict consumer manifest, native game pack, lexical mappings and prior APIs; Studio 0.4.0 remains pinned to 0.13.0.
+
 ## 0.13.1 — 2026-12-22
 
 - Reuse the exact immutable session analysis for repeated annotation and handoff, with no change to legacy standalone analysis.
