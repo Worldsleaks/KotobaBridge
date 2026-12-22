@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -32,7 +32,10 @@
     "./dialogue-schema": "./schemas/dialogue-analysis-v1.schema.json",
     "./consumer-manifest-schema": "./schemas/consumer-manifest-v1.schema.json",
     "./editorial-packet-schema": "./schemas/editorial-packet-v1.schema.json",
-    "./editorial-confirmation-schema": "./schemas/editorial-confirmation-v1.schema.json"
+    "./editorial-confirmation-schema": "./schemas/editorial-confirmation-v1.schema.json",
+    "./passage-source-schema": "./schemas/passage-source-v1.schema.json",
+    "./passage-packet-schema": "./schemas/passage-packet-v1.schema.json",
+    "./passage-confirmation-schema": "./schemas/passage-confirmation-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",
@@ -47,7 +50,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "demo": "node cli.cjs --text 'これは私の新しい自転車です。'",
-    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/consumer.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader-session.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --check src/editorial.cjs && node --check scripts/editorial.cjs && node --test test/*.test.cjs"
+    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/consumer.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader-session.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --check src/editorial.cjs && node --check scripts/editorial.cjs && node --check src/passage.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",

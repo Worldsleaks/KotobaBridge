@@ -79,9 +79,9 @@ function requestFromCandidates(selections,resolve){
      const link=resolve(s);
      if(!link)throw new RangeError('Selection has no authored course association');
      const {utf16Start:start,utf16End:end}=link.span;
-     if(spans.some(x=>x.start<end&&start<x.end))
+     if(spans.some(x=>x.group===link.group&&x.start<end&&start<x.end))
        throw new RangeError('Selections must not overlap or repeat');
-     spans.push({start,end});
+     spans.push({start,end,group:link.group});
      for(const id of link.conceptIds)ids.add(id);
    }
    return {schemaVersion:'1.0.0',mappingVersion:MAPPING_VERSION,selectionCount:spans.length,conceptIds:[...ids].sort(),

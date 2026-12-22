@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.14.1**
+**Japanese text analysis for immersive learning · v0.15.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.14.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.15.0 — Bounded editorial passage analysis
+
+New opt-in multi-turn passage packets preserve exact source, stable line IDs, speaker attribution and bounded dialogue context. Explicit digest-bound candidate selections across turns project to the existing minimal reader handoff. Review counters describe candidate coverage and unresolved structures, not language errors. [Guide](docs/PASSAGE-EDITORIAL.md) · [Audit](docs/AUDIT-0.15.0.md).
 
 ## 0.14.1 — Editorial confirmation hardening
 

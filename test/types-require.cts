@@ -30,3 +30,10 @@ const editorialPacket=kb.buildEditorialPacket(editorialSource);
 kb.editorialHandoff(editorialSource,{schemaVersion:'1.0.0',packetDigest:editorialPacket.packetDigest,selections:[],requestId:'00000000-0000-4000-8000-000000000001',createdAt:0});
 // @ts-expect-error editorial source is exactly one line
 kb.buildEditorialPacket({...editorialSource,lines:[]});
+const passageSource:kb.PassageSource={schemaVersion:'1.0.0',passageId:'studio.'+'a'.repeat(48),turns:[{id:'a',speaker:'a',text:'ここです。'}]};
+const passagePacket:kb.PassagePacket=kb.buildPassagePacket(passageSource);
+const turnLimit:8=kb.PASSAGE_LIMITS.turns;
+kb.passageHandoff(passageSource,{schemaVersion:'1.0.0',packetDigest:passagePacket.packetDigest,selections:[{lineId:'a',matchIndex:0,candidateIndex:0}],requestId:'a',createdAt:0});
+// @ts-expect-error a passage selection requires a line identifier
+kb.passageHandoff(passageSource,{schemaVersion:'1.0.0',packetDigest:passagePacket.packetDigest,selections:[{matchIndex:0,candidateIndex:0}],requestId:'a',createdAt:0});
+void turnLimit;

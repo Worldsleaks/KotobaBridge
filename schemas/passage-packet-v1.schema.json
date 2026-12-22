@@ -1,0 +1,2250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge passage packet v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "packetDigest",
+    "pack",
+    "dialogue",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "editorial-passage-packet"
+    },
+    "packetDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "packId",
+        "engineVersion",
+        "lexiconVersion",
+        "mappingVersion",
+        "curriculum",
+        "language",
+        "runtime",
+        "lines",
+        "stats",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "packId": {
+          "type": "string",
+          "pattern": "^studio\\.[0-9a-f]{48}$",
+          "minLength": 55,
+          "maxLength": 55
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "lexiconVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mappingVersion": {
+          "const": "1.0.0"
+        },
+        "curriculum": {
+          "const": "kanaforge-genki-aligned-g1"
+        },
+        "language": {
+          "const": "ja"
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "node",
+            "icu",
+            "unicode"
+          ],
+          "properties": {
+            "node": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "icu": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "unicode": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text",
+              "hints"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,63}$(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "hints": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "surface",
+                    "span",
+                    "overlaps",
+                    "candidates"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "surface": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "span": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "utf16Start",
+                        "utf16End",
+                        "codePointStart",
+                        "codePointEnd"
+                      ],
+                      "properties": {
+                        "utf16Start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "utf16End": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "codePointStart": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        },
+                        "codePointEnd": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 512
+                        }
+                      }
+                    },
+                    "overlaps": {
+                      "type": "boolean"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "lemma",
+                          "lemmaReading",
+                          "reading",
+                          "pos",
+                          "inflection",
+                          "glossEs",
+                          "conceptIds"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^kb\\.lex\\.[a-z0-9-]+$",
+                            "maxLength": 100
+                          },
+                          "lemma": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "lemmaReading": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "reading": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "pos": {
+                            "enum": [
+                              "demonstrative",
+                              "interrogative",
+                              "pronoun",
+                              "particle",
+                              "noun",
+                              "expression",
+                              "i-adjective",
+                              "proper-noun",
+                              "verb",
+                              "na-adjective"
+                            ]
+                          },
+                          "inflection": {
+                            "enum": [
+                              "dictionary",
+                              "polite-nonpast",
+                              "polite-negative",
+                              "polite-past",
+                              "polite-past-negative",
+                              "plain-negative",
+                              "plain-past-negative",
+                              "plain-past",
+                              "te"
+                            ]
+                          },
+                          "glossEs": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "conceptIds": {
+                            "type": "array",
+                            "minItems": 0,
+                            "maxItems": 2,
+                            "items": {
+                              "enum": [
+                                "g1.l01.identity",
+                                "g1.l02.demonstratives",
+                                "g1.l02.location",
+                                "g1.l03.polite-verbs",
+                                "g1.l04.existence",
+                                "g1.l04.past-polite",
+                                "g1.l05.i-adjectives",
+                                "g1.l05.na-adjectives",
+                                "g1.l06.te-form",
+                                "g1.l07.adjective-link",
+                                "g1.l08.dictionary",
+                                "g1.l08.short-negative",
+                                "g1.l09.short-past"
+                              ]
+                            },
+                            "uniqueItems": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lines",
+            "sourceUtf16",
+            "hints",
+            "candidates"
+          ],
+          "properties": {
+            "lines": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "sourceUtf16": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3072
+            },
+            "hints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            },
+            "candidates": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      }
+    },
+    "dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "engineVersion",
+        "turns",
+        "exchanges",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "engineVersion": {
+          "type": "string"
+        },
+        "turns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/turn"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "exchanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exchange"
+          },
+          "minItems": 0,
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 0,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 2,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 3,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 4,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 4
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 5,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 6,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 6
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 7,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 7
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 8,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 8
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 10
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 9,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 9
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 11
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 10,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 10
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 12
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 11,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 11
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 13
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 12,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 12
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 14
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 13,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 13
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 15
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 14,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 14
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 16
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 15,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 15
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 17
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 16,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 16
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 18
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 17,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 17
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 19
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 18,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 18
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 20
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 19,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 19
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 21
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 20,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 20
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 22
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 21,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 21
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 23
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 22,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 22
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 24
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 23,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 23
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 25
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 24,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 24
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 26
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 25,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 25
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 27
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 26,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 26
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 28
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 27,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 27
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 29
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 28,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 28
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 30
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 29,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 29
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 31
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 30,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 30
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "turns": {
+                "maxItems": 32
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exchanges": {
+                "maxItems": 31,
+                "items": {
+                  "properties": {
+                    "replyTurn": {
+                      "maximum": 31
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lineId",
+          "linkedHints",
+          "ambiguousHints",
+          "overlappingHints",
+          "unmatchedSentences"
+        ],
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$(?![\\s\\S])",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "linkedHints": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "ambiguousHints": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "overlappingHints": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "unmatchedSentences": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 512
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "utf16Start",
+        "utf16End",
+        "codePointStart",
+        "codePointEnd"
+      ],
+      "properties": {
+        "utf16Start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "utf16End": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "codePointStart": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "codePointEnd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        }
+      }
+    },
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span",
+        "frame"
+      ],
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "roles"
+          ],
+          "properties": {
+            "id": {
+              "enum": [
+                "identity",
+                "location-identification",
+                "location-question",
+                "nominal-link",
+                "i-adjective-noun",
+                "na-adjective-noun",
+                "destination",
+                "direct-object",
+                "action-location",
+                "existence-animate",
+                "existence-inanimate",
+                "i-adjective-predicate",
+                "na-adjective-predicate",
+                "te-request",
+                "te-permission",
+                "te-prohibition",
+                "te-iru",
+                "te-dependent"
+              ]
+            },
+            "roles": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 9,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "surface",
+                  "span"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "span": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "utf16Start",
+                      "utf16End",
+                      "codePointStart",
+                      "codePointEnd"
+                    ],
+                    "properties": {
+                      "utf16Start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "utf16End": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "codePointStart": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "codePointEnd": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "surface",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "reason-marker",
+            "contrast-marker",
+            "additive-marker",
+            "sequence-marker",
+            "contrast-discourse-marker",
+            "te-link",
+            "affirmative-reply-marker",
+            "negative-reply-marker"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span",
+        "status",
+        "clauses",
+        "connector"
+      ],
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "status": {
+          "enum": [
+            "simple",
+            "compound",
+            "linked",
+            "reply",
+            "ambiguous",
+            "unrecognized"
+          ]
+        },
+        "clauses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/clause"
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "connector": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/connector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "simple"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "compound"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "reason-marker",
+                      "contrast-marker",
+                      "additive-marker",
+                      "sequence-marker",
+                      "contrast-discourse-marker",
+                      "te-link"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "linked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "additive-marker",
+                      "sequence-marker",
+                      "contrast-discourse-marker"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reply"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "affirmative-reply-marker",
+                      "negative-reply-marker"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unrecognized"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "compound"
+              },
+              "connector": {
+                "properties": {
+                  "kind": {
+                    "const": "te-link"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "prefixItems": [
+                  {
+                    "properties": {
+                      "frame": {
+                        "properties": {
+                          "id": {
+                            "const": "te-dependent"
+                          }
+                        }
+                      }
+                    },
+                    "$ref": "#/$defs/clause"
+                  },
+                  {
+                    "properties": {
+                      "frame": {
+                        "properties": {
+                          "id": {
+                            "not": {
+                              "const": "te-dependent"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "$ref": "#/$defs/clause"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "compound"
+              },
+              "connector": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "te-link"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "prefixItems": [
+                  {
+                    "properties": {
+                      "frame": {
+                        "properties": {
+                          "id": {
+                            "not": {
+                              "enum": [
+                                "te-dependent",
+                                "te-request"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "$ref": "#/$defs/clause"
+                  },
+                  {
+                    "properties": {
+                      "frame": {
+                        "properties": {
+                          "id": {
+                            "not": {
+                              "const": "te-dependent"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "$ref": "#/$defs/clause"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "simple",
+                  "linked"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "items": {
+                  "properties": {
+                    "frame": {
+                      "properties": {
+                        "id": {
+                          "not": {
+                            "const": "te-dependent"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reply"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "items": {
+                  "properties": {
+                    "frame": {
+                      "properties": {
+                        "id": {
+                          "not": {
+                            "enum": [
+                              "te-dependent",
+                              "te-request"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker",
+        "text",
+        "sentences"
+      ],
+      "properties": {
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sentence"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      }
+    },
+    "exchange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionTurn",
+        "questionSentence",
+        "replyTurn",
+        "replySentence",
+        "kind"
+      ],
+      "properties": {
+        "questionTurn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "questionSentence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "replyTurn": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "replySentence": {
+          "const": 0
+        },
+        "kind": {
+          "enum": [
+            "location-topic-reply",
+            "explicit-reply-marker"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 7
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 8
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 9
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 10
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 10
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 11
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 11
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 12
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 12
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 13
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 13
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 14
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 14
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 15
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 15
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 16
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 16
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 17
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 17
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 18
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 18
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 19
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 19
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 20
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 20
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 21
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 21
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 22
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 22
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 23
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 23
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 24
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 24
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 25
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 25
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 26
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 26
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 27
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 27
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 28
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 28
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 29
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 29
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 30
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "questionTurn": {
+                "const": 30
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replyTurn": {
+                "const": 31
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

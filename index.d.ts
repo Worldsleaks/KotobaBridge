@@ -142,3 +142,11 @@ export interface EditorialConfirmation {schemaVersion:'1.0.0';packetDigest:strin
 export interface EditorialPacket {schemaVersion:'1.0.0';kind:'editorial-candidate-packet';packetDigest:string;pack:ReturnType<typeof buildGamePack>}
 export function buildEditorialPacket(source:EditorialSource):EditorialPacket;
 export function editorialHandoff(source:EditorialSource,confirmation:EditorialConfirmation):PracticeHandoff;
+
+export const PASSAGE_SCHEMA_VERSION:'1.0.0';
+export const PASSAGE_LIMITS:Readonly<{inputBytes:32768;outputBytes:2097152;turns:8;turnUtf16:512;totalUtf16:3072;selections:12}>;
+export interface PassageSource {schemaVersion:'1.0.0';passageId:string;turns:readonly {id:string;speaker:string;text:string}[]}
+export interface PassageConfirmation {schemaVersion:'1.0.0';packetDigest:string;selections:readonly {lineId:string;matchIndex:number;candidateIndex:number}[];requestId:string;createdAt:number}
+export interface PassagePacket {schemaVersion:'1.0.0';kind:'editorial-passage-packet';packetDigest:string;pack:ReturnType<typeof buildGamePack>;dialogue:ReturnType<typeof analyzeDialogue>;review:{lineId:string;linkedHints:number;ambiguousHints:number;overlappingHints:number;unmatchedSentences:number}[]}
+export function buildPassagePacket(source:PassageSource):PassagePacket;
+export function passageHandoff(source:PassageSource,confirmation:PassageConfirmation):PracticeHandoff;

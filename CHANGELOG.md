@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 — 2026-12-22
+
+- New opt-in multi-turn passage packets preserve exact source, stable line IDs, speaker attribution and bounded dialogue context. Explicit digest-bound candidate selections across turns project to the existing minimal reader handoff. Review counters describe candidate coverage and unresolved structures, not language errors.
+- Add separate v1 schemas, bounded regression tests and prior-commit differential checks.
+- Existing consumer manifest, wire contracts, curriculum and prior APIs are unchanged apart from version metadata. No application migration.
+
 ## 0.14.1
 
 - Confirmations now project directly from the regenerated digest-checked pack, validating metadata before analysis. The editorial CLI rejects rounded or noncanonical numeric tokens. Existing wire shapes and linguistic mappings are unchanged.
