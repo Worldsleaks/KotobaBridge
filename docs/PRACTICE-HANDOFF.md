@@ -45,3 +45,7 @@ This API does not authenticate origin, persist or deduplicate across
 sessions, open another app, submit an event or grant mastery.
 The host owns explicit consent, transport, optional deduplication,
 version checks and current review options.
+
+## Wire ingress (0.8.1)
+
+Use `parsePracticeHandoff(stringOrUint8Array)` before forwarding an untrusted JSON document. The 4,096-byte cap, strict UTF-8/one-document JSON, duplicate decoded-key checks, exact fields and concept-count checks reject malformed or extra data; errors do not echo the input. Concept order is canonical. This parser does not verify sender authenticity or authorize practice.

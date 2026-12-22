@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — 2026-12-22
+
+- Strict bounded UTF-8/JSON handoff decoding, duplicate decoded-key rejection, canonical concept ordering and sanitized parse errors; original handoff and native pack shapes unchanged. [Audit](docs/AUDIT-0.8.1.md).
+
 ## 0.8.0 — 2026-12-22
 
 - Portable practice handoff v1 with opaque host request UUID, creation time, explicit producer category and nested existing context request. JS/ESM/CJS/types and native indexed Godot API.

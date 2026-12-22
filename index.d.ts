@@ -33,7 +33,7 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
-declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff};
+declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff;HANDOFF_MAX_BYTES:typeof HANDOFF_MAX_BYTES;parsePracticeHandoff:typeof parsePracticeHandoff};
 export default bridge;
 
 export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
@@ -78,3 +78,6 @@ export function buildGamePack(input:GamePackSource):GamePack;
 export const HANDOFF_SCHEMA_VERSION:'1.0.0';
 export interface PracticeHandoff {schemaVersion:'1.0.0';kind:'practice-context';requestId:string;createdAt:number;source:'reader'|'game';curriculum:'kanaforge-genki-aligned-g1';curriculumVersion:'1.0.0';context:ContextRequest;}
 export function contextHandoff(text:string,selections:ContextSelection[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
+
+export const HANDOFF_MAX_BYTES:4096;
+export function parsePracticeHandoff(input:string|Uint8Array):PracticeHandoff;

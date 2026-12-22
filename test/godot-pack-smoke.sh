@@ -26,6 +26,7 @@ for (const [i,v] of vectors.entries()){
  const line=(v.pack==='edge'?edge:p).lines.find(l=>l.id===v.line);
  const metadata={requestId:'00000000-0000-4000-8000-'+i.toString(16).padStart(12,'0'),createdAt:1700000000000+i,source:'reader'};
  v.handoff={...k.contextHandoff(line.text,v.selections,metadata),source:'game'};
+ require('node:assert/strict').deepEqual(k.parsePracticeHandoff(JSON.stringify(v.handoff)),v.handoff);
  v.metadata={...metadata,source:'game'};
 }
 fs.writeFileSync(path.join(tmp,'vectors.json'),JSON.stringify(vectors));

@@ -76,3 +76,6 @@ export function buildGamePack(input:GamePackSource):GamePack;
 export const HANDOFF_SCHEMA_VERSION:'1.0.0';
 export interface PracticeHandoff {schemaVersion:'1.0.0';kind:'practice-context';requestId:string;createdAt:number;source:'reader'|'game';curriculum:'kanaforge-genki-aligned-g1';curriculumVersion:'1.0.0';context:ContextRequest;}
 export function contextHandoff(text:string,selections:ContextSelection[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
+
+export const HANDOFF_MAX_BYTES:4096;
+export function parsePracticeHandoff(input:string|Uint8Array):PracticeHandoff;
