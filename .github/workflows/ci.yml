@@ -223,6 +223,21 @@ jobs:
         if: matrix.node == 22
       - run: node test/editorial-coverage-parity.cjs .context-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 425802b363f226983146575f3ba49ce5b2263eb1
+          path: .context-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .context-regression-baseline rev-parse HEAD)" = 425802b363f226983146575f3ba49ce5b2263eb1
+        if: matrix.node == 22
+      - run: node test/coverage-parity.cjs .context-regression-baseline
+        if: matrix.node == 22
+      - run: node test/editorial-coverage-parity.cjs .context-regression-baseline
+        if: matrix.node == 22
+      - run: node test/context-parity.cjs .context-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

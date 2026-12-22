@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1 — 2026-12-22
+
+- Recognize explicit compound reply markers followed by a reviewed late-lesson statement, not questions or unknown tails. Validate local link shape, 256 generated locality cases, 128 exact contextual differential sources and unchanged v1/v2 coverage.
+
 ## 0.19.0 — 2026-12-22
 
 - Local sentence spans, explicit question/reply markers, bounded same-turn connectors and adjacent pattern repetition. Separate read-only report, CLI, ESM/CJS/types and JSON Schema; no semantic inference or portable contract changes.

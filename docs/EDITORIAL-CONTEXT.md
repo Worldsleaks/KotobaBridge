@@ -5,3 +5,5 @@
 Maximum 128 sentences per source, 64 per turn, 160 UTF-16 units per analyzed sentence, 524288 serialized bytes including newline. Source validation and existing packet limits also apply. No text, speaker IDs, practice requests, grades or persistence in this report. Existing portable v1 and editorial v2 remain unchanged.
 
 Synthetic examples and regression tests only; no human linguistic validation.
+
+0.19.1: only はい、 and いいえ、 followed by a complete reviewed late-lesson statement are newly supported. Quotation, question punctuation, unknown slots and interrogative tails remain excluded. Schema constrains same-turn links and adjacent cross-turn endpoints; runtime verifies references by construction. A repeated pattern or reply marker is not a semantic answer.

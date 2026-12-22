@@ -38,6 +38,12 @@ function createEditorialContextAPI(buildPassagePacket,grammar){
     let matches=invalid?[]:editorialPatterns(surface),relation=null,frames=invalid?[]:s.clauses.map(c=>c.frame.id);
     let explicitQuestion=!invalid&&s.clauses.at(-1)?.frame.roles.some(r=>r.role==='question-particle');
     let reply=!invalid&&s.status==='reply'&&!qmark;
+    // A reply marker followed by a reviewed late-lesson statement is still
+    // an explicit marker, never an inferred affirmation or semantic answer.
+    if(!invalid&&!qmark&&s.status==='unrecognized'&&!matches.length&&!surface.endsWith('か')){
+     const marker=['はい、','いいえ、'].find(m=>surface.startsWith(m));
+     if(marker){const tail=surface.slice(marker.length).trim(),late=editorialPatterns(tail);if(late.length){matches=late;reply=true;}}
+    }
     // Extend sentence-initial connectors only after an independently
     // supported statement in the same turn; never interpret quoted clauses.
     if(!invalid&&s.status==='unrecognized'&&!matches.length&&prior?.act==='statement'){

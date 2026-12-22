@@ -30,7 +30,7 @@ t('0.16 corpus audit wire rejects duplicate keys, rounded lesson, oversized and 
  const result=run(wire);a.equal(result.status,0,result.stderr);a.deepEqual(JSON.parse(result.stdout),kb.auditCorpus(s));
  for(const bad of [wire.replace('"lesson":2','"lesson":2e0'),wire.replace('"corpusId":"example"','"corpusId":"example","corpusId":"example"'),Buffer.from([0xc0,0x80]),' '.repeat(131073),JSON.stringify({...s,private:'never echo this'})]){const r=run(bad);a.equal(r.status,2);a.equal(r.stdout,'');a.ok(!r.stderr.includes('never echo this'));}
 });
-t('0.19.0 late invalid source rejects before the first passage analysis',()=>{
+t('0.19.1 late invalid source rejects before the first passage analysis',()=>{
  let calls=0;const api=require('../src/corpus.cjs').createCorpusAPI(s=>{calls++;return kb.buildPassagePacket(s);},kb.courseMapping);
  const first=entry('first','これは本です。'),second=entry('second','ここです。');
  const rows=(...texts)=>texts.map((text,i)=>({id:'t'+i,speaker:'s',text}));
@@ -40,7 +40,7 @@ t('0.19.0 late invalid source rejects before the first passage analysis',()=>{
  const good=corpus([first,{...second,source:{...second.source,turns:rows('駅はどこですか。','はい、ここです。','𠮷　カタカナ。')}}]);
  a.deepEqual(api.auditCorpus(good),kb.auditCorpus(good));a.equal(calls,2);
 });
-t('0.19.0 complex mixed-turn duplicate scope and aggregate invariants',()=>{
+t('0.19.1 complex mixed-turn duplicate scope and aggregate invariants',()=>{
  const make=(i,texts,lesson)=>({...entry('e'+i,'x',lesson,[]),source:{schemaVersion:'1.0.0',passageId:'studio.'+String(i).padStart(48,'0'),turns:texts.map((text,j)=>({id:'t'+j,speaker:'s'+(i+j),text}))}});
  const text=['駅はどこですか。','はい、ここです。','𠮷\r\nカタカナ！？'];
  const source=corpus([make(1,text,1),make(2,text,2),make(3,[...text].reverse(),12),make(4,['！？','本です。'],2)]);
