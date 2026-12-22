@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 — 2026-12-22
+
+- Add detached consumer manifest v1 metadata via CJS, ESM, TypeScript and CLI, plus package schema export. Describe exact wire versions, stable mapping and handoff budget.
+- Preserve existing grammar, dialogue, context selections and practice handoff behavior; pin both previous release regression circuits in CI.
+- Document host version pinning, transport validation, safe fallback and limits. [Audit](docs/AUDIT-0.12.0.md).
+
 ## 0.11.1 — 2026-12-22
 
 - Abstain from request-based assertions, punctuation runs containing a question mark, and additive-topic location exchanges. No new linguistic patterns.

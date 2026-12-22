@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -29,7 +29,8 @@
     "./practice-handoff-schema": "./schemas/practice-handoff-v1.schema.json",
     "./grammar-schema": "./schemas/grammar-analysis-v1.schema.json",
     "./grammar-v2-schema": "./schemas/grammar-analysis-v2.schema.json",
-    "./dialogue-schema": "./schemas/dialogue-analysis-v1.schema.json"
+    "./dialogue-schema": "./schemas/dialogue-analysis-v1.schema.json",
+    "./consumer-manifest-schema": "./schemas/consumer-manifest-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",
@@ -43,7 +44,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "demo": "node cli.cjs --text '\u3053\u308c\u306f\u79c1\u306e\u65b0\u3057\u3044\u81ea\u8ee2\u8eca\u3067\u3059\u3002'",
-    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
+    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/consumer.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",

@@ -11,3 +11,7 @@ analyzeDialogue([{ text: 'はい。' }]);
 // @ts-expect-error connector kind is a closed union
 const invented: NonNullable<DialogueAnalysis['turns'][number]['sentences'][number]['connector']>['kind'] = 'invented';
 void [same, version, budget, surface, grammar, invented];
+import { consumerManifest, type ConsumerManifest } from '@worldsleaks/kotobabridge';
+const manifest: ConsumerManifest = consumerManifest();
+const handoffContract: '1.0.0' = kb.consumerManifest().contracts.practiceHandoff;
+void [manifest, handoffContract];

@@ -99,3 +99,12 @@ export type DialogueConnectorKind='reason-marker'|'contrast-marker'|'additive-ma
 export interface DialogueSentence {span:Span;status:'simple'|'compound'|'linked'|'reply'|'ambiguous'|'unrecognized';clauses:DialogueClause[];connector:{kind:DialogueConnectorKind;surface:string;span:Span}|null;}
 export interface DialogueAnalysis {schemaVersion:'1.0.0';engineVersion:string;turns:{speaker:string;text:string;sentences:DialogueSentence[]}[];exchanges:{questionTurn:number;questionSentence:number;replyTurn:number;replySentence:number;kind:'location-topic-reply'|'explicit-reply-marker'}[];limitations:string[];}
 export function analyzeDialogue(turns:DialogueTurnInput[]):DialogueAnalysis;
+
+export const CONSUMER_MANIFEST_VERSION:'1.0.0';
+export interface ConsumerManifest {
+ schemaVersion:'1.0.0';kind:'bridge-consumer-manifest';engine:'kotobabridge';engineVersion:string;
+ curriculumVersion:'1.0.0';mapping:ReturnType<typeof courseMapping>;
+ contracts:{course:'1.0.0';contextRequest:'1.0.0';practiceHandoff:'1.0.0';reader:'1.0.0';gamePack:'1.0.0';grammarV1:'1.0.0';grammarV2:'2.0.0';dialogue:'1.0.0'};
+ limits:{handoffBytes:number};
+}
+export function consumerManifest():ConsumerManifest;

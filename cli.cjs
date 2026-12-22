@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 'use strict';
 const {readBounded}=require('./src/local-file.cjs');
-const {analyze, analyzeCourse, analyzeReader, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16, SUBTITLE_LIMITS, importSubtitles, analyzeSubtitleCue}=require('./src/bridge.cjs');
-const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH] | --reader [--furigana off|unambiguous|selected] [--selections PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\n       kotobabridge --subtitles srt|vtt [--subtitle-compat strict|common] [--cue INDEX] [--file PATH | --stdin | --text TEXT]\nOutputs UTF-8 JSON. No automatic upload or storage.';
+const {analyze, analyzeCourse, analyzeReader, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, consumerManifest, VERSION, MAX_UTF16, SUBTITLE_LIMITS, importSubtitles, analyzeSubtitleCue}=require('./src/bridge.cjs');
+const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH] | --reader [--furigana off|unambiguous|selected] [--selections PATH]]\n       kotobabridge --lexemes | --rich-info | --consumer-manifest | --version | --help\n       kotobabridge --subtitles srt|vtt [--subtitle-compat strict|common] [--cue INDEX] [--file PATH | --stdin | --text TEXT]\nOutputs UTF-8 JSON. No automatic upload or storage.';
 function main(args){
  if(args.length===1 && args[0]==='--help'){ console.log(HELP);return;}
  if(args.length===1 && args[0]==='--version'){console.log(VERSION);return;}
  if(args.length===1 && args[0]==='--lexemes'){console.log(JSON.stringify(listLexemes(),null,2));return;}
+ if(args.length===1 && args[0]==='--consumer-manifest'){console.log(JSON.stringify(consumerManifest(),null,2));return;}
  if(args.length===1 && args[0]==='--rich-info'){console.log(JSON.stringify(richLexiconInfo(),null,2));return;}
  let source, inputValue, profilePath, dictionaryPath, rich=false, course=false, reader=false, subtitles, subtitleCompatibility, cueIndex, furigana, selectionsPath;
  for(let i=0;i<args.length;i++){

@@ -32,6 +32,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/consolidation-parity.cjs .baseline-kotobabridge
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 4f51863e664cc77c612fd832b1702a219b4f2d94
+          path: .previous-kotobabridge
+          persist-credentials: false
+      - run: test "$(git -C .previous-kotobabridge rev-parse HEAD)" = 4f51863e664cc77c612fd832b1702a219b4f2d94
+        if: matrix.node == 22
+      - run: node test/consumer-parity.cjs .previous-kotobabridge
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -48,6 +59,7 @@ jobs:
       - run: python test/check-handoff-schema.py
       - run: python test/check-grammar-schema.py
       - run: python test/check-dialogue-schema.py
+      - run: python test/check-consumer-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

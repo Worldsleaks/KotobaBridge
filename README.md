@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.11.1**
+**Japanese text analysis for immersive learning · v0.12.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.11.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.12.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.12.0 — Consumer contract manifest
+
+Read-only `consumerManifest()` / `--consumer-manifest` expose the exact engine release, curriculum mapping, supported wire versions and handoff byte limit for explicit host compatibility checks. Separate v1 schema, unchanged grammar and handoff contracts, no learner data or runtime authentication. [Consumer guide](docs/CONSUMER-CONTRACT.md) · [Deep scan](docs/AUDIT-0.12.0.md).
 
 ## 0.11.1 — Dialogue precision and contract consolidation
 
