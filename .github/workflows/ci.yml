@@ -270,6 +270,23 @@ jobs:
         if: matrix.node == 22
       - run: node test/disambiguation-parity.cjs .disambiguation-regression-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 4fba7d7098193a3fc6f257772e2d9337bc9472f8
+          path: .register-baseline
+          persist-credentials: false
+      - run: test "$(git -C .register-baseline rev-parse HEAD)" = 4fba7d7098193a3fc6f257772e2d9337bc9472f8
+        if: matrix.node == 22
+      - run: node test/coverage-parity.cjs .register-baseline
+        if: matrix.node == 22
+      - run: node test/editorial-coverage-parity.cjs .register-baseline
+        if: matrix.node == 22
+      - run: node test/context-parity.cjs .register-baseline
+        if: matrix.node == 22
+      - run: node test/disambiguation-parity.cjs .register-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -300,6 +317,8 @@ jobs:
       - run: python test/check-context-review-schema.py
       - run: python test/build-disambiguation-schema.py --check
       - run: python test/check-disambiguation-schema.py
+      - run: python test/build-register-schema.py --check
+      - run: python test/check-register-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

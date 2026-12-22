@@ -20,7 +20,7 @@ t('0.20 no implicit speaker, unknown object, quoted content, partial substring o
  a.throws(()=>kb.disambiguateContext(source('本。'.repeat(65))),/budget/);
  a.throws(()=>kb.disambiguateContext(source('\ud800')));
 });
-t('0.20.1 unfinished delimiters across turns cannot become reviewed preferences',()=>{
+t('0.21.0 unfinished delimiters across turns cannot become reviewed preferences',()=>{
  for(const [open,close] of [['「','」'],['『','』'],['（','）'],['"','"']]){
   const raw=source(open+'前の文。','写真をとります。',close,'服をきます。'),r=kb.disambiguateContext(raw);
   a.equal(r.turns[1].sentences[0].status,'quarantined');a.deepEqual(r.turns[1].sentences[0].reviews,[]);
@@ -28,12 +28,12 @@ t('0.20.1 unfinished delimiters across turns cannot become reviewed preferences'
  }
  const same=source('「前の文。','写真をとります。');same.turns[1].speaker=same.turns[0].speaker;a.equal(kb.disambiguateContext(same).turns[1].sentences[0].status,'quarantined');
 });
-t('0.20.1 retain ambiguous candidates without preference if grammar has competing analyses',()=>{
+t('0.21.0 retain ambiguous candidates without preference if grammar has competing analyses',()=>{
  const raw=source('写真をとります。'),packet=kb.buildPassagePacket(raw),review=kb.analyzeEditorialContext(raw);review.turns[0].sentences[0].status='ambiguous';
  const api=require('../src/context-disambiguation.cjs').createContextDisambiguationAPI(()=>packet,()=>review),result=api.disambiguateContext(raw).turns[0].sentences[0];
  a.equal(result.status,'grammar-ambiguous');a.equal(result.reviews.length,1);a.equal(result.reviews[0].status,'unresolved');a.equal(result.reviews[0].preferredId,null);a.equal(result.reviews[0].candidateIds.length,2);
 });
-t('0.20.1 systematic mutations of reviewed sentences retain candidate scope and abstention',()=>{
+t('0.21.0 systematic mutations of reviewed sentences retain candidate scope and abstention',()=>{
  const edits=[x=>'未知語'+x,x=>x+'のです',x=>'「'+x+'」',x=>x+'か',x=>x.replace('を','が').replace('に','で').replace('があつい','をあつい'),x=>x+'といいます'];
  let casesRun=0;
  for(const [text] of cases)for(const edit of edits){const mutated=edit(text);if(mutated===text)continue;const r=kb.disambiguateContext(source(mutated+'。'));a.ok(r.turns.flatMap(t=>t.sentences).flatMap(s=>s.reviews).every(h=>h.preferredId===null),mutated);casesRun++;}

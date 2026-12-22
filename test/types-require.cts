@@ -63,3 +63,8 @@ const disambiguationLimit:256=kb.DISAMBIGUATION_LIMITS.reviews;
 void disambiguation;void disambiguationLimit;
 // @ts-expect-error a context review is not a passage source
 kb.disambiguateContext(contextReview);
+const registerReview:kb.GrammarRegisterReview=kb.analyzeGrammarRegister(passageSource);
+const registerLimit:128=kb.REGISTER_LIMITS.sentences;
+void registerReview;void registerLimit;
+// @ts-expect-error a disambiguation report is not a passage source
+kb.analyzeGrammarRegister(disambiguation);

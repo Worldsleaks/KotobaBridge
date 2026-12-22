@@ -29,7 +29,7 @@ t('0.19 conservative quotation, no semantic guess, no cross-turn connector, expl
  a.throws(()=>kb.analyzeEditorialContext(source('本。'.repeat(64),'本。'.repeat(64),'本。')),/budget/);
  a.throws(()=>kb.analyzeEditorialContext(source('\ud800')));
 });
-t('0.20.1 bounded compound replies with late patterns and false-positive controls',()=>{
+t('0.21.0 bounded compound replies with late patterns and false-positive controls',()=>{
  for(const text of ['はい、水を飲みたいです。','いいえ、水を飲みたくないです。','はい、海に行くつもりです。']){
   const r=kb.analyzeEditorialContext(source('水を飲みたいですか。',text));a.equal(r.turns[1].sentences[0].act,'reply-marker');a.ok(r.links.some(q=>q.kind==='question-reply-marker'));a.equal(r.turns[1].sentences[0].patternConceptIds.length,1);
  }
@@ -37,7 +37,7 @@ t('0.20.1 bounded compound replies with late patterns and false-positive control
   const r=kb.analyzeEditorialContext(source('水を飲みたいですか。',text));a.ok(!r.links.some(q=>q.kind==='question-reply-marker'),text);
  }
 });
-t('0.20.1 varied bounded sources preserve link locality and exact offsets',()=>{
+t('0.21.0 varied bounded sources preserve link locality and exact offsets',()=>{
  const texts=['駅はどこですか。','はい、ここです。','𠮷　カタカナ！？','「これは本です。」','食べませんでした。','大きくて、きれいです。','！？','もう一度お願いします。','水を飲みたいですか。','はい、水を飲みたいです。','海に行くつもりです。','水を飲みたいです。 そして、海に行くつもりです。','「はい。','そして、海に行くつもりです。','はい、水を飲みたいです？','本を読んでください。'];
  for(let i=0;i<256;i++){
   const raw=source(...Array.from({length:1+i%8},(_,j)=>texts[(i+j*7+Math.floor(i/16))%texts.length]));const r=kb.analyzeEditorialContext(raw);

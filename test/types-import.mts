@@ -84,3 +84,10 @@ const disambiguationLimit:256=DISAMBIGUATION_LIMITS.reviews;
 void disambiguation;void disambiguationDefault;void disambiguationLimit;
 // @ts-expect-error a context review is not a passage source
 disambiguateContext(contextReview);
+import {analyzeGrammarRegister,REGISTER_LIMITS,type GrammarRegisterReview} from '@worldsleaks/kotobabridge';
+const registerReview:GrammarRegisterReview=analyzeGrammarRegister(passageSource);
+const registerDefault:GrammarRegisterReview=kb.analyzeGrammarRegister(passageSource);
+const registerLimit:128=REGISTER_LIMITS.sentences;
+void registerReview;void registerDefault;void registerLimit;
+// @ts-expect-error a context review is not a passage source
+analyzeGrammarRegister(contextReview);

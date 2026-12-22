@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0 — 2026-12-23
+
+- 224 authored exact whole-clause forms, plain/polite contrasts, selected honorific/humble forms, tense/polarity-preserving alternatives and quoted-scope abstention; no legacy contract changes.
+
 ## 0.20.1 — 2026-12-22
 
 - Quarantine incomplete quotation scope across turns using the existing scanner, retain unresolved lexical candidates under ambiguous grammar, and verify 256 exact differential passages plus systematic negative mutations.
