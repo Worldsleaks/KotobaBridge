@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.1 — 2026-12-22
+
+- Add reviewed paired-activity templates with separate authored arguments and reject malformed endings, embedded fragments, quoted and unknown slots. 64 deterministic v2 and 64 v1 exact differential corpora; unchanged mapping and portable handoff.
+
 ## 0.18.0 — 2026-12-22
 
 - Add separate editorial v2 coverage and mapping, bounded complete-clause templates for nine lesson 10–12 concepts, CJS/ESM/TypeScript, CLI and self-contained schemas.

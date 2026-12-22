@@ -36,3 +36,16 @@ t('0.18 conservative clause boundaries and inflection positives, negatives and p
  }
  const source=make(examples),out=JSON.stringify(kb.mapEditorialCoverage(source));for(const [,text] of examples)a.ok(!out.includes(text));a.ok(!out.includes('"entryId"'));
 });
+t('0.18.1 paired actions permit separate authored arguments; refuse malformed tails and embedded fragments',()=>{
+ for(const text of ['本を読んだり、音楽を聞いたりします。','本を読んだり音楽を聞いたりします。','ほんをよんだり、お茶をのんだりしました。'])a.ok(editorialPatterns(text).some(x=>x.conceptId==='g1.l11.examples'),text);
+ for(const text of ['本を読んだり、音楽を聞きたりします。','本を読んだり、未知語を聞いたりします。','本を読んだり、音楽を聞いたりです。','本を読んだり。音楽を聞いたりします。','本を読んだり、音楽を聞いたりしますから。','「本を読んだり、音楽を聞いたりします。」'])a.deepEqual(editorialPatterns(text),[],text);
+});
+t('0.18.1 negative mutations of reviewed positive clauses and exact repeats across scope',()=>{
+ for(const [concept,text] of examples){
+  const clause=text.slice(0,-1);
+  for(const bad of ['Ｘ'+clause,clause+'Ｘ','「'+clause+'」','（'+clause+'）','【'+clause+'】',clause+'から',clause+'ですだ'])a.ok(!editorialPatterns(bad).some(x=>x.conceptId===concept),bad);
+ }
+ const source=make([examples[0],examples[0],examples[0]]);source.entries[2].lesson=11;
+ const report=kb.mapEditorialCoverage(source),c=report.lessons[9].concepts.find(x=>x.conceptId===examples[0][0]);
+ a.equal(c.candidateEntries,2);a.equal(c.distinctCandidatePassages,1);a.equal(c.otherLessonCandidateEntries,1);a.equal(report.distinctPassages,1);
+});

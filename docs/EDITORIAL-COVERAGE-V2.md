@@ -12,3 +12,5 @@ Only complete bounded clauses (maximum 160 UTF-16 units) with exact authored nou
 The v2 result has a new kind and mappingVersion 2.0.0. It is not a context request, game pack, grade, or handoff. The original courseMapping, analyzeCourse, corpus v1, consumer manifest and practice handoff retain v1 membership and semantics. No changes to external consumers needed. The map contains no source text or entry IDs. The source/report schemas are exported separately. Runtime computes exact distinct passage counts and provenance; schemas enforce local bounds.
 
 Original synthetic examples only. Human language review remains necessary.
+
+0.18.1: representative paired activities can include separate authored object/location arguments. Unknown slots and malformed or quoted clause variants remain outside the pattern scope.

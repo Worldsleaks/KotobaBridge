@@ -35,6 +35,8 @@ add('l10.intention','intention-tsumori',[plainVerb,literal('つもりです','�
 add('l11.desire','desire-tai',[stem,literal('たい','たいです','たくない','たくないです','たかった','たかったです','たくなかったです','たいですか')],actionPrefixes);
 add('l11.examples','example-tari',[tari,literal('、'),tari,literal('する','します','しました','しません','しますか')],actionPrefixes);
 add('l11.examples','example-tari-pair',[tari,tari,literal('する','します','しました','しません','しますか')],actionPrefixes);
+add('l11.examples','example-tari-two-arguments',[tari,literal('、'),...argument,tari,literal('する','します','しました','しません','しますか')],actionPrefixes);
+add('l11.examples','example-tari-two-arguments-pair',[tari,...argument,tari,literal('する','します','しました','しません','しますか')],actionPrefixes);
 add('l11.experience','experience-koto',[past,literal('ことがあります','ことがある','ことがありません','ことがない','ことがありますか')],actionPrefixes);
 add('l12.explanation','explanation-plain',[plain,literal('んです','んですか','のです','のですか','んだ')],actionPrefixes);
 add('l12.explanation','explanation-nominal',[combine(noun,na),literal('なんです','なんですか','なのです','なのですか','なんだ')],[[],topic]);

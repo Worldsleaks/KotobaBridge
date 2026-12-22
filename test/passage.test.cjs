@@ -46,7 +46,7 @@ t('0.15 bounded source, Unicode and CLI rejects malformed data without echoing s
  const c=confirm(p,[pick(p,'q','どこ')]),good=JSON.stringify({source:s,confirmation:c}),out=run('--passage-handoff',good);a.equal(out.status,0,out.stderr);a.deepEqual(JSON.parse(out.stdout),kb.passageHandoff(s,c));
  for(const bad of [good.replace('"createdAt":0','"createdAt":0e0'),good.replace('"schemaVersion":"1.0.0"','"schemaVersion":"1.0.0","schemaVersion":"1.0.0"'),Buffer.from([0xc0,0x80]),' '.repeat(32769)]){const r=run('--passage-handoff',bad);a.equal(r.status,2);a.equal(r.stdout,'');}
 });
-t('0.18.0 complex passage cross-turn offsets, punctuation and exact source invariants',()=>{
+t('0.18.1 complex passage cross-turn offsets, punctuation and exact source invariants',()=>{
  const phrases=['ここです。','𠮷は学生です。🐕','  あそこです。\r\n','か\u3099 です。','「ここ」です。','？！？','これは新しい時計です。','駅はどこですか。','はい、学生です。'];
  let packets=0;
  for(const left of phrases)for(const right of phrases){
