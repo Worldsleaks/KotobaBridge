@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge rich analysis v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "base",
+    "sources",
+    "matches",
+    "stats",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "engineVersion",
+        "lexiconVersion",
+        "language",
+        "sourceText",
+        "segmentation",
+        "profileProvided",
+        "tokens",
+        "stats",
+        "limitations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "engineVersion": {
+          "type": "string"
+        },
+        "lexiconVersion": {
+          "type": "string"
+        },
+        "language": {
+          "const": "ja"
+        },
+        "sourceText": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "segmentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "locale",
+            "granularity",
+            "reproducibility"
+          ],
+          "properties": {
+            "method": {
+              "const": "Intl.Segmenter"
+            },
+            "locale": {
+              "type": "string"
+            },
+            "granularity": {
+              "const": "word"
+            },
+            "reproducibility": {
+              "const": "runtime-dependent"
+            }
+          }
+        },
+        "profileProvided": {
+          "type": "boolean"
+        },
+        "tokens": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "surface",
+              "lookupForm",
+              "kind",
+              "span",
+              "lexicalStatus",
+              "profileState",
+              "candidates"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "surface": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lookupForm": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "japanese-word",
+                  "other-word",
+                  "space",
+                  "punctuation",
+                  "symbol"
+                ]
+              },
+              "span": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "utf16Start",
+                  "utf16End",
+                  "codePointStart",
+                  "codePointEnd"
+                ],
+                "properties": {
+                  "utf16Start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "utf16End": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "codePointStart": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "codePointEnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "lexicalStatus": {
+                "enum": [
+                  "matched",
+                  "ambiguous",
+                  "unmatched",
+                  "not-applicable"
+                ]
+              },
+              "profileState": {
+                "enum": [
+                  "known",
+                  "learning",
+                  "unspecified",
+                  "not-applicable"
+                ]
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "reading",
+                    "pos",
+                    "glossEs",
+                    "profileState"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^kb\\.lex\\.[a-z][a-z0-9-]{0,62}$"
+                    },
+                    "reading": {
+                      "type": "string"
+                    },
+                    "pos": {
+                      "type": "string"
+                    },
+                    "glossEs": {
+                      "type": "string"
+                    },
+                    "profileState": {
+                      "enum": [
+                        "known",
+                        "learning",
+                        "unspecified"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "japaneseWords",
+            "otherWords",
+            "spaces",
+            "punctuation",
+            "symbols",
+            "matched",
+            "ambiguous",
+            "unmatched",
+            "profileKnown",
+            "profileLearning",
+            "profileUnspecified"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "japaneseWords": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "otherWords": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "spaces": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "punctuation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "symbols": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "matched": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ambiguous": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unmatched": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "profileKnown": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "profileLearning": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "profileUnspecified": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "version",
+              "license",
+              "sourceUrl",
+              "attribution"
+            ],
+            "properties": {
+              "id": {
+                "const": "authored:authored-2"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "const": "authored-2"
+              },
+              "license": {
+                "const": "MIT"
+              },
+              "sourceUrl": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attribution": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "version",
+              "sourceSha256",
+              "sourceUrl",
+              "converterUrl",
+              "license",
+              "licenseUrl",
+              "licenseStatementUrl",
+              "attribution"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^jmdict:[a-f0-9]{64}$"
+              },
+              "name": {
+                "const": "JMdict (EDRDG)"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "sourceSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "sourceUrl": {
+                "const": "https://www.edrdg.org/jmdict/j_jmdict.html"
+              },
+              "converterUrl": {
+                "const": "https://github.com/scriptin/jmdict-simplified"
+              },
+              "license": {
+                "const": "CC-BY-SA-4.0"
+              },
+              "licenseUrl": {
+                "const": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "licenseStatementUrl": {
+                "const": "https://www.edrdg.org/edrdg/newlic.html"
+              },
+              "attribution": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "maxItems": 2,
+      "minItems": 1
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "surface",
+          "lookupForm",
+          "tokenStart",
+          "tokenEnd",
+          "span",
+          "status",
+          "overlapsOtherMatches",
+          "candidates"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "surface": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "lookupForm": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "tokenStart": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tokenEnd": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utf16Start",
+              "utf16End",
+              "codePointStart",
+              "codePointEnd"
+            ],
+            "properties": {
+              "utf16Start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "utf16End": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "codePointStart": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "codePointEnd": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "ambiguous"
+            ]
+          },
+          "overlapsOtherMatches": {
+            "type": "boolean"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "sourceId",
+                "entryId",
+                "senseIndex",
+                "lemma",
+                "lemmaReading",
+                "surfaceReading",
+                "posTags",
+                "conjugationClass",
+                "inflection",
+                "glosses",
+                "usageTags"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "entryId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "senseIndex": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  ]
+                },
+                "lemma": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "lemmaReading": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "surfaceReading": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "posTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                  },
+                  "maxItems": 32,
+                  "minItems": 1
+                },
+                "conjugationClass": {
+                  "enum": [
+                    "none",
+                    "godan",
+                    "ichidan",
+                    "suru",
+                    "kuru",
+                    "iku",
+                    "aru",
+                    "i-adjective",
+                    "ii",
+                    "unclassified"
+                  ]
+                },
+                "inflection": {
+                  "enum": [
+                    "dictionary",
+                    "polite-nonpast",
+                    "polite-negative",
+                    "polite-past",
+                    "polite-past-negative",
+                    "plain-negative",
+                    "plain-past-negative",
+                    "plain-past",
+                    "te"
+                  ]
+                },
+                "glosses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "lang",
+                      "text"
+                    ],
+                    "properties": {
+                      "lang": {
+                        "enum": [
+                          "spa",
+                          "eng"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      }
+                    }
+                  },
+                  "maxItems": 16,
+                  "minItems": 1
+                },
+                "usageTags": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kanji",
+                    "kana",
+                    "misc",
+                    "field",
+                    "dialect"
+                  ],
+                  "properties": {
+                    "kanji": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                      }
+                    },
+                    "kana": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                      }
+                    },
+                    "misc": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                      }
+                    },
+                    "field": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                      }
+                    },
+                    "dialect": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "maxItems": 64,
+            "minItems": 1
+          }
+        }
+      },
+      "maxItems": 4000
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "matches",
+        "candidates",
+        "ambiguousMatches",
+        "overlappingMatches",
+        "tokensWithAnyMatch"
+      ],
+      "properties": {
+        "matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguousMatches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overlappingMatches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokensWithAnyMatch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  }
+}

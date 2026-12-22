@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": "2.0.0",
+  "engineVersion": "0.2.0",
+  "base": {
+    "schemaVersion": "1.0.0",
+    "engineVersion": "0.2.0",
+    "lexiconVersion": "seed-1",
+    "language": "ja",
+    "sourceText": "昨日は学校に行きました。水を飲まなかった。高かった。",
+    "segmentation": {
+      "method": "Intl.Segmenter",
+      "locale": "ja",
+      "granularity": "word",
+      "reproducibility": "runtime-dependent"
+    },
+    "profileProvided": false,
+    "tokens": [
+      {
+        "index": 0,
+        "surface": "昨日",
+        "lookupForm": "昨日",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 0,
+          "utf16End": 2,
+          "codePointStart": 0,
+          "codePointEnd": 2
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 1,
+        "surface": "は",
+        "lookupForm": "は",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 2,
+          "utf16End": 3,
+          "codePointStart": 2,
+          "codePointEnd": 3
+        },
+        "lexicalStatus": "matched",
+        "profileState": "unspecified",
+        "candidates": [
+          {
+            "id": "kb.lex.wa-topic",
+            "reading": "わ",
+            "pos": "particle",
+            "glossEs": "posible marcador de tema (se pronuncia wa como partícula)",
+            "profileState": "unspecified"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "surface": "学校",
+        "lookupForm": "学校",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 3,
+          "utf16End": 5,
+          "codePointStart": 3,
+          "codePointEnd": 5
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 3,
+        "surface": "に",
+        "lookupForm": "に",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 5,
+          "utf16End": 6,
+          "codePointStart": 5,
+          "codePointEnd": 6
+        },
+        "lexicalStatus": "matched",
+        "profileState": "unspecified",
+        "candidates": [
+          {
+            "id": "kb.lex.ni",
+            "reading": "に",
+            "pos": "particle",
+            "glossEs": "posible marcador de destino, tiempo u otras funciones",
+            "profileState": "unspecified"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "surface": "行き",
+        "lookupForm": "行き",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 6,
+          "utf16End": 8,
+          "codePointStart": 6,
+          "codePointEnd": 8
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 5,
+        "surface": "ま",
+        "lookupForm": "ま",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 8,
+          "utf16End": 9,
+          "codePointStart": 8,
+          "codePointEnd": 9
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 6,
+        "surface": "した",
+        "lookupForm": "した",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 9,
+          "utf16End": 11,
+          "codePointStart": 9,
+          "codePointEnd": 11
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 7,
+        "surface": "。",
+        "lookupForm": "。",
+        "kind": "punctuation",
+        "span": {
+          "utf16Start": 11,
+          "utf16End": 12,
+          "codePointStart": 11,
+          "codePointEnd": 12
+        },
+        "lexicalStatus": "not-applicable",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 8,
+        "surface": "水",
+        "lookupForm": "水",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 12,
+          "utf16End": 13,
+          "codePointStart": 12,
+          "codePointEnd": 13
+        },
+        "lexicalStatus": "matched",
+        "profileState": "unspecified",
+        "candidates": [
+          {
+            "id": "kb.lex.mizu",
+            "reading": "みず",
+            "pos": "noun",
+            "glossEs": "agua",
+            "profileState": "unspecified"
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "surface": "を",
+        "lookupForm": "を",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 13,
+          "utf16End": 14,
+          "codePointStart": 13,
+          "codePointEnd": 14
+        },
+        "lexicalStatus": "matched",
+        "profileState": "unspecified",
+        "candidates": [
+          {
+            "id": "kb.lex.wo",
+            "reading": "お",
+            "pos": "particle",
+            "glossEs": "posible marcador de objeto (se pronuncia o como partícula)",
+            "profileState": "unspecified"
+          }
+        ]
+      },
+      {
+        "index": 10,
+        "surface": "飲",
+        "lookupForm": "飲",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 14,
+          "utf16End": 15,
+          "codePointStart": 14,
+          "codePointEnd": 15
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 11,
+        "surface": "ま",
+        "lookupForm": "ま",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 15,
+          "utf16End": 16,
+          "codePointStart": 15,
+          "codePointEnd": 16
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 12,
+        "surface": "なか",
+        "lookupForm": "なか",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 16,
+          "utf16End": 18,
+          "codePointStart": 16,
+          "codePointEnd": 18
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 13,
+        "surface": "っ",
+        "lookupForm": "っ",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 18,
+          "utf16End": 19,
+          "codePointStart": 18,
+          "codePointEnd": 19
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 14,
+        "surface": "た",
+        "lookupForm": "た",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 19,
+          "utf16End": 20,
+          "codePointStart": 19,
+          "codePointEnd": 20
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 15,
+        "surface": "。",
+        "lookupForm": "。",
+        "kind": "punctuation",
+        "span": {
+          "utf16Start": 20,
+          "utf16End": 21,
+          "codePointStart": 20,
+          "codePointEnd": 21
+        },
+        "lexicalStatus": "not-applicable",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 16,
+        "surface": "高",
+        "lookupForm": "高",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 21,
+          "utf16End": 22,
+          "codePointStart": 21,
+          "codePointEnd": 22
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 17,
+        "surface": "か",
+        "lookupForm": "か",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 22,
+          "utf16End": 23,
+          "codePointStart": 22,
+          "codePointEnd": 23
+        },
+        "lexicalStatus": "matched",
+        "profileState": "unspecified",
+        "candidates": [
+          {
+            "id": "kb.lex.ka-question",
+            "reading": "か",
+            "pos": "particle",
+            "glossEs": "posible marcador de pregunta",
+            "profileState": "unspecified"
+          }
+        ]
+      },
+      {
+        "index": 18,
+        "surface": "っ",
+        "lookupForm": "っ",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 23,
+          "utf16End": 24,
+          "codePointStart": 23,
+          "codePointEnd": 24
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 19,
+        "surface": "た",
+        "lookupForm": "た",
+        "kind": "japanese-word",
+        "span": {
+          "utf16Start": 24,
+          "utf16End": 25,
+          "codePointStart": 24,
+          "codePointEnd": 25
+        },
+        "lexicalStatus": "unmatched",
+        "profileState": "not-applicable",
+        "candidates": []
+      },
+      {
+        "index": 20,
+        "surface": "。",
+        "lookupForm": "。",
+        "kind": "punctuation",
+        "span": {
+          "utf16Start": 25,
+          "utf16End": 26,
+          "codePointStart": 25,
+          "codePointEnd": 26
+        },
+        "lexicalStatus": "not-applicable",
+        "profileState": "not-applicable",
+        "candidates": []
+      }
+    ],
+    "stats": {
+      "total": 21,
+      "japaneseWords": 18,
+      "otherWords": 0,
+      "spaces": 0,
+      "punctuation": 3,
+      "symbols": 0,
+      "matched": 5,
+      "ambiguous": 0,
+      "unmatched": 13,
+      "profileKnown": 0,
+      "profileLearning": 0,
+      "profileUnspecified": 5
+    },
+    "limitations": [
+      "Word boundaries depend on runtime ICU and Unicode data.",
+      "Exact seed-lexicon matches are possible senses, not a contextual morphological parse.",
+      "Profile states are supplied by the caller, not proficiency measurements.",
+      "Unmatched tokens are outside this small lexicon or segmentation, not necessarily unknown to the learner."
+    ]
+  },
+  "sources": [
+    {
+      "id": "authored:authored-2",
+      "name": "KotobaBridge original reference lexicon",
+      "version": "authored-2",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/Worldsleaks/KotobaBridge",
+      "attribution": "Worldsleaks; independently written Spanish glosses and rule-generated candidate forms"
+    }
+  ],
+  "matches": [
+    {
+      "index": 0,
+      "surface": "昨日",
+      "lookupForm": "昨日",
+      "tokenStart": 0,
+      "tokenEnd": 1,
+      "span": {
+        "utf16Start": 0,
+        "utf16End": 2,
+        "codePointStart": 0,
+        "codePointEnd": 2
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.kinou",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.kinou",
+          "senseIndex": null,
+          "lemma": "昨日",
+          "lemmaReading": "きのう",
+          "surfaceReading": "きのう",
+          "posTags": [
+            "noun"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "ayer"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "surface": "は",
+      "lookupForm": "は",
+      "tokenStart": 1,
+      "tokenEnd": 2,
+      "span": {
+        "utf16Start": 2,
+        "utf16End": 3,
+        "codePointStart": 2,
+        "codePointEnd": 3
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.wa-topic",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.wa-topic",
+          "senseIndex": null,
+          "lemma": "は",
+          "lemmaReading": "わ",
+          "surfaceReading": "わ",
+          "posTags": [
+            "particle"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "posible marcador de tema (se pronuncia wa como partícula)"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "surface": "学校",
+      "lookupForm": "学校",
+      "tokenStart": 2,
+      "tokenEnd": 3,
+      "span": {
+        "utf16Start": 3,
+        "utf16End": 5,
+        "codePointStart": 3,
+        "codePointEnd": 5
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.gakkou",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.gakkou",
+          "senseIndex": null,
+          "lemma": "学校",
+          "lemmaReading": "がっこう",
+          "surfaceReading": "がっこう",
+          "posTags": [
+            "noun"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "escuela"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "surface": "に",
+      "lookupForm": "に",
+      "tokenStart": 3,
+      "tokenEnd": 4,
+      "span": {
+        "utf16Start": 5,
+        "utf16End": 6,
+        "codePointStart": 5,
+        "codePointEnd": 6
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.ni",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.ni",
+          "senseIndex": null,
+          "lemma": "に",
+          "lemmaReading": "に",
+          "surfaceReading": "に",
+          "posTags": [
+            "particle"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "posible marcador de destino, tiempo u otras funciones"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "surface": "行きました",
+      "lookupForm": "行きました",
+      "tokenStart": 4,
+      "tokenEnd": 7,
+      "span": {
+        "utf16Start": 6,
+        "utf16End": 11,
+        "codePointStart": 6,
+        "codePointEnd": 11
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.iku",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.iku",
+          "senseIndex": null,
+          "lemma": "行く",
+          "lemmaReading": "いく",
+          "surfaceReading": "いきました",
+          "posTags": [
+            "verb"
+          ],
+          "conjugationClass": "iku",
+          "inflection": "polite-past",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "ir"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "surface": "した",
+      "lookupForm": "した",
+      "tokenStart": 6,
+      "tokenEnd": 7,
+      "span": {
+        "utf16Start": 9,
+        "utf16End": 11,
+        "codePointStart": 9,
+        "codePointEnd": 11
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.suru",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.suru",
+          "senseIndex": null,
+          "lemma": "する",
+          "lemmaReading": "する",
+          "surfaceReading": "した",
+          "posTags": [
+            "verb"
+          ],
+          "conjugationClass": "suru",
+          "inflection": "plain-past",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "hacer"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "surface": "水",
+      "lookupForm": "水",
+      "tokenStart": 8,
+      "tokenEnd": 9,
+      "span": {
+        "utf16Start": 12,
+        "utf16End": 13,
+        "codePointStart": 12,
+        "codePointEnd": 13
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.mizu",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.mizu",
+          "senseIndex": null,
+          "lemma": "水",
+          "lemmaReading": "みず",
+          "surfaceReading": "みず",
+          "posTags": [
+            "noun"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "agua"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "surface": "を",
+      "lookupForm": "を",
+      "tokenStart": 9,
+      "tokenEnd": 10,
+      "span": {
+        "utf16Start": 13,
+        "utf16End": 14,
+        "codePointStart": 13,
+        "codePointEnd": 14
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": false,
+      "candidates": [
+        {
+          "id": "kb.lex.wo",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.wo",
+          "senseIndex": null,
+          "lemma": "を",
+          "lemmaReading": "お",
+          "surfaceReading": "お",
+          "posTags": [
+            "particle"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "posible marcador de objeto (se pronuncia o como partícula)"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "surface": "飲まなかった",
+      "lookupForm": "飲まなかった",
+      "tokenStart": 10,
+      "tokenEnd": 15,
+      "span": {
+        "utf16Start": 14,
+        "utf16End": 20,
+        "codePointStart": 14,
+        "codePointEnd": 20
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.nomu",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.nomu",
+          "senseIndex": null,
+          "lemma": "飲む",
+          "lemmaReading": "のむ",
+          "surfaceReading": "のまなかった",
+          "posTags": [
+            "verb"
+          ],
+          "conjugationClass": "godan",
+          "inflection": "plain-past-negative",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "beber"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "surface": "なかった",
+      "lookupForm": "なかった",
+      "tokenStart": 12,
+      "tokenEnd": 15,
+      "span": {
+        "utf16Start": 16,
+        "utf16End": 20,
+        "codePointStart": 16,
+        "codePointEnd": 20
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.aru",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.aru",
+          "senseIndex": null,
+          "lemma": "ある",
+          "lemmaReading": "ある",
+          "surfaceReading": "なかった",
+          "posTags": [
+            "verb"
+          ],
+          "conjugationClass": "aru",
+          "inflection": "plain-past-negative",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "haber; existir (objeto o entidad inanimada)"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "surface": "高かった",
+      "lookupForm": "高かった",
+      "tokenStart": 16,
+      "tokenEnd": 20,
+      "span": {
+        "utf16Start": 21,
+        "utf16End": 25,
+        "codePointStart": 21,
+        "codePointEnd": 25
+      },
+      "status": "ambiguous",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.takai-high",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.takai-high",
+          "senseIndex": null,
+          "lemma": "高い",
+          "lemmaReading": "たかい",
+          "surfaceReading": "たかかった",
+          "posTags": [
+            "i-adjective"
+          ],
+          "conjugationClass": "i-adjective",
+          "inflection": "plain-past",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "alto"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        },
+        {
+          "id": "kb.lex.takai-price",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.takai-price",
+          "senseIndex": null,
+          "lemma": "高い",
+          "lemmaReading": "たかい",
+          "surfaceReading": "たかかった",
+          "posTags": [
+            "i-adjective"
+          ],
+          "conjugationClass": "i-adjective",
+          "inflection": "plain-past",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "caro"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "surface": "か",
+      "lookupForm": "か",
+      "tokenStart": 17,
+      "tokenEnd": 18,
+      "span": {
+        "utf16Start": 22,
+        "utf16End": 23,
+        "codePointStart": 22,
+        "codePointEnd": 23
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.ka-question",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.ka-question",
+          "senseIndex": null,
+          "lemma": "か",
+          "lemmaReading": "か",
+          "surfaceReading": "か",
+          "posTags": [
+            "particle"
+          ],
+          "conjugationClass": "none",
+          "inflection": "dictionary",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "posible marcador de pregunta"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "surface": "かった",
+      "lookupForm": "かった",
+      "tokenStart": 17,
+      "tokenEnd": 20,
+      "span": {
+        "utf16Start": 22,
+        "utf16End": 25,
+        "codePointStart": 22,
+        "codePointEnd": 25
+      },
+      "status": "candidate",
+      "overlapsOtherMatches": true,
+      "candidates": [
+        {
+          "id": "kb.lex.kau",
+          "sourceId": "authored:authored-2",
+          "entryId": "kb.lex.kau",
+          "senseIndex": null,
+          "lemma": "買う",
+          "lemmaReading": "かう",
+          "surfaceReading": "かった",
+          "posTags": [
+            "verb"
+          ],
+          "conjugationClass": "godan",
+          "inflection": "plain-past",
+          "glosses": [
+            {
+              "lang": "spa",
+              "text": "comprar"
+            }
+          ],
+          "usageTags": {
+            "kanji": [],
+            "kana": [],
+            "misc": [],
+            "field": [],
+            "dialect": []
+          }
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "matches": 13,
+    "candidates": 14,
+    "ambiguousMatches": 1,
+    "overlappingMatches": 7,
+    "tokensWithAnyMatch": 18
+  },
+  "limitations": [
+    "Whole ICU word-token boundaries only; no contextual morphological parser.",
+    "Overlapping dictionary and inflection candidates are not a selected segmentation or resolved meaning.",
+    "Conjugation candidates are limited to explicitly classified authored lemmas; external dictionary candidates are exact-form only.",
+    "Rich matches carry no learner credit, mastery estimate or automatic course mapping.",
+    "Imported source SHA-256 is recorded provenance, not upstream authenticity verification."
+  ]
+}

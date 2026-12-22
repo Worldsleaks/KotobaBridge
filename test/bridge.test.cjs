@@ -32,7 +32,7 @@ function verifyInvariants(result){
  assert.equal(s.japaneseWords,s.matched+s.ambiguous+s.unmatched);
  assert.equal(s.matched,s.profileKnown+s.profileLearning+s.profileUnspecified);
 }
-test('version and CommonJS contract',()=>{assert.equal(VERSION,'0.1.0');assert.equal(analyze('').schemaVersion,'1.0.0');});
+test('version and CommonJS contract',()=>{assert.equal(VERSION,require('../package.json').version);assert.equal(analyze('').schemaVersion,'1.0.0');});
 test('ESM export uses identical implementation',async()=>{const m=await import('../index.js');assert.deepEqual(m.analyze('犬'),analyze('犬'));});
 test('exact demo coverage and candidate readings',()=>{
  const r=analyze('これは私の新しい自転車です。');
@@ -144,5 +144,5 @@ test('checked-in game interchange fixture matches profile analysis and invariant
  const fixture=JSON.parse(fs.readFileSync(path.join(root,'examples/analysis.json'),'utf8'));
  const profile=JSON.parse(fs.readFileSync(path.join(root,'examples/profile.json'),'utf8'));
  verifyInvariants(fixture);
- assert.deepEqual(fixture,analyze(fixture.sourceText,{profile}));
+ assert.deepEqual({...fixture,engineVersion:VERSION},analyze(fixture.sourceText,{profile}));
 });

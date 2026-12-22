@@ -2,11 +2,13 @@
 'use strict';
 const fs=require('node:fs');
 const {TextDecoder}=require('node:util');
-const {analyze, listLexemes, VERSION, MAX_UTF16}=require('./src/bridge.cjs');
-const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH]\n       kotobabridge --lexemes | --version | --help\nOutputs UTF-8 JSON. No automatic upload or storage.';
+const {analyze, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16}=require('./src/bridge.cjs');
+const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--rich [--dictionary PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\nOutputs UTF-8 JSON. No automatic upload or storage.';
 function readBounded(path, max){
- const fd=path==='-'?0:fs.openSync(path,'r');
+ const ownsFd=path!=='-';
+ const fd=ownsFd?fs.openSync(path,fs.constants.O_RDONLY|(fs.constants.O_NONBLOCK||0)):0;
  try{
+   if(ownsFd&&(!fs.fstatSync(fd).isFile()||fs.fstatSync(fd).size>max))throw new RangeError('expected a bounded regular input file');
    const chunks=[];let total=0;
    while(true){
      const chunk=Buffer.alloc(Math.min(8192,max+1-total));
@@ -17,15 +19,21 @@ function readBounded(path, max){
      chunks.push(chunk.subarray(0,n));
    }
    return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Buffer.concat(chunks));
- }finally{if(fd!==0)fs.closeSync(fd);}
+ }finally{if(ownsFd)fs.closeSync(fd);}
 }
 function main(args){
  if(args.length===1 && args[0]==='--help'){ console.log(HELP);return;}
  if(args.length===1 && args[0]==='--version'){console.log(VERSION);return;}
  if(args.length===1 && args[0]==='--lexemes'){console.log(JSON.stringify(listLexemes(),null,2));return;}
- let source, inputValue, profilePath;
+ if(args.length===1 && args[0]==='--rich-info'){console.log(JSON.stringify(richLexiconInfo(),null,2));return;}
+ let source, inputValue, profilePath, dictionaryPath, rich=false;
  for(let i=0;i<args.length;i++){
    const flag=args[i];
+   if(flag==='--rich'){if(rich)throw new Error('duplicate --rich');rich=true;continue;}
+   if(flag==='--dictionary'){
+     if(dictionaryPath!==undefined||i+1>=args.length)throw new Error('invalid --dictionary');
+     dictionaryPath=args[++i]; continue;
+   }
    if(flag==='--profile'){
      if(profilePath!==undefined||i+1>=args.length) throw new Error('invalid --profile');
      profilePath=args[++i]; continue;
@@ -38,8 +46,10 @@ function main(args){
    }
  }
  if(source===undefined) throw new Error('missing input source; use --help');
+ if(dictionaryPath!==undefined&&!rich)throw new Error('--dictionary requires --rich');
  const options=profilePath===undefined?undefined:{profile:JSON.parse(readBounded(profilePath,512000))};
  const text=source==='--text'?inputValue:readBounded(source==='--stdin'?'-':inputValue,MAX_UTF16*4);
- console.log(JSON.stringify(analyze(text,options),null,2));
+ const fn=rich?(dictionaryPath===undefined?analyzeRich:createAnalyzer({dictionaryPack:JSON.parse(readBounded(dictionaryPath,32*1024*1024))}).analyzeRich):analyze;
+ console.log(JSON.stringify(fn(text,options),null,2));
 }
 try{main(process.argv.slice(2));}catch(e){console.error('kotobabridge: '+e.message);process.exitCode=2;}

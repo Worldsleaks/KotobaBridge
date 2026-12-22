@@ -2,17 +2,34 @@
 
 # KotobaBridge · 言葉の橋
 
-**Japanese text analysis for immersive learning · v0.1.0**
+**Japanese text analysis for immersive learning · v0.2.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
 
-## 0.1.0 — Text analysis foundation
+## 0.2.0 — Rich lexical and inflection candidates
+
+- **261 original form records / 185 sense IDs**, 1,096 normalized lookup forms and 1,149 indexed candidates (including rule-generated forms).
+- Independently authored Spanish glosses and explicit godan/ichidan, irregular verb and i-adjective patterns; no guess based on a る suffix alone.
+- Full conjugation candidates across ICU word boundaries, exact source spans, all same-span alternatives and explicit overlap flags.
+- Optional bounded **selected JMdict-simplified import** from a local verified-hash JSON snapshot, preserving restrictions, language and usage tags; separate CC BY-SA 4.0 pack attribution. No upstream dictionary is bundled.
+- Opt in using `analyzeRich` / `--rich`; v2 output embeds the original v1 analysis. Existing `analyze`, v1 profile and CLI defaults remain compatible.
+
+```bash
+node cli.cjs --rich --text "昨日は学校に行きました。水を飲まなかった。"
+node cli.cjs --rich-info
+```
+
+[Rich contract](docs/RICH-ANALYSIS.md) · [Dictionary importer](docs/DICTIONARIES.md) · [Linguistic methodology](docs/LINGUISTIC-SOURCES.md) · [Deep scan](docs/AUDIT-0.2.0.md)
+
+Rich candidates are not a contextual parse or resolved meaning; overlapping candidates deliberately remain unresolved. The new IDs are not mapped to progress, and no existing app has been changed. Importer validated on synthetic fixtures, not a live upstream full dictionary.
+
+## 0.1.0 — Text analysis foundation (preserved interface)
 
 - Japanese word segmentation via the platform's Japanese `Intl.Segmenter`; exact UTF-16 and Unicode code-point offsets.
 - A small independently authored seed lexicon: 57 form entries, 51 sense IDs, kana readings and short Spanish glosses.
@@ -79,7 +96,7 @@ The CLI emits a UTF-8 JSON result and exits with status 2 on invalid input. It d
 | [Hikari Academy](https://hikari-academy.vercel.app) | Local browser analysis and optional study suggestions |
 | Nihongo Life | Precomputed versioned JSON content packs used offline in Godot |
 
-**No existing project is modified by this release.** Consumers must pin a compatible version and explicitly review mappings between their own stable IDs and KotobaBridge's independent seed IDs. Analysis is not evidence of mastery.
+**No existing project is modified by either release.** Consumers must pin a compatible version and explicitly review mappings between their own stable IDs and KotobaBridge's independent seed IDs. Analysis is not evidence of mastery.
 
 [Integration contract](docs/INTEGRATION.md) · [Roadmap](docs/ROADMAP.md) · [Development and limitations](docs/VALIDATION.md) · [Changelog](CHANGELOG.md) · [Analysis schema](schemas/analysis-v1.schema.json) · [Profile schema](schemas/profile-v1.schema.json)
 

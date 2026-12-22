@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge selected dictionary pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "source",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "sourceSha256",
+        "sourceUrl",
+        "converterUrl",
+        "license",
+        "licenseUrl",
+        "licenseStatementUrl",
+        "attribution"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^jmdict:[a-f0-9]{64}$"
+        },
+        "name": {
+          "const": "JMdict (EDRDG)"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceUrl": {
+          "const": "https://www.edrdg.org/jmdict/j_jmdict.html"
+        },
+        "converterUrl": {
+          "const": "https://github.com/scriptin/jmdict-simplified"
+        },
+        "license": {
+          "const": "CC-BY-SA-4.0"
+        },
+        "licenseUrl": {
+          "const": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "licenseStatementUrl": {
+          "const": "https://www.edrdg.org/edrdg/newlic.html"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entryId",
+          "senseIndex",
+          "form",
+          "reading",
+          "posTags",
+          "glosses",
+          "usageTags"
+        ],
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,11}$"
+          },
+          "senseIndex": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "reading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "posTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[-a-zA-Z0-9]{1,32}$"
+            },
+            "maxItems": 32,
+            "minItems": 1
+          },
+          "glosses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lang",
+                "text"
+              ],
+              "properties": {
+                "lang": {
+                  "enum": [
+                    "spa",
+                    "eng"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              }
+            },
+            "maxItems": 16,
+            "minItems": 1
+          },
+          "usageTags": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kanji",
+              "kana",
+              "misc",
+              "field",
+              "dialect"
+            ],
+            "properties": {
+              "kanji": {
+                "type": "array",
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                }
+              },
+              "kana": {
+                "type": "array",
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                }
+              },
+              "misc": {
+                "type": "array",
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                }
+              },
+              "field": {
+                "type": "array",
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                }
+              },
+              "dialect": {
+                "type": "array",
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[-a-zA-Z0-9]{1,32}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxItems": 10000,
+      "minItems": 1
+    }
+  }
+}

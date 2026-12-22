@@ -1,4 +1,6 @@
-# Integration contract v1
+# Integration contract v1 (preserved in 0.2.0)
+
+For the opt-in v2 envelope and candidate semantics, see [Rich analysis](RICH-ANALYSIS.md). Existing apps must continue to consume v1 or explicitly adopt v2; no migration is automatic.
 
 ## Direction of responsibility
 

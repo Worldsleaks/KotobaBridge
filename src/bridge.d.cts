@@ -14,3 +14,22 @@ export const SCHEMA_VERSION: '1.0.0';
 export const MAX_UTF16: number;
 export function analyze(text:string, options?:Options):Analysis;
 export function listLexemes():Lexeme[];
+
+
+export type Inflection = 'dictionary'|'polite-nonpast'|'polite-negative'|'polite-past'|'polite-past-negative'|'plain-negative'|'plain-past-negative'|'plain-past'|'te';
+export type ConjugationClass = 'none'|'godan'|'ichidan'|'suru'|'kuru'|'iku'|'aru'|'i-adjective'|'ii'|'unclassified';
+export interface Gloss {lang:'spa'|'eng';text:string;}
+export interface AuthoredSource {id:string;name:string;version:string;license:'MIT';sourceUrl:string;attribution:string;}
+export interface DictionarySource {id:string;name:string;version:string;sourceSha256:string;sourceUrl:string;converterUrl:string;license:'CC-BY-SA-4.0';licenseUrl:string;licenseStatementUrl:string;attribution:string;}
+export interface UsageTags {kanji:string[];kana:string[];misc:string[];field:string[];dialect:string[];}
+export interface DictionaryEntry {entryId:string;senseIndex:number;form:string;reading:string;posTags:string[];glosses:Gloss[];usageTags:UsageTags;}
+export interface DictionaryPack {schemaVersion:'1.0.0';source:DictionarySource;entries:DictionaryEntry[];}
+export interface RichCandidate {id:string;sourceId:string;entryId:string;senseIndex:number|null;lemma:string;lemmaReading:string;surfaceReading:string;posTags:string[];conjugationClass:ConjugationClass;inflection:Inflection;glosses:Gloss[];usageTags:UsageTags;}
+export interface RichMatch {index:number;surface:string;lookupForm:string;tokenStart:number;tokenEnd:number;span:Span;status:'candidate'|'ambiguous';overlapsOtherMatches:boolean;candidates:RichCandidate[];}
+export interface RichAnalysis {schemaVersion:'2.0.0';engineVersion:string;base:Analysis;sources:(AuthoredSource|DictionarySource)[];matches:RichMatch[];stats:{matches:number;candidates:number;ambiguousMatches:number;overlappingMatches:number;tokensWithAnyMatch:number};limitations:string[];}
+export interface RichLexiconInfo {source:AuthoredSource;entries:number;senseIds:number;lookupForms:number;indexedCandidates:number;}
+export const RICH_SCHEMA_VERSION:'2.0.0';
+export function analyzeRich(text:string,options?:Options):RichAnalysis;
+export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
+export function richLexiconInfo():RichLexiconInfo;
+

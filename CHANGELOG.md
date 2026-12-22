@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-22
+
+- Rich analysis v2 opt-in, legacy v1 retained without breaking profile or interchange.
+- 261 authored records / 185 sense IDs, 1,096 lookup forms and 1,149 indexed candidates.
+- Explicit limited conjugation classes, readings, ambiguity and overlaps with exact source spans.
+- Optional selected JMdict-simplified JSON converter, source hash, restrictions, usage flags and separate license attribution; no external data bundled.
+- Bounded import/analysis, no-clobber output, normalization-collision and conflicting-sense rejection, 37 local tests including pre-publication audit hotfixes.
+- See [deep scan](docs/AUDIT-0.2.0.md); no contextual disambiguation, real app migration, teacher review or live full-dictionary validation.
+
 ## 0.1.0 — 2026-12-22
 
 Initial independent JavaScript library and CLI.
