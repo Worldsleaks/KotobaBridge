@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.9.2**
+**Japanese text analysis for immersive learning · v0.10.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.2-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.10.0 — Opt-in extended grammar v2
+
+`analyzeGrammarV2(text)` adds six conservative complete-clause frames: polite i-/na-adjective predicates, て requests, permission, prohibition and ている polite forms. Exact authored lexical candidates and original spans; ambiguous or unsupported clauses abstain. The original `analyzeGrammar` v1 API, schemas, mapping and native handoff remain unchanged. [Grammar guide](docs/GRAMMAR.md) · [Audit](docs/AUDIT-0.10.0.md).
 
 ## 0.9.2 — Reviewed grammar and delimiter hardening
 

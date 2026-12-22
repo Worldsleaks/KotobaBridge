@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.9.2';
+const VERSION = '0.10.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;

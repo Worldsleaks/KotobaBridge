@@ -86,3 +86,7 @@ export interface GrammarRole {role:string;surface:string;span:Span;}
 export interface GrammarSentence {span:Span;status:'matched'|'ambiguous'|'unrecognized';frame:{id:string;roles:GrammarRole[]}|null;}
 export interface GrammarAnalysis {schemaVersion:'1.0.0';engineVersion:string;sourceText:string;sentences:GrammarSentence[];limitations:string[];}
 export function analyzeGrammar(text:string):GrammarAnalysis;
+
+export const GRAMMAR_V2_SCHEMA_VERSION:'2.0.0';
+export interface GrammarAnalysisV2 extends Omit<GrammarAnalysis,'schemaVersion'> {schemaVersion:'2.0.0';}
+export function analyzeGrammarV2(text:string):GrammarAnalysisV2;

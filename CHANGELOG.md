@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — 2026-12-22
+
+- Add opt-in grammar analysis v2 with six new bounded frames for polite adjective predicates and て request, permission, prohibition and ている forms. Retain the strict v1 API and schema.
+- Hotfix: analyze only a bounded exact clause prefix at a supported fixed て ending, so fused authored forms such as 食べています and 勉強しています work without broad lexical changes. Requests do not add an optional か. Preserve quote scope and ambiguity.
+- Add independently authored corpus, schema checks, maximum-budget and compatibility regressions. [Audit](docs/AUDIT-0.10.0.md).
+
 ## 0.9.2 — 2026-12-22
 
 - Fix false independent clause matches inside half-/full-width and additional typographic quotations/brackets, including escaped symmetric quotes. Carry exact source offsets and resume only after balanced scope.

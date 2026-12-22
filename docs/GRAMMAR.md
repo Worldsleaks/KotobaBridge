@@ -61,3 +61,32 @@ later matches. The analyzer is not a JSON, HTML or dialogue parser and does
 not infer meaning from quotations. No normalization of input or offsets.
 The new independent beginner corpus exercises the existing eleven frames
 and abstentions; no new course associations or other runtime surface.
+
+## 0.10.0: opt-in v2
+
+`analyzeGrammarV2(text)` uses schema `2.0.0` and the separate package
+export `./grammar-v2-schema`. The eleven v1 frames, strict v1 schema
+and `analyzeGrammar(text)` remain unchanged. Both methods have the same
+source, bounds, role spans and status semantics. Six added frames:
+
+| Frame | Original example | Scope |
+|---|---|---|
+| i-adjective-predicate | 本はおもしろくないです。 | Authored dictionary, plain negative, past and past-negative + です |
+| na-adjective-predicate | 公園は静かじゃありません。 | Authored dictionary adjective + reviewed polite copula |
+| te-request | 本を読んでください。 | Authored て form + ください; no appended か |
+| te-permission | 本を読んでもいいですか。 | て + もいいです, optional question |
+| te-prohibition | ここで食べてはいけません。 | て + はいけません, optional question |
+| te-iru | 学校で勉強しています。 | て + います / いません / いました / いませんでした |
+
+The last frame identifies a construction, **not** whether it expresses an
+ongoing action, a resulting state or another contextual meaning. Related
+objects, places, movement verbs and 今 are allowed only in curated templates.
+The v2 scanner analyzes one bounded lexical prefix only when a reviewed
+fixed clause-final て ending is present, necessary for fused forms the normal
+lexical view may not split. The prefix uses the existing authored analyzer
+without arbitrary substring mining or source normalization. It must still
+cover the entire supported clause and preserve ambiguity. Any quoted,
+multi-clause, ambiguous or unsupported construction may abstain; e.g.
+今、食べています。 is intentionally outside the current comma-free templates.
+No new course links, practice outcomes, mapping, native grammar parser,
+or pedagogical certification.
