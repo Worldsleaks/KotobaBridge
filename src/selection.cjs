@@ -30,4 +30,4 @@ function readSelections(value){
    return s;
  });
 }
-module.exports={ownData,readSelections};
+module.exports={ownData,denseSelections,readSelections};

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2026-12-22
+
+- Add revision-safe local reader session API: detached immutable projection, identity-bound linked candidate handles, selected annotation and explicit v1 handoff.
+- Reject copied, stale, forged and overlapping choices; keep existing reader, grammar, game-pack and manifest contracts unchanged.
+- Extend strict TypeScript fixtures, native adapter checks and pinned previous-commit differential.
+
 ## 0.12.1 — Strict consumer manifest wire parsing
 
 - Add bounded, duplicate-safe JSON/UTF-8 manifest parsing with detached data and forward-compatible version representation.

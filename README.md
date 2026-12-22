@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.12.1**
+**Japanese text analysis for immersive learning · v0.13.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.12.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.13.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.13.0 — Revision-safe reader sessions
+
+`createReaderSession(textOrUtf8)` provides an immutable, local reader projection and opaque choices bound to that exact session. Copied or stale choices from another passage/session fail closed; explicit annotations and portable handoffs retain their existing wire shapes. [Reader session guide](docs/READER-SESSION.md) · [Audit](docs/AUDIT-0.13.0.md).
 
 ## 0.12.1 — Strict consumer manifest wire parsing
 

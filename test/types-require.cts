@@ -17,3 +17,8 @@ const bytes: 8192 = kb.CONSUMER_MANIFEST_MAX_BYTES;
 // @ts-expect-error raw objects are not wire inputs
 kb.parseConsumerManifest(manifest);
 void [wire, bytes];
+const session=kb.createReaderSession('学生です。');
+const choice:kb.ReaderSessionChoice=session.choices[0];
+session.annotate([choice]);
+// @ts-expect-error arbitrary objects cannot masquerade as reader handles
+session.handoff([{matchIndex:0,candidateIndex:0}],{requestId:'a',createdAt:0,source:'reader'});

@@ -33,7 +33,7 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
-declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff;HANDOFF_MAX_BYTES:typeof HANDOFF_MAX_BYTES;parsePracticeHandoff:typeof parsePracticeHandoff;GRAMMAR_SCHEMA_VERSION:typeof GRAMMAR_SCHEMA_VERSION;GRAMMAR_MAX_UTF16:typeof GRAMMAR_MAX_UTF16;analyzeGrammar:typeof analyzeGrammar;GRAMMAR_V2_SCHEMA_VERSION:typeof GRAMMAR_V2_SCHEMA_VERSION;analyzeGrammarV2:typeof analyzeGrammarV2;DIALOGUE_SCHEMA_VERSION:typeof DIALOGUE_SCHEMA_VERSION;DIALOGUE_LIMITS:typeof DIALOGUE_LIMITS;analyzeDialogue:typeof analyzeDialogue;CONSUMER_MANIFEST_VERSION:typeof CONSUMER_MANIFEST_VERSION;consumerManifest:typeof consumerManifest;CONSUMER_MANIFEST_MAX_BYTES:typeof CONSUMER_MANIFEST_MAX_BYTES;parseConsumerManifest:typeof parseConsumerManifest};
+declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff;HANDOFF_MAX_BYTES:typeof HANDOFF_MAX_BYTES;parsePracticeHandoff:typeof parsePracticeHandoff;GRAMMAR_SCHEMA_VERSION:typeof GRAMMAR_SCHEMA_VERSION;GRAMMAR_MAX_UTF16:typeof GRAMMAR_MAX_UTF16;analyzeGrammar:typeof analyzeGrammar;GRAMMAR_V2_SCHEMA_VERSION:typeof GRAMMAR_V2_SCHEMA_VERSION;analyzeGrammarV2:typeof analyzeGrammarV2;DIALOGUE_SCHEMA_VERSION:typeof DIALOGUE_SCHEMA_VERSION;DIALOGUE_LIMITS:typeof DIALOGUE_LIMITS;analyzeDialogue:typeof analyzeDialogue;CONSUMER_MANIFEST_VERSION:typeof CONSUMER_MANIFEST_VERSION;consumerManifest:typeof consumerManifest;CONSUMER_MANIFEST_MAX_BYTES:typeof CONSUMER_MANIFEST_MAX_BYTES;parseConsumerManifest:typeof parseConsumerManifest;READER_SESSION_VERSION:typeof READER_SESSION_VERSION;createReaderSession:typeof createReaderSession};
 export default bridge;
 
 export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
@@ -118,3 +118,18 @@ export interface ConsumerManifestWire {
  contracts:{[K in keyof ConsumerManifest['contracts']]:string};limits:{handoffBytes:number};
 }
 export function parseConsumerManifest(input:string|Uint8Array):ConsumerManifestWire;
+
+export const READER_SESSION_VERSION:'1.0.0';
+declare const readerChoiceBrand:unique symbol;
+export interface ReaderSessionChoice {
+ readonly [readerChoiceBrand]:true;
+ readonly matchIndex:number;readonly candidateIndex:number;readonly surface:string;readonly span:Readonly<Span>;
+ readonly candidateId:string;readonly sourceId:string;readonly reading:string;readonly conceptIds:readonly string[];
+}
+export type ReaderSessionView<T> = T extends readonly (infer U)[] ? readonly ReaderSessionView<U>[] : T extends object ? {readonly [K in keyof T]:ReaderSessionView<T[K]>}:T;
+export interface ReaderSession {
+ readonly apiVersion:'1.0.0';readonly view:ReaderSessionView<ReaderAnalysis>;readonly choices:readonly ReaderSessionChoice[];
+ annotate(handles:readonly ReaderSessionChoice[]):ReaderSessionView<ReaderAnalysis>;
+ handoff(handles:readonly ReaderSessionChoice[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
+}
+export function createReaderSession(input:string|Uint8Array):ReaderSession;

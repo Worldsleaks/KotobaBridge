@@ -79,3 +79,5 @@ No HTML generator or interactive viewer is bundled. External dictionary packs
 remain available via the existing rich API only. OCR is deliberately deferred:
 it requires an opt-in local engine, accessible UI and independent review of
 recognition errors and privacy. No source text is automatically saved/shared.
+
+For interactive hosts, [reader sessions (0.13.0)](READER-SESSION.md) prevent reusing numeric selections after a passage changes. Existing numeric APIs remain compatible for callers that already manage their own text revision.

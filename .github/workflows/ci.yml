@@ -54,6 +54,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/consumer-parity.cjs .manifest-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: b63cd026e3c713713416fd8dfdfff53337babad0
+          path: .session-baseline
+          persist-credentials: false
+      - run: test "$(git -C .session-baseline rev-parse HEAD)" = b63cd026e3c713713416fd8dfdfff53337babad0
+        if: matrix.node == 22
+      - run: node test/consumer-parity.cjs .session-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

@@ -116,3 +116,18 @@ export interface ConsumerManifestWire {
  contracts:{[K in keyof ConsumerManifest['contracts']]:string};limits:{handoffBytes:number};
 }
 export function parseConsumerManifest(input:string|Uint8Array):ConsumerManifestWire;
+
+export const READER_SESSION_VERSION:'1.0.0';
+declare const readerChoiceBrand:unique symbol;
+export interface ReaderSessionChoice {
+ readonly [readerChoiceBrand]:true;
+ readonly matchIndex:number;readonly candidateIndex:number;readonly surface:string;readonly span:Readonly<Span>;
+ readonly candidateId:string;readonly sourceId:string;readonly reading:string;readonly conceptIds:readonly string[];
+}
+export type ReaderSessionView<T> = T extends readonly (infer U)[] ? readonly ReaderSessionView<U>[] : T extends object ? {readonly [K in keyof T]:ReaderSessionView<T[K]>}:T;
+export interface ReaderSession {
+ readonly apiVersion:'1.0.0';readonly view:ReaderSessionView<ReaderAnalysis>;readonly choices:readonly ReaderSessionChoice[];
+ annotate(handles:readonly ReaderSessionChoice[]):ReaderSessionView<ReaderAnalysis>;
+ handoff(handles:readonly ReaderSessionChoice[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
+}
+export function createReaderSession(input:string|Uint8Array):ReaderSession;

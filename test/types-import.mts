@@ -22,3 +22,16 @@ const bytes: 8192 = CONSUMER_MANIFEST_MAX_BYTES;
 // @ts-expect-error wire contracts must not be assumed to have locally supported versions
 const pinned: '1.0.0' = wire.contracts.reader;
 void [wire, bytes, pinned];
+import {createReaderSession,type ReaderSessionChoice,READER_SESSION_VERSION} from '@worldsleaks/kotobabridge';
+const session= createReaderSession('駅はどこですか。');
+const local:ReaderSessionChoice=session.choices[0];
+const sessionVersion:'1.0.0'=READER_SESSION_VERSION;
+session.annotate([local]);
+kb.createReaderSession(new Uint8Array()).handoff([], {requestId:'a',createdAt:0,source:'reader'});
+// @ts-expect-error a numeric pair is not an opaque session choice
+session.annotate([{matchIndex:0,candidateIndex:0}]);
+// @ts-expect-error session choices are immutable
+local.candidateIndex=1;
+// @ts-expect-error projection is deeply readonly
+session.view.course.links.push(session.view.course.links[0]);
+void sessionVersion;
