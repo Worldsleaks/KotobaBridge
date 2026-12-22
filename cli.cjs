@@ -2,8 +2,8 @@
 'use strict';
 const fs=require('node:fs');
 const {TextDecoder}=require('node:util');
-const {analyze, analyzeCourse, analyzeReader, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16}=require('./src/bridge.cjs');
-const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH] | --reader [--furigana off|unambiguous|selected] [--selections PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\nOutputs UTF-8 JSON. No automatic upload or storage.';
+const {analyze, analyzeCourse, analyzeReader, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16, SUBTITLE_LIMITS, importSubtitles, analyzeSubtitleCue}=require('./src/bridge.cjs');
+const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH] | --reader [--furigana off|unambiguous|selected] [--selections PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\n       kotobabridge --subtitles srt|vtt [--cue INDEX] [--file PATH | --stdin | --text TEXT]\nOutputs UTF-8 JSON. No automatic upload or storage.';
 function readBounded(path, max){
  const ownsFd=path!=='-';
  const fd=ownsFd?fs.openSync(path,fs.constants.O_RDONLY|(fs.constants.O_NONBLOCK||0)):0;
@@ -26,9 +26,11 @@ function main(args){
  if(args.length===1 && args[0]==='--version'){console.log(VERSION);return;}
  if(args.length===1 && args[0]==='--lexemes'){console.log(JSON.stringify(listLexemes(),null,2));return;}
  if(args.length===1 && args[0]==='--rich-info'){console.log(JSON.stringify(richLexiconInfo(),null,2));return;}
- let source, inputValue, profilePath, dictionaryPath, rich=false, course=false, reader=false, furigana, selectionsPath;
+ let source, inputValue, profilePath, dictionaryPath, rich=false, course=false, reader=false, subtitles, cueIndex, furigana, selectionsPath;
  for(let i=0;i<args.length;i++){
    const flag=args[i];
+   if(flag==='--subtitles'){if(subtitles!==undefined||i+1>=args.length)throw new Error('invalid --subtitles');subtitles=args[++i];if(!['srt','vtt'].includes(subtitles))throw new Error('invalid subtitle format');continue;}
+   if(flag==='--cue'){if(cueIndex!==undefined||i+1>=args.length||!/^(0|[1-9][0-9]*)$/.test(args[i+1]))throw new Error('invalid --cue');cueIndex=Number(args[++i]);if(!Number.isSafeInteger(cueIndex)||cueIndex>=SUBTITLE_LIMITS.cues)throw new Error('invalid --cue');continue;}
    if(flag==='--reader'){if(reader)throw new Error('duplicate --reader');reader=true;continue;}
    if(flag==='--furigana'){if(furigana!==undefined||i+1>=args.length)throw new Error('invalid --furigana');furigana=args[++i];continue;}
    if(flag==='--selections'){if(selectionsPath!==undefined||i+1>=args.length)throw new Error('invalid --selections');selectionsPath=args[++i];continue;}
@@ -50,16 +52,20 @@ function main(args){
    }
  }
  if(source===undefined) throw new Error('missing input source; use --help');
- if(Number(course)+Number(rich)+Number(reader)>1)throw new Error('--course, --rich and --reader are mutually exclusive');
- if((furigana!==undefined||selectionsPath!==undefined)&&!reader)throw new Error('--furigana and --selections require --reader');
+ if(Number(course)+Number(rich)+Number(reader)+Number(subtitles!==undefined)>1)throw new Error('analysis modes are mutually exclusive');
+ if(cueIndex!==undefined&&subtitles===undefined)throw new Error('--cue requires --subtitles');
+ const cueReader=subtitles!==undefined&&cueIndex!==undefined;
+ if(subtitles!==undefined&&!cueReader&&profilePath!==undefined)throw new Error('--profile requires --cue with subtitles');
+ if((furigana!==undefined||selectionsPath!==undefined)&&!reader&&!cueReader)throw new Error('--furigana and --selections require --reader or --cue');
  if(selectionsPath!==undefined&&furigana!=='selected')throw new Error('--selections requires --furigana selected');
  if(furigana==='selected'&&selectionsPath===undefined)throw new Error('--furigana selected requires --selections');
  if(dictionaryPath!==undefined&&!rich)throw new Error('--dictionary requires --rich');
  const options=profilePath===undefined?undefined:{profile:JSON.parse(readBounded(profilePath,512000))};
- const text=source==='--text'?inputValue:readBounded(source==='--stdin'?'-':inputValue,MAX_UTF16*4);
- if(reader){
+ const text=source==='--text'?inputValue:readBounded(source==='--stdin'?'-':inputValue,(subtitles===undefined?MAX_UTF16:SUBTITLE_LIMITS.utf16)*4);
+ if(subtitles!==undefined&&!cueReader){console.log(JSON.stringify(importSubtitles(text,{format:subtitles}),null,2));return;}
+ if(reader||cueReader){
    const readerOptions={...options,...(furigana===undefined?{}:{furigana}),...(selectionsPath===undefined?{}:{selections:JSON.parse(readBounded(selectionsPath,8192))})};
-   console.log(JSON.stringify(analyzeReader(text,readerOptions),null,2));return;
+   console.log(JSON.stringify(cueReader?analyzeSubtitleCue(text,{format:subtitles,cueIndex,readerOptions}):analyzeReader(text,readerOptions),null,2));return;
  }
  const fn=course?analyzeCourse:rich?(dictionaryPath===undefined?analyzeRich:createAnalyzer({dictionaryPack:JSON.parse(readBounded(dictionaryPath,32*1024*1024))}).analyzeRich):analyze;
  console.log(JSON.stringify(fn(text,options),null,2));

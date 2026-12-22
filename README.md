@@ -4,15 +4,27 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.5.2**
+**Japanese text analysis for immersive learning · v0.6.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.2-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.6.0 — Subtitle reading
+
+- Import local UTF-8 SRT and WebVTT plain-text tracks with exact source offsets, cue identifiers and integer millisecond timings. Overlapping cues are preserved.
+- Select an individual cue for the existing evidence-aware reader and optional furigana; explicit context requests can carry concept IDs into KanaForge without including subtitle text or timing.
+- Explicit format, strict bounds, no media downloads, no automatic translation, playback, markup evaluation or progress updates.
+
+```bash
+node cli.cjs --subtitles srt --file examples/subtitles.srt --cue 0 --furigana unambiguous
+```
+
+[Supported subtitle subset and API](docs/SUBTITLES.md) · [Deep scan](docs/AUDIT-0.6.0.md)
 
 ## 0.5.2 — Real-dictionary validation and data integrity
 

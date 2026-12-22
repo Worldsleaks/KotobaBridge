@@ -33,7 +33,7 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
-declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader};
+declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt};
 export default bridge;
 
 export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
@@ -54,3 +54,13 @@ export interface ReaderAnalysis {schemaVersion:'1.0.0';furigana:FuriganaMode;cou
 export const READER_SCHEMA_VERSION:'1.0.0';
 export function importText(input:string|Uint8Array):string;
 export function analyzeReader(input:string|Uint8Array,options?:ReaderOptions):ReaderAnalysis;
+
+export type SubtitleFormat = 'srt'|'vtt';
+export interface SubtitleCue {index:number;identifier:string|null;startMs:number;endMs:number;text:string;span:Span;}
+export interface SubtitleTrack {schemaVersion:'1.0.0';format:SubtitleFormat;sourceLengthUtf16:number;sourceLengthCodePoints:number;ignoredNotes:number;cues:SubtitleCue[];limitations:string[];}
+export interface SubtitleCueAnalysis {schemaVersion:'1.0.0';format:SubtitleFormat;cue:SubtitleCue;analysis:ReaderAnalysis;}
+export const SUBTITLE_SCHEMA_VERSION:'1.0.0';
+export const SUBTITLE_LIMITS:Readonly<{utf16:number;lines:number;cues:number;cueUtf16:number;identifierUtf16:number;timeMs:number}>;
+export function importSubtitles(input:string|Uint8Array,options:{format:SubtitleFormat}):SubtitleTrack;
+export function analyzeSubtitleCue(input:string|Uint8Array,options:{format:SubtitleFormat;cueIndex:number;readerOptions?:ReaderOptions}):SubtitleCueAnalysis;
+export function subtitleCuesAt(input:string|Uint8Array,options:{format:SubtitleFormat;timeMs:number}):SubtitleCue[];

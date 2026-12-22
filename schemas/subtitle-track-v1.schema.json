@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge subtitle-track-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "format",
+    "sourceLengthUtf16",
+    "sourceLengthCodePoints",
+    "ignoredNotes",
+    "cues",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "format": {
+      "enum": [
+        "srt",
+        "vtt"
+      ]
+    },
+    "sourceLengthUtf16": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1048576
+    },
+    "sourceLengthCodePoints": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1048576
+    },
+    "ignoredNotes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32000
+    },
+    "cues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "identifier",
+          "startMs",
+          "endMs",
+          "text",
+          "span"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1999
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 359999999
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 359999999
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utf16Start",
+              "utf16End",
+              "codePointStart",
+              "codePointEnd"
+            ],
+            "properties": {
+              "utf16Start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              },
+              "utf16End": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              },
+              "codePointStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              },
+              "codePointEnd": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              }
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

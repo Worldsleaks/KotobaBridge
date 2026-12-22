@@ -292,14 +292,20 @@
             ],
             "properties": {
               "id": {
-                "const": "authored:authored-2"
+                "enum": [
+                  "authored:authored-2",
+                  "authored:authored-3"
+                ]
               },
               "name": {
                 "type": "string",
                 "minLength": 1
               },
               "version": {
-                "const": "authored-2"
+                "enum": [
+                  "authored-2",
+                  "authored-3"
+                ]
               },
               "license": {
                 "const": "MIT"
@@ -312,7 +318,29 @@
                 "type": "string",
                 "minLength": 1
               }
-            }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "id": {
+                    "const": "authored:authored-2"
+                  },
+                  "version": {
+                    "const": "authored-2"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "authored:authored-3"
+                  },
+                  "version": {
+                    "const": "authored-3"
+                  }
+                }
+              }
+            ]
           },
           {
             "type": "object",

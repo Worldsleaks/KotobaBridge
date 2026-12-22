@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-22
+
+- Add strict local SRT/WebVTT plain-text parsing with exact dual spans, overlapping timed cues and selected-cue reader analysis.
+- New typed CJS/ESM APIs, schemas, CLI switches and original example tracks.
+- Deep scan: reject unsupported rendering syntax, malformed timestamps/notes, contradictory CLI modes, invalid data options and oversized tracks without eager linguistic analysis.
+- Hotfix: the rich schema still pinned the old authored source identity; accept matched authored-2/authored-3 pairs while rejecting mixed pairs. Full nested schema validation added to CI.
+- Preserve prior schema versions and course links; no media playback, automatic context transmission or progress mutation. [Audit](docs/AUDIT-0.6.0.md).
+
 ## 0.5.2 — 2026-12-22
 
 - Dedicated release-pinned Spanish JMdict smoke: cryptographic archive verification, bounded member extraction, deterministic beginner-word selection and comparison of source restriction tuples against exact dictionary candidates.
