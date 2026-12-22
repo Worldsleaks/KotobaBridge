@@ -186,3 +186,9 @@ export interface RegisterForm {construction:'nominal'|'na-adjective'|'i-adjectiv
 export interface RegisterAlternative {surface:string;register:RegisterLabel;variant:'standard'|'contracted'}
 export interface GrammarRegisterReview {schemaVersion:'1.0.0';kind:'editorial-grammar-register-review';turns:{turnIndex:number;sentences:{span:Span;status:'matched'|'unrecognized'|'quarantined';form:RegisterForm|null;alternatives:RegisterAlternative[]}[]}[];limitations:string[]}
 export function analyzeGrammarRegister(source:PassageSource):GrammarRegisterReview;
+
+export const SYNTAX_LIMITS:Readonly<{sentences:128;perTurn:64;sentenceUtf16:192;outputBytes:524288}>;
+export type SyntaxRelation='reason'|'condition'|'contrast'|'simultaneous'|'before'|'after'|'sequence'|'noun-modification';
+export interface SyntaxStructure {kind:'subordination'|'coordination'|'relative';relation:SyntaxRelation;left:Span;marker:Span|null;separator:Span|null;right:Span}
+export interface CompoundSyntaxReview {schemaVersion:'1.0.0';kind:'editorial-compound-syntax-review';turns:{turnIndex:number;sentences:{span:Span;status:'matched'|'unrecognized'|'quarantined';structure:SyntaxStructure|null}[]}[];limitations:string[]}
+export function analyzeCompoundSyntax(source:PassageSource):CompoundSyntaxReview;

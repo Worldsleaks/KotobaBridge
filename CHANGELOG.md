@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0 — 2026-12-23
+
+- 74 authored surfaces over eight relations (reason, condition, contrast, simultaneous action, before, after, sequence and relative modification). Exact source partitions; unknown/nested/quoted clauses abstain. No legacy contract changes.
+
 ## 0.21.1 — 2026-12-23
 
 - 249 authored exact forms; reviewed negative i-adjective polite forms, plain nominal and polite questions, selected honorific forms, and rejection of malformed suffixes. No automatic question rewrites. 996 negative mutations and 256 differential passages.

@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.21.1**
+**Japanese text analysis for immersive learning · v0.22.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.21.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.22.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.22.0 — Compound syntax review
+
+74 authored surfaces over eight relations (reason, condition, contrast, simultaneous action, before, after, sequence and relative modification). Exact source partitions; unknown/nested/quoted clauses abstain. No legacy contract changes. [Contract](docs/COMPOUND-SYNTAX.md).
 
 ## 0.21.1 — Register variants and naturalness audit
 

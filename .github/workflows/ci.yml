@@ -306,6 +306,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/register-parity.cjs .register-regression-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 30d0c9d4075ac3f92a2fe8d327a1fa946b53bcb5
+          path: .syntax-baseline
+          persist-credentials: false
+      - run: test "$(git -C .syntax-baseline rev-parse HEAD)" = 30d0c9d4075ac3f92a2fe8d327a1fa946b53bcb5
+        if: matrix.node == 22
+      - run: node test/syntax-legacy-parity.cjs .syntax-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -338,6 +349,8 @@ jobs:
       - run: python test/check-disambiguation-schema.py
       - run: python test/build-register-schema.py --check
       - run: python test/check-register-schema.py
+      - run: python test/build-syntax-schema.py --check
+      - run: python test/check-syntax-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5
