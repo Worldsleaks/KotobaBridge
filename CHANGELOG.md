@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.1 — 2026-12-22
+
+- Quarantine incomplete quotation scope across turns using the existing scanner, retain unresolved lexical candidates under ambiguous grammar, and verify 256 exact differential passages plus systematic negative mutations.
+
 ## 0.20.0 — 2026-12-22
 
 - Opt-in local lexical preferences and construction hypotheses from nine reviewed collocation families; exact original candidate set and spans, explicit abstention, no legacy analysis or portable handoff changes.

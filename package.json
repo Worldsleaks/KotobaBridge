@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",

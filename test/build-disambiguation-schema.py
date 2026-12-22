@@ -12,10 +12,10 @@ id_={'type':'string','minLength':1,'maxLength':64}
 hint=obj({'span':span,'candidateIds':{**arr(id_,2,64),'uniqueItems':True},'status':enum(['preferred','overlapping','unresolved']),'preferredId':{'type':['string','null'],'maxLength':64},'rule':{'type':['string','null'],'maxLength':64},'construction':enum([None,'object-verb','destination-verb','location-existence','subject-need','subject-adjective'])},
  allOf=[{'if':{'properties':{'status':const('preferred')}},'then':{'oneOf':[{'properties':{k:const(v) for k,v in r.items()}} for r in rules]},'else':{'properties':{k:const(None) for k in ['preferredId','rule','construction']}}}])
 sentence=obj({'sentenceIndex':integer(0,63),'span':span,'status':enum(['quarantined','grammar-ambiguous','contextual-preference','unresolved','no-ambiguous-hints']),'reviews':arr(hint,0,256)},allOf=[
- {'if':{'properties':{'status':enum(['quarantined','grammar-ambiguous','no-ambiguous-hints'])}},'then':{'properties':{'reviews':{'maxItems':0}}}},
+ {'if':{'properties':{'status':enum(['quarantined','no-ambiguous-hints'])}},'then':{'properties':{'reviews':{'maxItems':0}}}},
  {'if':{'properties':{'status':const('contextual-preference')}},'then':{'properties':{'reviews':{'contains':{'properties':{'status':const('preferred')}}}}}},
- {'if':{'properties':{'status':const('unresolved')}},'then':{'properties':{'reviews':{'minItems':1,'items':{'properties':{'status':enum(['overlapping','unresolved'])}}}}}}
-])
+ {'if':{'properties':{'status':enum(['unresolved','grammar-ambiguous'])}},'then':{'properties':{'reviews':{'items':{'properties':{'status':enum(['overlapping','unresolved'])}}}}}}
+,{'if':{'properties':{'status':const('unresolved')}},'then':{'properties':{'reviews':{'minItems':1}}}}])
 turn=obj({'turnIndex':integer(0,7),'sentences':{'type':'array','minItems':0,'maxItems':64,'prefixItems':[{'allOf':[sentence,{'properties':{'sentenceIndex':const(i)}}]} for i in range(64)],'items':False}})
 # Avoid duplicating the sentence definition in each positional schema.
 for x in turn['properties']['sentences']['prefixItems']:x['allOf'][0]={'$ref':'#/$defs/sentence'}

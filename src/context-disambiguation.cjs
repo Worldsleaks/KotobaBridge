@@ -1,7 +1,7 @@
 'use strict';
 // Reviewed whole-clause preferences, not general WSD or a grammar parser.
 // No lexicon ordering, scores, guessed coreference or portable handoff changes.
-const {snapshotPassage}=require('./passage.cjs');
+const {snapshotPassage}=require('./passage.cjs'),{scanSentences}=require('./grammar.cjs');
 const DISAMBIGUATION_LIMITS=Object.freeze({reviews:256,outputBytes:524288});
 const rules=[];
 function add(rule,subjects,particle,forms,preferred,alternatives,construction){
@@ -24,16 +24,21 @@ const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 function createContextDisambiguationAPI(buildPassagePacket,analyzeEditorialContext){
  function disambiguateContext(raw){
   const source=snapshotPassage(raw),context=analyzeEditorialContext(source),packet=buildPassagePacket(source),turns=[];let total=0;
+  // A passage can split a quotation across turns. Use the same scanner on
+  // a newline-separated virtual view solely for conservative quarantine.
+  // Never use virtual offsets as output or infer cross-turn speaker intent.
+  const offsets=[];let pos=0;for(const turn of source.turns){offsets.push(pos);pos+=turn.text.length+1;}
+  const blocked=[];scanSentences(source.turns.map(t=>t.text).join('\n'),(start,end,inside)=>{if(inside&&end>start)blocked.push([start,end]);});
   for(const [ti,turn] of context.turns.entries()){
    const sentences=[];
    for(const [si,s] of turn.sentences.entries()){
-    if(s.status==='quarantined'){sentences.push({sentenceIndex:si,span:{...s.span},status:'quarantined',reviews:[]});continue;}
+    if(s.status==='quarantined'||blocked.some(([start,end])=>start<offsets[ti]+s.span.utf16End&&end>offsets[ti]+s.span.utf16Start)){sentences.push({sentenceIndex:si,span:{...s.span},status:'quarantined',reviews:[]});continue;}
     const sentenceText=source.turns[ti].text.slice(s.span.utf16Start,s.span.utf16End),rule=byText.get(sentenceText),reviews=[];
-    if(s.status!=='ambiguous')for(const h of packet.pack.lines[ti].hints){
+    for(const h of packet.pack.lines[ti].hints){
      if(h.candidates.length<2||h.span.utf16Start<s.span.utf16Start||h.span.utf16End>s.span.utf16End)continue;
      const candidateIds=[...new Set(h.candidates.map(c=>c.id))].sort();
      if(candidateIds.length<2)continue;
-     const match=!!rule&&!h.overlaps&&h.span.utf16Start===s.span.utf16Start+rule.start&&h.span.utf16End===s.span.utf16Start+rule.end&&equal(candidateIds,rule.candidates);
+     const match=s.status!=='ambiguous'&&!!rule&&!h.overlaps&&h.span.utf16Start===s.span.utf16Start+rule.start&&h.span.utf16End===s.span.utf16Start+rule.end&&equal(candidateIds,rule.candidates);
      reviews.push({span:{...h.span},candidateIds,status:match?'preferred':h.overlaps?'overlapping':'unresolved',preferredId:match?rule.preferred:null,rule:match?rule.rule:null,construction:match?rule.construction:null});
      if(++total>DISAMBIGUATION_LIMITS.reviews)throw new RangeError('Disambiguation review budget exceeded');
     }

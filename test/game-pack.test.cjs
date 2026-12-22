@@ -4,7 +4,7 @@ const {spawnSync}=require('node:child_process'),k=require('../src/bridge.cjs');
 const source=require('../examples/game-dialogue.json'),make=(lines=[{id:'one',text:'駅はどこですか。'}])=>({schemaVersion:'1.0.0',packId:'test-pack',lines});
 const cli=path.join(__dirname,'../scripts/build-game-pack.cjs');
 test('game pack projects exact authored rich matches, dual offsets and true course links; no private state',()=>{
- const p=k.buildGamePack(source);assert.deepEqual(p,k.buildGamePack(source));assert.equal(p.engineVersion,'0.20.0');assert.equal(p.lexiconVersion,k.richLexiconInfo().source.version);
+ const p=k.buildGamePack(source);assert.deepEqual(p,k.buildGamePack(source));assert.equal(p.engineVersion,'0.20.1');assert.equal(p.lexiconVersion,k.richLexiconInfo().source.version);
  assert.equal(p.stats.lines,source.lines.length);let hints=0,candidates=0,units=0;
  for(const [i,line] of p.lines.entries()){
   assert.equal(line.id,source.lines[i].id);assert.equal(line.text,source.lines[i].text);units+=line.text.length;
