@@ -175,6 +175,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/corpus-parity.cjs .coverage-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 0aa8695ff9fa5b52ce1c885d8c5a657cfb7a3ae0
+          path: .coverage-v1-baseline
+          persist-credentials: false
+      - run: test "$(git -C .coverage-v1-baseline rev-parse HEAD)" = 0aa8695ff9fa5b52ce1c885d8c5a657cfb7a3ae0
+        if: matrix.node == 22
+      - run: node test/coverage-parity.cjs .coverage-v1-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

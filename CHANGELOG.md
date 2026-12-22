@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1 — 2026-12-22
+
+- Reject impossible distinct-passage totals and cross-scope counts in coverage reports. 64 deterministic differential corpora preserve the complete v1 audit and coverage output.
+
 ## 0.17.0 — 2026-12-22
 
 Map authored candidate coverage across all 12 lesson scopes. Separate declared expectations, matched/absent candidates, distinct exact passages and cross-lesson candidates; mark unmapped lessons explicitly. Source-only local API, CLI and schema. [Contract](docs/CORPUS-COVERAGE.md).
