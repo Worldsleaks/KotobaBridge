@@ -3,7 +3,7 @@
 const a=require('node:assert/strict'),path=require('node:path'),kb=require('../src/bridge.cjs');
 if(process.argv.length!==3)throw Error('Usage: node test/consolidation-parity.cjs KB-0.11.0');
 const old=require(path.resolve(process.argv[2],'src/bridge.cjs'));
-a.equal(old.VERSION,'0.11.0');a.equal(kb.VERSION,'0.23.0');
+a.equal(old.VERSION,'0.11.0');a.equal(kb.VERSION,'0.23.1');
 const phrases=['学生です','駅はどこですか','駅はあそこです','本を読んでください','学校に行きます','本を読んで','はい','いいえ','大きいです','よかったです','ありがとう','𠮷'];
 const separators=['。','、','から、','が、','。そして、','！？','。？','\n'];
 const scrub=({engineVersion,...rest})=>rest;

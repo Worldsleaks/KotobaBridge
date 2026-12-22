@@ -339,6 +339,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/semantic-legacy-parity.cjs .semantic-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 9f26fbb017a830b944735536f4629dc90d98b17a
+          path: .semantic-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .semantic-regression-baseline rev-parse HEAD)" = 9f26fbb017a830b944735536f4629dc90d98b17a
+        if: matrix.node == 22
+      - run: node test/semantic-parity.cjs .semantic-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

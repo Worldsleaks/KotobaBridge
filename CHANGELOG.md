@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.1 — 2026-12-23
+
+- 62 exact surfaces. Distinguish negative permission, positive prohibition/obligation and positive/negative possibility; abstain on explicitly marked questions and unsupported scope. 496 negative mutations and 256 exact differential passages.
+
 ## 0.23.0 — 2026-12-23
 
 - 45 exact reviewed surfaces with predicate-local polarity, surface tense and explicit modality (permission, prohibition, obligation, desire). Conditional and dependent forms do not entail actual past events; original spans and abstention.
