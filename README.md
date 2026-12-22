@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.16.0**
+**Japanese text analysis for immersive learning · v0.16.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.16.1 — Atomic corpus source preflight
+
+Share passage validation and dialogue text checks across pack and corpus paths. Reject late malformed Unicode, controls, duplicate turn IDs and passage limits before any analysis. Add complex mixed-turn and 64 accepted-corpus exact differential regressions.
 
 ## 0.16.0 — Bounded pedagogical corpus audit
 

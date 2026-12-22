@@ -1,5 +1,6 @@
 'use strict';
 // Local editorial candidate coverage audit, never approval or learner evidence.
+const {snapshotPassage}=require('./passage.cjs');
 const {ownData}=require('./selection.cjs');
 const CORPUS_SCHEMA_VERSION='1.0.0',CORPUS_LIMITS=Object.freeze({inputBytes:131072,outputBytes:131072,entries:16,turns:32,totalUtf16:8192,expectedConcepts:13});
 const L=CORPUS_LIMITS,id=/^[a-z][a-z0-9._-]{0,63}$(?![\s\S])/u;
@@ -21,15 +22,9 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
    if(!validId(e.id)||ids.has(e.id)||!Number.isInteger(e.lesson)||e.lesson<1||e.lesson>12)throw new TypeError('Invalid corpus entry');
    const expected=dense(e.expectedConceptIds,L.expectedConcepts);
    if(expected.some(x=>typeof x!=='string'||!supported.has(x))||new Set(expected).size!==expected.length)throw new TypeError('Invalid expected concepts');
-   const p=exact(e.source,['schemaVersion','passageId','turns']);
-   if(p.schemaVersion!=='1.0.0'||typeof p.passageId!=='string'||p.passageId.length!==55||!/^studio\.[0-9a-f]{48}$/u.test(p.passageId))throw new TypeError('Invalid corpus passage');
-   const rows=dense(p.turns,8,1).map(r=>{
-    const t=exact(r,['id','speaker','text']);
-    if(!validId(t.id)||typeof t.speaker!=='string'||t.speaker.length>24||!/^[A-Za-z0-9_-]{1,24}$(?![\s\S])/u.test(t.speaker)||typeof t.text!=='string'||t.text.length>512)throw new TypeError('Invalid corpus turn');
-    if(++turns>L.turns||(utf16+=t.text.length)>L.totalUtf16)throw new RangeError('Corpus budget exceeded');
-    return {id:t.id,speaker:t.speaker,text:t.text};
-   });
-   ids.add(e.id);entries.push({id:e.id,lesson:e.lesson,expected:[...expected].sort(),source:{schemaVersion:p.schemaVersion,passageId:p.passageId,turns:rows}});
+   const p=snapshotPassage(e.source);
+   for(const t of p.turns)if(++turns>L.turns||(utf16+=t.text.length)>L.totalUtf16)throw new RangeError('Corpus budget exceeded');
+   ids.add(e.id);entries.push({id:e.id,lesson:e.lesson,expected:[...expected].sort(),source:p});
   }
   const seen=new Map(),reports=[],uniqueConcepts=new Set();
   for(const e of entries){

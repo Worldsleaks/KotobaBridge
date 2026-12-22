@@ -153,6 +153,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/passage-parity.cjs .corpus-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 9486dedee57bedb648158aab7dea027b35b3138a
+          path: .corpus-audit-baseline
+          persist-credentials: false
+      - run: test "$(git -C .corpus-audit-baseline rev-parse HEAD)" = 9486dedee57bedb648158aab7dea027b35b3138a
+        if: matrix.node == 22
+      - run: node test/corpus-parity.cjs .corpus-audit-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

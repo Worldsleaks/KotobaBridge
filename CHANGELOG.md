@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.1 — 2026-12-22
+
+- Share passage validation and dialogue text checks across pack and corpus paths. Reject late malformed Unicode, controls, duplicate turn IDs and passage limits before any analysis. Add complex mixed-turn and 64 accepted-corpus exact differential regressions.
+
 ## 0.16.0 — 2026-12-22
 
 - Audit authored multi-passage corpora locally for explicit candidate coverage, expected concepts not found, later-lesson candidates, unresolved structures and exact repeated passages. Descriptive flags for human review, never linguistic approval or learner credit.

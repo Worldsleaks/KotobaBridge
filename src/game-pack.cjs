@@ -1,6 +1,7 @@
 'use strict';
 // Trusted original/licensed authored dialogue -> bounded read-only native pack.
 // No filesystem, learner history, profiles, external dictionary or runtime game code.
+const {validDialogueText}=require('./text-input.cjs');
 const {ownData}=require('./selection.cjs');
 const GAME_PACK_SCHEMA_VERSION='1.0.0';
 const GAME_PACK_LIMITS=Object.freeze({inputBytes:262144,outputBytes:4194304,lines:128,lineUtf16:512,totalUtf16:32768,
@@ -17,7 +18,7 @@ function dense(value){
  }
  return rows;
 }
-function createGamePackAPI(analyzeCourse,courseMapping,richInfo,version,wellFormed){
+function createGamePackAPI(analyzeCourse,courseMapping,richInfo,version){
  function buildGamePack(input){
    const {schemaVersion,packId,lines}=ownData(input,['schemaVersion','packId','lines']);
    if(schemaVersion!==GAME_PACK_SCHEMA_VERSION||!id(packId))throw new TypeError('Invalid game pack source version or ID');
@@ -29,7 +30,7 @@ function createGamePackAPI(analyzeCourse,courseMapping,richInfo,version,wellForm
      if(!id(lineId)||seen.has(lineId))throw new TypeError('Invalid or duplicate dialogue ID');
      if(typeof text!=='string')throw new TypeError('Invalid dialogue text');
      if(text.length>L.lineUtf16||(utf16+=text.length)>L.totalUtf16)throw new RangeError('Dialogue text exceeds game pack limit');
-     if(!text.trim()||!wellFormed(text)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFEFF]/u.test(text))throw new TypeError('Invalid dialogue text');
+     if(!validDialogueText(text))throw new TypeError('Invalid dialogue text');
      seen.add(lineId);rows.push({id:lineId,text});
    }
    const mapping=courseMapping(),lexicon=richInfo().source.version;

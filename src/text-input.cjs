@@ -13,4 +13,17 @@ function strictText(input,MAX_UTF16,wellFormed){
    if(!wellFormed(text))throw new TypeError('text contains unpaired UTF-16 surrogates');
    return text;
 }
-module.exports={strictText};
+function wellFormed(s) {
+ for (let i=0;i<s.length;i++) {
+   const c=s.charCodeAt(i);
+   if(c>=0xd800 && c<=0xdbff) {
+     const next=s.charCodeAt(++i);
+     if (!(next>=0xdc00 && next<=0xdfff)) return false;
+   } else if(c>=0xdc00 && c<=0xdfff) return false;
+ }
+ return true;
+}
+function validDialogueText(text){
+ return typeof text==='string'&&!!text.trim()&&wellFormed(text)&&!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFEFF]/u.test(text);
+}
+module.exports={strictText,wellFormed,validDialogueText};

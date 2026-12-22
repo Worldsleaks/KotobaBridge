@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.16.0';
+const VERSION = '0.16.1';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -16,16 +16,7 @@ for (const entry of lexicon.entries) {
  matches.push(entry);
  byForm.set(key, matches);
 }
-function wellFormed(s) {
- for (let i=0;i<s.length;i++) {
-   const c=s.charCodeAt(i);
-   if(c>=0xd800 && c<=0xdbff) {
-     const next=s.charCodeAt(++i);
-     if (!(next>=0xdc00 && next<=0xdfff)) return false;
-   } else if(c>=0xdc00 && c<=0xdfff) return false;
- }
- return true;
-}
+const {wellFormed}=require('./text-input.cjs');
 function idSet(value, name) {
  if (value === undefined) return new Set();
  if (!Array.isArray(value) || value.length > MAX_PROFILE_IDS)
@@ -125,7 +116,7 @@ const reader=require('./reader.cjs').createReaderAPI(course.analyzeCourse,MAX_UT
 const subtitles=require('./subtitles.cjs').createSubtitleAPI(reader.analyzeReader,wellFormed);
 const handoff=require('./handoff.cjs').createHandoffAPI(course.contextRequest,course.courseMapping,wellFormed);
 const session=require('./reader-session.cjs').createReaderSessionAPI(reader);
-const gamePack=require('./game-pack.cjs').createGamePackAPI(course.analyzeCourse,course.courseMapping,rich.richLexiconInfo,VERSION,wellFormed);
+const gamePack=require('./game-pack.cjs').createGamePackAPI(course.analyzeCourse,course.courseMapping,rich.richLexiconInfo,VERSION);
 const editorial=require('./editorial.cjs').createEditorialAPI(gamePack.buildGamePack);
 const grammar=require('./grammar.cjs').createGrammarAPI(rich.analyzeRich,VERSION,wellFormed);
 const dialogue=require('./dialogue.cjs').createDialogueAPI(grammar,VERSION,wellFormed);
