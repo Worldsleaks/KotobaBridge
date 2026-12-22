@@ -90,3 +90,7 @@ multi-clause, ambiguous or unsupported construction may abstain; e.g.
 今、食べています。 is intentionally outside the current comma-free templates.
 No new course links, practice outcomes, mapping, native grammar parser,
 or pedagogical certification.
+
+## 0.10.1: reviewed existing-frame variants
+
+V2 adjective predicates alone accept kana inflections of the same authored いい/良い sense when source, grammar, surface reading and gloss agree; rich lexical output still preserves both aliases. This is not general sense resolution. Explicit topics are accepted for permission and prohibition, not added to requests; destination-marked motion ている uses the same form-only frame. Unsupported forms, ambiguous senses and comma-separated clauses still abstain. V1 and both schema IDs are unchanged.

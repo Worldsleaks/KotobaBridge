@@ -60,7 +60,7 @@ const actionPlace=slot('place',c=>c.inflection==='dictionary'&&(places.has(c.id)
 const de=literal('action-location-particle','で'),wo=literal('object-particle','を');
 const requestStem=[[teBare],[object,wo,teAction],[actionPlace,de,teAt],[actionPlace,de,object,wo,teAction],
  [place,literal('destination-particle','に','へ'),teMotion]];
-const aspectStem=[[teBare],[object,wo,teAction],[actionPlace,de,teAt],[actionPlace,de,object,wo,teAction]];
+const aspectStem=requestStem; // Includes reviewed destination + motion te form, without claiming aspect.
 const nowWord=slot('time-word',c=>c.id==='kb.lex.ima'&&c.inflection==='dictionary');
 const v2Templates=[
  ['i-adjective-predicate',[topic,topicParticle,iPredicate,literal('polite-ending','です')],true],
@@ -70,7 +70,9 @@ const v2Templates=[
  ...requestStem.flatMap(parts=>[
   ['te-request',[...parts,literal('request-ending','ください')],false],
   ['te-permission',[...parts,literal('permission-ending','もいいです')],true],
-  ['te-prohibition',[...parts,literal('prohibition-ending','はいけません')],true]
+  ['te-permission',[topic,topicParticle,...parts,literal('permission-ending','もいいです')],true],
+  ['te-prohibition',[...parts,literal('prohibition-ending','はいけません')],true],
+  ['te-prohibition',[topic,topicParticle,...parts,literal('prohibition-ending','はいけません')],true]
  ]),
  ...aspectStem.flatMap(parts=>{
   const ending=literal('te-iru-ending','います','いません','いました','いませんでした');
@@ -87,17 +89,27 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
    const a=analyzeRich(text),starts=new Map(),cp=new Uint32Array(text.length+1);
    let pos=0,point=0;for(const ch of text){cp[pos]=point;pos+=ch.length;cp[pos]=++point;}
    const span=(start,end)=>({utf16Start:start,utf16End:end,codePointStart:cp[start],codePointEnd:cp[end]});
-   function indexMatches(analysis,offset=0){
+   function indexMatches(analysis,offset=0,allowIiAliases=false){
      const result=new Map();
      for(const m of analysis.matches){
-       if(m.candidates.length!==1)continue;
+       if(!m.candidates.length)continue;
        const c=m.candidates[0];if(!c.sourceId.startsWith('authored:'))continue;
+       // いい and 良い (よい) generate the same kana inflections. In the
+       // opt-in i-adjective predicate only, aliases of this one reviewed
+       // irregular adjective have identical form, sense and grammar.
+       // Do not collapse different senses or change rich candidate results.
+       if(m.candidates.length!==1&&!(allowIiAliases&&c.id==='kb.lex.ii'&&
+          c.conjugationClass==='ii'&&['plain-negative','plain-past','plain-past-negative'].includes(c.inflection)&&
+          m.candidates.every(x=>x.id===c.id&&x.sourceId===c.sourceId&&x.inflection===c.inflection&&
+            x.conjugationClass===c.conjugationClass&&x.surfaceReading===c.surfaceReading&&
+            x.posTags.length===1&&x.posTags[0]==='i-adjective'&&JSON.stringify(x.glosses)===JSON.stringify(c.glosses))))continue;
        const begin=offset+m.span.utf16Start,list=result.get(begin)??[];
        list.push({end:offset+m.span.utf16End,c});result.set(begin,list);
      }
      return result;
    }
    for(const [key,value] of indexMatches(a))starts.set(key,value);
+   const iStarts=extended?indexMatches(a,0,true):starts;
    const sentences=[];
    // Only sentence boundaries; quotations, comma clauses, emoji, unknown
    // slot words and unexplained trailing text cannot be silently skipped.
@@ -121,7 +133,7 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
      }
      const found=new Map();let visited=0,exhausted=false;
      for(const [id,parts] of (extended?v2Patterns:patterns)){
-       const lexical=id.startsWith('te-')?teStarts:starts;if(!lexical)continue;
+       const lexical=id.startsWith('te-')?teStarts:id==='i-adjective-predicate'?iStarts:starts;if(!lexical)continue;
        function walk(n,i,roles){
          if(exhausted||++visited>4096){exhausted=true;return;}
          if(n===parts.length){

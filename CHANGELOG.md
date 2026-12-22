@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1 — 2026-12-22
+
+- Correct reviewed equivalent いい/良い kana inflections in the v2 i-adjective predicate only; preserve rich lexical alternatives and v1.
+- Support explicit topics in already defined permission/prohibition frames and destination-marked motion ている. Keep strict suffixes, particle roles, quote scope and form-only interpretation.
+- Add regression, schema and differential checks; no mapping, dictionary or native adapter changes. [Audit](docs/AUDIT-0.10.1.md).
+
 ## 0.10.0 — 2026-12-22
 
 - Add opt-in grammar analysis v2 with six new bounded frames for polite adjective predicates and て request, permission, prohibition and ている forms. Retain the strict v1 API and schema.
