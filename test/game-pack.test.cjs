@@ -4,7 +4,7 @@ const {spawnSync}=require('node:child_process'),k=require('../src/bridge.cjs');
 const source=require('../examples/game-dialogue.json'),make=(lines=[{id:'one',text:'駅はどこですか。'}])=>({schemaVersion:'1.0.0',packId:'test-pack',lines});
 const cli=path.join(__dirname,'../scripts/build-game-pack.cjs');
 test('game pack projects exact authored rich matches, dual offsets and true course links; no private state',()=>{
- const p=k.buildGamePack(source);assert.deepEqual(p,k.buildGamePack(source));assert.equal(p.engineVersion,'0.7.1');assert.equal(p.lexiconVersion,k.richLexiconInfo().source.version);
+ const p=k.buildGamePack(source);assert.deepEqual(p,k.buildGamePack(source));assert.equal(p.engineVersion,'0.7.2');assert.equal(p.lexiconVersion,k.richLexiconInfo().source.version);
  assert.equal(p.stats.lines,source.lines.length);let hints=0,candidates=0,units=0;
  for(const [i,line] of p.lines.entries()){
   assert.equal(line.id,source.lines[i].id);assert.equal(line.text,source.lines[i].text);units+=line.text.length;
@@ -79,4 +79,16 @@ test('0.7.1 original linguistic golden vectors preserve inflection, ambiguity an
  const a=p.lines[3].hints.find(h=>h.surface==='はし');assert.deepEqual(a.candidates.map(c=>c.lemma).sort(),['橋','箸','端'].sort());assert.ok(a.candidates.every(c=>!c.conceptIds.length));
  const u=p.lines[4].hints.find(h=>h.surface==='病院');assert.deepEqual(u.span,{utf16Start:3,utf16End:5,codePointStart:2,codePointEnd:4});
  assert.deepEqual(p.lines[4].hints.find(h=>h.surface==='日本').candidates.map(c=>c.reading).sort(),['にほん','にっぽん'].sort());
+});
+test('0.7.2 maximum simultaneous line/hint/candidate budget counts repeated dialogue independently',()=>{
+ const rows=Array.from({length:128},(_,i)=>({id:'line-'+i,text:'はし '.repeat(16)}));
+ const p=k.buildGamePack(make(rows));
+ assert.deepEqual(p.stats,{lines:128,sourceUtf16:6144,hints:4096,candidates:8192});
+ const expected=k.buildGamePack(make([rows[0]])).lines[0].hints;
+ for(const l of p.lines)assert.deepEqual(l.hints,expected);
+ p.lines[0].hints[0].span.utf16Start=999;
+ p.lines[0].hints[1].candidates[0].glossEs='tampered';
+ p.lines[0].hints[1].candidates[0].conceptIds.push('fake');
+ assert.deepEqual(p.lines[1].hints,expected);
+ assert.throws(()=>k.buildGamePack(make(rows.map(r=>({...r,text:'はし '.repeat(17)})))),RangeError);
 });

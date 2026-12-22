@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — 2026-12-22
+
+- Opt-in native indexed snapshots for repeated dialogue lookups; validate once, immutable internal line copies and detached outputs. Legacy dictionary path unchanged.
+- Reuse projection of identical source text per build, with per-line independent copies and full per-line/global budget accounting.
+- Deterministic maximum-budget native/Node load test; preserve exact v1 envelopes, resource bounds and schema. [Deep scan](docs/AUDIT-0.7.2.md).
+
 ## 0.7.1 — 2026-12-22
 
 - Reject ambiguous/non-standard JSON before parsing bundled Godot packs; bound nesting, object members, key lengths and arrays. Source CLI rejects duplicate decoded members too.

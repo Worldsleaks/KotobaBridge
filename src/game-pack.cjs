@@ -34,20 +34,30 @@ function createGamePackAPI(analyzeCourse,courseMapping,richInfo,version,wellForm
    }
    const mapping=courseMapping(),lexicon=richInfo().source.version;
    let hintCount=0,candidateCount=0,bytes=0;
-   const result=[];
+   const result=[],projected=new Map();
    for(const row of rows){
-     const course=analyzeCourse(row.text),matches=course.analysis.matches;
-     if(matches.length>L.hintsPerLine||(hintCount+=matches.length)>L.hints)throw new RangeError('Game pack hint budget exceeded');
-     const byPair=new Map(course.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l.conceptIds]));
-     let lineCandidates=0;
-     const hints=matches.map(m=>{
-       if(m.candidates.length>L.candidatesPerHint||(lineCandidates+=m.candidates.length)>L.candidatesPerLine||(candidateCount+=m.candidates.length)>L.candidates)throw new RangeError('Game pack candidate budget exceeded');
-       return {index:m.index,surface:m.surface,span:{...m.span},overlaps:m.overlapsOtherMatches,candidates:m.candidates.map((c,i)=>({
-         id:c.id,lemma:c.lemma,lemmaReading:c.lemmaReading,reading:c.surfaceReading,pos:c.posTags[0],inflection:c.inflection,
-         glossEs:c.glosses[0].text,conceptIds:[...(byPair.get(m.index+':'+i)||[])]
-       }))};
-     });
-     const line={...row,hints};
+     let entry=projected.get(row.text);
+     const repeated=entry!==undefined;
+     if(!repeated){
+       const course=analyzeCourse(row.text),matches=course.analysis.matches;
+       if(matches.length>L.hintsPerLine)throw new RangeError('Game pack hint budget exceeded');
+       const byPair=new Map(course.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l.conceptIds]));
+       let lineCandidates=0;
+       const hints=matches.map(m=>{
+         if(m.candidates.length>L.candidatesPerHint||(lineCandidates+=m.candidates.length)>L.candidatesPerLine)throw new RangeError('Game pack candidate budget exceeded');
+         return {index:m.index,surface:m.surface,span:{...m.span},overlaps:m.overlapsOtherMatches,candidates:m.candidates.map((c,i)=>({
+           id:c.id,lemma:c.lemma,lemmaReading:c.lemmaReading,reading:c.surfaceReading,pos:c.posTags[0],inflection:c.inflection,
+           glossEs:c.glosses[0].text,conceptIds:[...(byPair.get(m.index+':'+i)||[])]
+         }))};
+       });
+       entry={hints,candidates:lineCandidates};
+       projected.set(row.text,entry);
+     }
+     // Repeated source dialogue is still charged for every emitted line.
+     if((hintCount+=entry.hints.length)>L.hints)throw new RangeError('Game pack hint budget exceeded');
+     if((candidateCount+=entry.candidates)>L.candidates)throw new RangeError('Game pack candidate budget exceeded');
+     // Keep every line independently mutable, and cache only inside this build.
+     const line={...row,hints:repeated?structuredClone(entry.hints):entry.hints};
      bytes+=Buffer.byteLength(JSON.stringify(line),'utf8')+1;
      if(bytes>L.outputBytes)throw new RangeError('Game pack byte budget exceeded');
      result.push(line);

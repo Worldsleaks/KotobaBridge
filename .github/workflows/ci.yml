@@ -75,3 +75,4 @@ jobs:
           chmod +x "$RUNNER_TEMP/kb-godot"
           "$RUNNER_TEMP/kb-godot" --version
           GODOT="$RUNNER_TEMP/kb-godot" bash test/godot-pack-smoke.sh
+          GODOT="$RUNNER_TEMP/kb-godot" bash test/godot-pack-load.sh

@@ -4,15 +4,26 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.7.1**
+**Japanese text analysis for immersive learning · v0.7.2**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.2-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.7.2 — Bounded native lookup and load testing
+
+Optional indexed snapshots validate once, isolate line data and avoid
+whole-pack scans on every lookup. `open_pack(path)` and `index_pack(pack)`
+return a handle accepted by the existing `get_line` / `context_request`.
+The original dictionary API is unchanged. Build-time repeated dialogue
+analysis is reused within one pack; every emitted line still pays all
+resource limits and has detached hints. Max-budget stress fixtures
+exercise 128 lines, 4,096 hints and 8,192 candidates in Node and Godot.
+[Deep scan](docs/AUDIT-0.7.2.md).
 
 ## 0.7.1 — Native pack hardening
 

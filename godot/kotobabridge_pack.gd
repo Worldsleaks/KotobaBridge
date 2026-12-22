@@ -376,10 +376,60 @@ static func load_pack(path: String) -> Dictionary:
 		return {}
 	return parser.data
 
+# Opt-in snapshot for repeated gameplay lookups. The full pack is validated
+# once before indexing; no global cache or shared mutable source dictionary.
+# GDScript fields are not a security boundary: do not modify internals.
+class PackIndex:
+	extends RefCounted
+	var _by_id: Dictionary = {}
+	func size() -> int:
+		return _by_id.size()
+
+static func _freeze(value: Variant) -> void:
+	if value is Dictionary:
+		for key in value:
+			_freeze(value[key])
+		value.make_read_only()
+	elif value is Array:
+		for item in value:
+			_freeze(item)
+		value.make_read_only()
+
+static func _make_index(pack: Dictionary) -> PackIndex:
+	var index := PackIndex.new()
+	for line in pack.lines:
+		var snapshot: Dictionary = line.duplicate(true)
+		_freeze(snapshot)
+		index._by_id[line.id] = snapshot
+	index._by_id.make_read_only()
+	return index
+
+# Explicit trust boundary for in-memory objects. Return null on invalid pack.
+static func index_pack(pack: Variant) -> PackIndex:
+	if not validate_pack(pack):
+		return null
+	return _make_index(pack)
+
+# A loaded path is fully validated by the existing loader, once.
+static func open_pack(path: String) -> PackIndex:
+	var pack := load_pack(path)
+	if pack.is_empty():
+		return null
+	return _make_index(pack)
+
 # Returned line is detached from the caller's pack; validate on access.
 # Explicit UI actions only, not per-frame.
 static func get_line(pack: Variant, line_id: String) -> Dictionary:
-	if not validate_pack(pack) or not _ascii_id(line_id):
+	if not _ascii_id(line_id):
+		return {}
+	if pack is PackIndex:
+		var snapshot = pack._by_id.get(line_id)
+		# Defend accidental replacement of the internal field, not hostile
+		# same-process code. Only selected line is revalidated.
+		if not snapshot is Dictionary or _line(snapshot).is_empty() or snapshot.id != line_id:
+			return {}
+		return snapshot.duplicate(true)
+	if not validate_pack(pack):
 		return {}
 	for line in pack.lines:
 		if line.id == line_id:

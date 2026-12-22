@@ -88,3 +88,9 @@ and device UX require separate testing.
 ### 0.7.1 wire hardening
 
 The bundled asset loader now checks strict JSON syntax, unique decoded object keys, valid Unicode escapes, depth at most 12, at most 16 members per object (128 encoded characters per key) and 256 elements per array before Godot parses JSON. These bounds cover generated v1 packs. Pretty-print and escaped Unicode are supported. The CLI rejects duplicate keys in source JSON as well. This is format hardening, not authenticity verification or a sandbox for untrusted downloads.
+
+### 0.7.2 indexed lookup (optional)
+
+For repeated gameplay dialogue, use `var index = Adapter.open_pack("res://learning/dialogue-pack.json")`; null means invalid/missing. Existing calls `Adapter.get_line(index, line_id)` and `Adapter.context_request(index, line_id, selections)` accept the index. For a validated in-memory pack use `Adapter.index_pack(pack)`. Both create detached recursively read-only internal line dictionaries; returned line data is a deep copy. The selected line is independently revalidated on lookup, not the entire pack. Do not assign to the handle's internal fields; GDScript is a trusted host, not a sandbox. Keep only the indexes actively needed and release the reference when the scene no longer uses it. No global cache. Load/index at content or scene initialization, not per frame. Unchanged legacy calls still revalidate all dictionary data.
+
+Build-time identical-text analysis is reused only during one build; source IDs and counts remain distinct. All outputs have independent hints, and repeated lines count toward all output bounds. `bash test/godot-pack-load.sh` exercises simultaneous maximum lines/hints/candidates with a 2 MB synthetic asset. Timing logs are diagnostic and hardware-dependent, not a fixed CI threshold.
