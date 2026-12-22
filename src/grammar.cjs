@@ -83,8 +83,42 @@ const v2Templates=[
 const teSuffixes=['いませんでした','いません','いました','います','ください','もいいです','はいけません'];
 const v2Patterns=[...patterns,...v2Templates.flatMap(([id,parts,questionAllowed])=>questionAllowed?[[id,parts],[id,[...parts,question]]]:[[id,parts]])];
 
+// Shared exact scope scanner: the dialogue layer must not reinterpret a
+// sentence that the original grammar scanner has quarantined as quoted.
+function scanSentences(text,emit){
+   // A punctuation/newline inside a quote or bracket does not establish a
+   // safe independent clause. Carry scope across all boundaries, even when
+   // the opening and closing delimiters are in other sentences.
+   const pairs=new Map([['「','」'],['『','』'],['｢','｣'],['“','”'],['‘','’'],['〝','〞'],
+     ['«','»'],['‹','›'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],
+     ['〖','〗'],['〘','〙'],['〚','〛'],['[',']'],['［','］'],['{','}'],['｛','｝'],['＜','＞'],['｟','｠']]);
+   const closers=new Set(pairs.values()),symmetric=new Set(['"',"'",'＂','＇']),scope=[];
+   let start=0,blocked=false,backslashes=0;
+   for(let i=0;i<text.length;i++){
+     // 〟 is an alternative closing double-prime mark. Interpret only
+     // delimiter identity; never normalize source text or role offsets.
+     const ch=text[i]==='〟'?'〞':text[i],escaped=backslashes%2===1;
+     backslashes=ch==='\\'?backslashes+1:0;
+     if(symmetric.has(ch)){
+       blocked=true;
+       // An escaped symmetric quote within a quoted/bracketed fragment
+       // cannot close (or open) that fragment. Odd/even runs are distinct.
+       if(!(escaped&&scope.length)){
+         if(scope.at(-1)===ch)scope.pop();else scope.push(ch);
+       }
+     }
+     else if(pairs.has(ch)){blocked=true;scope.push(pairs.get(ch));}
+     else if(closers.has(ch)){blocked=true;if(scope.at(-1)===ch)scope.pop();}
+     if(scope.length)blocked=true;
+     if('。！？!?\r\n'.includes(ch)){
+       emit(start,i,blocked);start=i+1;blocked=scope.length>0;
+     }
+   }
+   emit(start,text.length,blocked);
+}
+const dependentPatterns=requestStem.flatMap(parts=>[['te-dependent',parts],['te-dependent',[topic,topicParticle,...parts]]]);
 function createGrammarAPI(analyzeRich,version,wellFormed){
- function analyze(text,extended){
+ function analyze(text,extended,dependent=false){
    if(typeof text!=='string'||text.length>GRAMMAR_MAX_UTF16||!wellFormed(text))throw new TypeError('Expected bounded well-formed Japanese text');
    const a=analyzeRich(text),starts=new Map(),cp=new Uint32Array(text.length+1);
    let pos=0,point=0;for(const ch of text){cp[pos]=point;pos+=ch.length;cp[pos]=++point;}
@@ -132,8 +166,8 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
        if(suffix)teStarts=indexMatches(analyzeRich(text.slice(start,before-suffix.length)),start);
      }
      const found=new Map();let visited=0,exhausted=false;
-     for(const [id,parts] of (extended?v2Patterns:patterns)){
-       const lexical=id.startsWith('te-')?teStarts:id==='i-adjective-predicate'?iStarts:starts;if(!lexical)continue;
+     for(const [id,parts] of (dependent?dependentPatterns:extended?v2Patterns:patterns)){
+       const lexical=id==='te-dependent'?starts:id.startsWith('te-')?teStarts:id==='i-adjective-predicate'?iStarts:starts;if(!lexical)continue;
        function walk(n,i,roles){
          if(exhausted||++visited>4096){exhausted=true;return;}
          if(n===parts.length){
@@ -149,40 +183,12 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
      const single=!exhausted&&found.size===1;
      sentences.push({span:span(start,end),status:single?'matched':found.size>1||exhausted?'ambiguous':'unrecognized',frame:single?[...found.values()][0]:null});
    }
-   // A punctuation/newline inside a quote or bracket does not establish a
-   // safe independent clause. Carry scope across all boundaries, even when
-   // the opening and closing delimiters are in other sentences.
-   const pairs=new Map([['「','」'],['『','』'],['｢','｣'],['“','”'],['‘','’'],['〝','〞'],
-     ['«','»'],['‹','›'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],
-     ['〖','〗'],['〘','〙'],['〚','〛'],['[',']'],['［','］'],['{','}'],['｛','｝'],['＜','＞'],['｟','｠']]);
-   const closers=new Set(pairs.values()),symmetric=new Set(['"',"'",'＂','＇']),scope=[];
-   let start=0,blocked=false,backslashes=0;
-   for(let i=0;i<text.length;i++){
-     // 〟 is an alternative closing double-prime mark. Interpret only
-     // delimiter identity; never normalize source text or role offsets.
-     const ch=text[i]==='〟'?'〞':text[i],escaped=backslashes%2===1;
-     backslashes=ch==='\\'?backslashes+1:0;
-     if(symmetric.has(ch)){
-       blocked=true;
-       // An escaped symmetric quote within a quoted/bracketed fragment
-       // cannot close (or open) that fragment. Odd/even runs are distinct.
-       if(!(escaped&&scope.length)){
-         if(scope.at(-1)===ch)scope.pop();else scope.push(ch);
-       }
-     }
-     else if(pairs.has(ch)){blocked=true;scope.push(pairs.get(ch));}
-     else if(closers.has(ch)){blocked=true;if(scope.at(-1)===ch)scope.pop();}
-     if(scope.length)blocked=true;
-     if('。！？!?\r\n'.includes(ch)){
-       clause(start,i,blocked);start=i+1;blocked=scope.length>0;
-     }
-   }
-   clause(start,text.length,blocked);
+   scanSentences(text,clause);
    return {schemaVersion:extended?GRAMMAR_V2_SCHEMA_VERSION:GRAMMAR_SCHEMA_VERSION,engineVersion:version,sourceText:text,sentences,
      limitations:['Conservative complete-clause templates using exact authored lexical slots; not a full syntactic or semantic parse.',
        'Unrecognized or ambiguous clauses do not imply incorrect Japanese or learner difficulty.',
        'Local spans only; no curriculum mapping changes, context handoff, learning credit or storage.']};
  }
- return {GRAMMAR_SCHEMA_VERSION,GRAMMAR_V2_SCHEMA_VERSION,GRAMMAR_MAX_UTF16,analyzeGrammar:text=>analyze(text,false),analyzeGrammarV2:text=>analyze(text,true)};
+ return {GRAMMAR_SCHEMA_VERSION,GRAMMAR_V2_SCHEMA_VERSION,GRAMMAR_MAX_UTF16,analyzeGrammar:text=>analyze(text,false),analyzeGrammarV2:text=>analyze(text,true),analyzeDependent:text=>analyze(text,true,true)};
 }
-module.exports={createGrammarAPI};
+module.exports={createGrammarAPI,scanSentences};

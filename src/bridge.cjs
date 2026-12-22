@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.10.1';
+const VERSION = '0.11.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -126,4 +126,6 @@ const subtitles=require('./subtitles.cjs').createSubtitleAPI(reader.analyzeReade
 const handoff=require('./handoff.cjs').createHandoffAPI(course.contextRequest,course.courseMapping,wellFormed);
 const gamePack=require('./game-pack.cjs').createGamePackAPI(course.analyzeCourse,course.courseMapping,rich.richLexiconInfo,VERSION,wellFormed);
 const grammar=require('./grammar.cjs').createGrammarAPI(rich.analyzeRich,VERSION,wellFormed);
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...grammar});
+const dialogue=require('./dialogue.cjs').createDialogueAPI(grammar,VERSION,wellFormed);
+const {analyzeDependent,...publicGrammar}=grammar;
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue});

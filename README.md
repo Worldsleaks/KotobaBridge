@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.10.1**
+**Japanese text analysis for immersive learning · v0.11.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.10.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.11.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.11.0 — Bounded dialogue and combined grammar
+
+`analyzeDialogue(turns)` identifies reviewed two-clause combinations, sentence-initial connectors and explicit adjacent exchange markers. Source spans remain local to each turn; the separate v1 dialogue schema preserves prior v1/v2 grammar, lexical mapping and portable handoffs. [Dialogue API](docs/DIALOGUE.md) · [Deep scan](docs/AUDIT-0.11.0.md).
 
 ## 0.10.1 — Grammar precision hotfix
 

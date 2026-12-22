@@ -33,6 +33,7 @@ jobs:
       - run: python test/check-game-pack-schema.py
       - run: python test/check-handoff-schema.py
       - run: python test/check-grammar-schema.py
+      - run: python test/check-dialogue-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

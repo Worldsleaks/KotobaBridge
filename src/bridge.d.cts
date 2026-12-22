@@ -90,3 +90,12 @@ export function analyzeGrammar(text:string):GrammarAnalysis;
 export const GRAMMAR_V2_SCHEMA_VERSION:'2.0.0';
 export interface GrammarAnalysisV2 extends Omit<GrammarAnalysis,'schemaVersion'> {schemaVersion:'2.0.0';}
 export function analyzeGrammarV2(text:string):GrammarAnalysisV2;
+
+export const DIALOGUE_SCHEMA_VERSION:'1.0.0';
+export const DIALOGUE_LIMITS:Readonly<{turns:32;turnUtf16:1000;totalUtf16:4000;sentenceUtf16:160}>;
+export interface DialogueTurnInput {speaker:string;text:string;}
+export interface DialogueClause {span:Span;frame:{id:string;roles:GrammarRole[]};}
+export type DialogueConnectorKind='reason-marker'|'contrast-marker'|'additive-marker'|'sequence-marker'|'contrast-discourse-marker'|'te-link'|'affirmative-reply-marker'|'negative-reply-marker';
+export interface DialogueSentence {span:Span;status:'simple'|'compound'|'linked'|'reply'|'ambiguous'|'unrecognized';clauses:DialogueClause[];connector:{kind:DialogueConnectorKind;surface:string;span:Span}|null;}
+export interface DialogueAnalysis {schemaVersion:'1.0.0';engineVersion:string;turns:{speaker:string;text:string;sentences:DialogueSentence[]}[];exchanges:{questionTurn:number;questionSentence:number;replyTurn:number;replySentence:number;kind:'location-topic-reply'|'explicit-reply-marker'}[];limitations:string[];}
+export function analyzeDialogue(turns:DialogueTurnInput[]):DialogueAnalysis;

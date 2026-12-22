@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-12-22
+
+- Add opt-in bounded `analyzeDialogue` and separate v1 JSON schema: explicit two-clause から/が/て and discourse connectors, exact turn-local spans and conservative adjacent exchange markers.
+- Preserve v1/v2 grammar, rich candidates, mapping and native handoff. No inferred correctness, automatic practice request or learner credit.
+- Harden quote scope, interrogative reply punctuation, strict data snapshots and source budgets; add synthetic corpus and regression tests. [Audit](docs/AUDIT-0.11.0.md).
+
 ## 0.10.1 — 2026-12-22
 
 - Correct reviewed equivalent いい/良い kana inflections in the v2 i-adjective predicate only; preserve rich lexical alternatives and v1.

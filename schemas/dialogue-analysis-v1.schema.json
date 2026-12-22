@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge bounded dialogue analysis v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "turns",
+    "exchanges",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "type": "string"
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/turn"
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "exchanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exchange"
+      },
+      "minItems": 0,
+      "maxItems": 31
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "utf16Start",
+        "utf16End",
+        "codePointStart",
+        "codePointEnd"
+      ],
+      "properties": {
+        "utf16Start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "utf16End": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "codePointStart": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        },
+        "codePointEnd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000
+        }
+      }
+    },
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span",
+        "frame"
+      ],
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "roles"
+          ],
+          "properties": {
+            "id": {
+              "enum": [
+                "identity",
+                "location-identification",
+                "location-question",
+                "nominal-link",
+                "i-adjective-noun",
+                "na-adjective-noun",
+                "destination",
+                "direct-object",
+                "action-location",
+                "existence-animate",
+                "existence-inanimate",
+                "i-adjective-predicate",
+                "na-adjective-predicate",
+                "te-request",
+                "te-permission",
+                "te-prohibition",
+                "te-iru",
+                "te-dependent"
+              ]
+            },
+            "roles": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 9,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "surface",
+                  "span"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "span": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "utf16Start",
+                      "utf16End",
+                      "codePointStart",
+                      "codePointEnd"
+                    ],
+                    "properties": {
+                      "utf16Start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "utf16End": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "codePointStart": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      },
+                      "codePointEnd": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "surface",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "reason-marker",
+            "contrast-marker",
+            "additive-marker",
+            "sequence-marker",
+            "contrast-discourse-marker",
+            "te-link",
+            "affirmative-reply-marker",
+            "negative-reply-marker"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span",
+        "status",
+        "clauses",
+        "connector"
+      ],
+      "properties": {
+        "span": {
+          "$ref": "#/$defs/span"
+        },
+        "status": {
+          "enum": [
+            "simple",
+            "compound",
+            "linked",
+            "reply",
+            "ambiguous",
+            "unrecognized"
+          ]
+        },
+        "clauses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/clause"
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "connector": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/connector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "simple"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "compound"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "reason-marker",
+                      "contrast-marker",
+                      "additive-marker",
+                      "sequence-marker",
+                      "contrast-discourse-marker",
+                      "te-link"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "linked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "additive-marker",
+                      "sequence-marker",
+                      "contrast-discourse-marker"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reply"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 1
+              },
+              "connector": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "affirmative-reply-marker",
+                      "negative-reply-marker"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unrecognized"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clauses": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "connector": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker",
+        "text",
+        "sentences"
+      ],
+      "properties": {
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sentence"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      }
+    },
+    "exchange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionTurn",
+        "questionSentence",
+        "replyTurn",
+        "replySentence",
+        "kind"
+      ],
+      "properties": {
+        "questionTurn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "questionSentence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "replyTurn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "replySentence": {
+          "const": 0
+        },
+        "kind": {
+          "enum": [
+            "location-topic-reply",
+            "explicit-reply-marker"
+          ]
+        }
+      }
+    }
+  }
+}
