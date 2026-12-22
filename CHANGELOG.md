@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-22
+
+- Add `importText` and `analyzeReader`, conservative whole-span ruby, explicit selection and lossless UTF-16/code-point partitions.
+- Strict UTF-8 and bounds, JSON schema, CLI and typed CJS/ESM exports. Reject malformed, overlapping, sparse and duplicate selections.
+- Preserve all v1/v2/course/context interfaces except engine version metadata; no learner effects, no new dependencies.
+- [Reader contract](docs/READER.md) and [deep scan](docs/AUDIT-0.5.0.md). OCR and native human UI validation remain open.
+
 ## 0.4.0
 
 - Explicit, bounded, non-overlapping candidate selections produce minimal concept requests.

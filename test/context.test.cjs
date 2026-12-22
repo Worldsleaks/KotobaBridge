@@ -25,7 +25,7 @@ test('invalid, unlinked, duplicate, overlapping and sparse selections fail close
 });
 test('ESM export, fresh results and limits',async()=>{
  const esm=await import('../index.js');
- assert.equal(esm.VERSION,'0.4.0');
+ assert.equal(esm.VERSION,'0.5.0');
  const first=kb.analyzeCourse('これ').links[0],p=[pair(first)];
  const a=esm.contextRequest('これ',p),b=kb.contextRequest('これ',p);
  assert.deepEqual(a,b);a.conceptIds.length=0;assert.equal(b.conceptIds.length,1);

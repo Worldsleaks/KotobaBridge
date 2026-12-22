@@ -4,15 +4,27 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.4.0**
+**Japanese text analysis for immersive learning · v0.5.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.5.0 — Local reader projection
+
+- Strict, bounded UTF-8 text import with exact BOM, line breaks, Unicode and dual spans; string and byte-array API, file/stdin CLI.
+- `analyzeReader` returns a lossless source partition, possible readings and existing course candidate associations. Furigana is off by default, optionally single/non-overlapping candidate only, or explicitly selected; no contextual sense claim.
+- Additive CJS/ESM/TypeScript and versioned reader schema. No HTML evaluation, storage, new dependencies or host changes. OCR and actual device-level reader UI validation are deferred.
+
+```bash
+node cli.cjs --reader --furigana unambiguous --text "これは私の新しい自転車です。"
+```
+
+[Reader API and safe rendering](docs/READER.md) · [Deep scan](docs/AUDIT-0.5.0.md)
 
 ## 0.4.0 — Explicit context practice requests
 
@@ -100,6 +112,9 @@ CommonJS: `const { analyze } = require('@worldsleaks/kotobabridge');`
 | `--file PATH` | Read a bounded UTF-8 file |
 | `--stdin` | Read UTF-8 from standard input |
 | `--profile PATH` | Optional versioned JSON profile |
+| `--reader` | Lossless reader projection with candidate associations |
+| `--furigana MODE` | `off`, `unambiguous` or `selected` (reader only) |
+| `--selections PATH` | JSON array of explicit current-passage candidate pairs (selected mode) |
 | `--lexemes` | Export seed entries |
 | `--version` | Print engine version |
 | `--help` | Usage |

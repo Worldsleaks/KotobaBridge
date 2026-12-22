@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -20,7 +20,8 @@
     "./rich-schema": "./schemas/rich-analysis-v2.schema.json",
     "./dictionary-schema": "./schemas/dictionary-pack-v1.schema.json",
     "./course-schema": "./schemas/course-analysis-v1.schema.json",
-    "./context-schema": "./schemas/context-request-v1.schema.json"
+    "./context-schema": "./schemas/context-request-v1.schema.json",
+    "./reader-schema": "./schemas/reader-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",
@@ -33,7 +34,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "demo": "node cli.cjs --text 'これは私の新しい自転車です。'",
-    "check": "node --check src/bridge.cjs && node --check src/course.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
+    "check": "node --check src/bridge.cjs && node --check src/course.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",

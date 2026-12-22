@@ -43,3 +43,12 @@ export function courseMapping():{mappingVersion:'1.0.0';curriculum:'kanaforge-ge
 export interface ContextSelection {matchIndex:number;candidateIndex:number;}
 export interface ContextRequest {schemaVersion:'1.0.0';mappingVersion:'1.0.0';selectionCount:number;conceptIds:string[];limitations:string[];}
 export function contextRequest(text:string,selections:ContextSelection[]):ContextRequest;
+
+export type FuriganaMode = 'off'|'unambiguous'|'selected';
+export type ReaderOptions = {profile?:Profile} & ({furigana?:'off'|'unambiguous';selections?:never}|{furigana:'selected';selections:ContextSelection[]});
+export interface ReaderAnnotation {matchIndex:number;candidateIndex:number;reading:string|null;provenance:'explicit'|'single-nonoverlapping-candidate';}
+export interface ReaderSegment {surface:string;span:Span;annotation:ReaderAnnotation|null;}
+export interface ReaderAnalysis {schemaVersion:'1.0.0';furigana:FuriganaMode;course:CourseAnalysis;segments:ReaderSegment[];limitations:string[];}
+export const READER_SCHEMA_VERSION:'1.0.0';
+export function importText(input:string|Uint8Array):string;
+export function analyzeReader(input:string|Uint8Array,options?:ReaderOptions):ReaderAnalysis;

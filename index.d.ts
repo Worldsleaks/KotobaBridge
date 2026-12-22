@@ -33,7 +33,7 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
-declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest};
+declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader};
 export default bridge;
 
 export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
@@ -45,3 +45,12 @@ export function courseMapping():{mappingVersion:'1.0.0';curriculum:'kanaforge-ge
 export interface ContextSelection {matchIndex:number;candidateIndex:number;}
 export interface ContextRequest {schemaVersion:'1.0.0';mappingVersion:'1.0.0';selectionCount:number;conceptIds:string[];limitations:string[];}
 export function contextRequest(text:string,selections:ContextSelection[]):ContextRequest;
+
+export type FuriganaMode = 'off'|'unambiguous'|'selected';
+export type ReaderOptions = {profile?:Profile} & ({furigana?:'off'|'unambiguous';selections?:never}|{furigana:'selected';selections:ContextSelection[]});
+export interface ReaderAnnotation {matchIndex:number;candidateIndex:number;reading:string|null;provenance:'explicit'|'single-nonoverlapping-candidate';}
+export interface ReaderSegment {surface:string;span:Span;annotation:ReaderAnnotation|null;}
+export interface ReaderAnalysis {schemaVersion:'1.0.0';furigana:FuriganaMode;course:CourseAnalysis;segments:ReaderSegment[];limitations:string[];}
+export const READER_SCHEMA_VERSION:'1.0.0';
+export function importText(input:string|Uint8Array):string;
+export function analyzeReader(input:string|Uint8Array,options?:ReaderOptions):ReaderAnalysis;
