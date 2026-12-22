@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.15.0**
+**Japanese text analysis for immersive learning · v0.15.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.15.1 — Passage contract consistency
+
+Tighten passage schema array/count consistency and budgets; reject impossible parallel lengths and duplicate records. Expanded mixed Unicode and contextual regression coverage; unchanged runtime packet and handoff shapes. [Audit](docs/AUDIT-0.15.1.md).
 
 ## 0.15.0 — Bounded editorial passage analysis
 

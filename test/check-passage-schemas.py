@@ -11,5 +11,14 @@ for row in rows:
  for kind,v in validators.items():v.validate(row[kind])
 r=rows[1];s=r['source'];p=r['packet'];c=r['confirmation']
 bad=[('source',{**s,'turns':[]}),('source',{**s,'turns':[s['turns'][0]]*9}),('source',{**s,'turns':[{**s['turns'][0],'speaker':'!'}]}),('source',{**s,'extra':True}),('packet',{**p,'kind':'editorial-candidate-packet'}),('packet',{**p,'review':[{'lineId':'a'}]}),('packet',{**p,'packetDigest':'A'*64}),('confirmation',{**c,'selections':[{'matchIndex':0,'candidateIndex':0}]}),('confirmation',{**c,'selections':[{'lineId':'a','matchIndex':256,'candidateIndex':0}]}),('confirmation',{**c,'createdAt':-1})]
+bad.extend([
+ ('source',{**s,'turns':[s['turns'][0],s['turns'][0]]}),
+ ('packet',{**p,'review':p['review'][:1]}),
+ ('packet',{**p,'dialogue':{**p['dialogue'],'turns':p['dialogue']['turns'][:1]}}),
+ ('packet',{**p,'pack':{**p['pack'],'stats':{**p['pack']['stats'],'lines':3}}}),
+ ('packet',{**p,'pack':{**p['pack'],'stats':{**p['pack']['stats'],'sourceUtf16':1025}}}),
+ ('packet',{**p,'pack':{**p['pack'],'stats':{**p['pack']['stats'],'hints':513}}}),
+ ('packet',{**p,'review':[p['review'][0],p['review'][0]]})
+])
 for kind,v in bad:assert not validators[kind].is_valid(v),(kind,v)
-print('Passage schemas: four actual source/packet/confirmation triples and ten malformed payloads')
+print('Passage schemas: four actual source/packet/confirmation triples and 17 malformed payloads')

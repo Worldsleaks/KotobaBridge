@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1 — 2026-12-22
+
+- Tighten passage schema array/count consistency and budgets; reject impossible parallel lengths and duplicate records. Expanded mixed Unicode and contextual regression coverage; unchanged runtime packet and handoff shapes.
+
 ## 0.15.0 — 2026-12-22
 
 - New opt-in multi-turn passage packets preserve exact source, stable line IDs, speaker attribution and bounded dialogue context. Explicit digest-bound candidate selections across turns project to the existing minimal reader handoff. Review counters describe candidate coverage and unresolved structures, not language errors.

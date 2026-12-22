@@ -1,4 +1,4 @@
-# Editorial passage packets v1 — 0.15.0
+# Editorial passage packets v1 — 0.15.1
 
 This opt-in local workflow extends, rather than replaces, the single-line
 editorial adapter. The host supplies original or licensed exact text, stable
@@ -50,3 +50,5 @@ The packet itself retains exact original text twice (pack and dialogue);
 keep it local and handle provenance/permissions externally. Digest checking
 is not authentication, rights clearance, author approval or learner credit.
 Studio's application code and version pins have not been changed.
+
+0.15.1: schemas additionally bind parallel array lengths to the declared line count and enforce feasible per-passage budgets. Exact ID/span correspondence and digest remain runtime checks.

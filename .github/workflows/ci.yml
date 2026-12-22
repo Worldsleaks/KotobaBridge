@@ -125,6 +125,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/passage-parity.cjs .passage-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 3fb1b57f3453638b853cd8af03dc764626e59f1c
+          path: .passage-hotfix-baseline
+          persist-credentials: false
+      - run: test "$(git -C .passage-hotfix-baseline rev-parse HEAD)" = 3fb1b57f3453638b853cd8af03dc764626e59f1c
+        if: matrix.node == 22
+      - run: node test/passage-parity.cjs .passage-hotfix-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

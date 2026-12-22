@@ -46,3 +46,18 @@ t('0.15 bounded source, Unicode and CLI rejects malformed data without echoing s
  const c=confirm(p,[pick(p,'q','どこ')]),good=JSON.stringify({source:s,confirmation:c}),out=run('--passage-handoff',good);a.equal(out.status,0,out.stderr);a.deepEqual(JSON.parse(out.stdout),kb.passageHandoff(s,c));
  for(const bad of [good.replace('"createdAt":0','"createdAt":0e0'),good.replace('"schemaVersion":"1.0.0"','"schemaVersion":"1.0.0","schemaVersion":"1.0.0"'),Buffer.from([0xc0,0x80]),' '.repeat(32769)]){const r=run('--passage-handoff',bad);a.equal(r.status,2);a.equal(r.stdout,'');}
 });
+t('0.15.1 complex passage cross-turn offsets, punctuation and exact source invariants',()=>{
+ const phrases=['ここです。','𠮷は学生です。🐕','  あそこです。\r\n','か\u3099 です。','「ここ」です。','？！？','これは新しい時計です。','駅はどこですか。','はい、学生です。'];
+ let packets=0;
+ for(const left of phrases)for(const right of phrases){
+  const s=source([{id:'first',speaker:'a',text:left},{id:'second',speaker:'b',text:right}]),p=kb.buildPassagePacket(s),sels=[];
+  a.equal(p.pack.lines.length,p.dialogue.turns.length);a.equal(p.review.length,p.pack.stats.lines);
+  for(const [i,l] of p.pack.lines.entries()){
+   a.equal(l.text,s.turns[i].text);a.equal(p.dialogue.turns[i].text,l.text);a.equal(p.review[i].lineId,l.id);
+   for(const h of l.hints){a.equal(l.text.slice(h.span.utf16Start,h.span.utf16End),h.surface);a.equal([...l.text.slice(0,h.span.utf16Start)].length,h.span.codePointStart);}
+   const h=l.hints.find(h=>h.candidates.some(c=>c.conceptIds.length));if(h)sels.push({lineId:l.id,matchIndex:h.index,candidateIndex:h.candidates.findIndex(c=>c.conceptIds.length)});
+  }
+  const out=kb.passageHandoff(s,confirm(p,sels));a.equal(out.context.selectionCount,sels.length);a.deepEqual(kb.parsePracticeHandoff(JSON.stringify(out)),out);packets++;
+ }
+ a.equal(packets,81);
+});

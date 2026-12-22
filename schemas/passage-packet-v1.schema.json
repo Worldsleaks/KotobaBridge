@@ -279,7 +279,8 @@
                 }
               }
             }
-          }
+          },
+          "uniqueItems": true
         },
         "stats": {
           "type": "object",
@@ -304,12 +305,12 @@
             "hints": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 4096
+              "maximum": 2048
             },
             "candidates": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 8192
+              "maximum": 4096
             }
           }
         },
@@ -1149,7 +1150,8 @@
             "maximum": 512
           }
         }
-      }
+      },
+      "uniqueItems": true
     }
   },
   "$defs": {
@@ -2246,5 +2248,471 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 1,
+                    "maximum": 512
+                  },
+                  "hints": {
+                    "maximum": 256
+                  },
+                  "candidates": {
+                    "maximum": 512
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "exchanges": {
+                "maxItems": 0
+              }
+            }
+          },
+          "review": {
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 2,
+                    "maximum": 1024
+                  },
+                  "hints": {
+                    "maximum": 512
+                  },
+                  "candidates": {
+                    "maximum": 1024
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "exchanges": {
+                "maxItems": 1
+              }
+            }
+          },
+          "review": {
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 3
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 3,
+                    "maximum": 1536
+                  },
+                  "hints": {
+                    "maximum": 768
+                  },
+                  "candidates": {
+                    "maximum": 1536
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "exchanges": {
+                "maxItems": 2
+              }
+            }
+          },
+          "review": {
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 4
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 4,
+                    "maximum": 2048
+                  },
+                  "hints": {
+                    "maximum": 1024
+                  },
+                  "candidates": {
+                    "maximum": 2048
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "exchanges": {
+                "maxItems": 3
+              }
+            }
+          },
+          "review": {
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 5,
+                    "maximum": 2560
+                  },
+                  "hints": {
+                    "maximum": 1280
+                  },
+                  "candidates": {
+                    "maximum": 2560
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "exchanges": {
+                "maxItems": 4
+              }
+            }
+          },
+          "review": {
+            "minItems": 5,
+            "maxItems": 5
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 6,
+                "maxItems": 6
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 6,
+                    "maximum": 3072
+                  },
+                  "hints": {
+                    "maximum": 1536
+                  },
+                  "candidates": {
+                    "maximum": 3072
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 6,
+                "maxItems": 6
+              },
+              "exchanges": {
+                "maxItems": 5
+              }
+            }
+          },
+          "review": {
+            "minItems": 6,
+            "maxItems": 6
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 7
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 7,
+                "maxItems": 7
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 7,
+                    "maximum": 3072
+                  },
+                  "hints": {
+                    "maximum": 1792
+                  },
+                  "candidates": {
+                    "maximum": 3584
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 7,
+                "maxItems": 7
+              },
+              "exchanges": {
+                "maxItems": 6
+              }
+            }
+          },
+          "review": {
+            "minItems": 7,
+            "maxItems": 7
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "stats": {
+                "properties": {
+                  "lines": {
+                    "const": 8
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pack": {
+            "properties": {
+              "lines": {
+                "minItems": 8,
+                "maxItems": 8
+              },
+              "stats": {
+                "properties": {
+                  "sourceUtf16": {
+                    "minimum": 8,
+                    "maximum": 3072
+                  },
+                  "hints": {
+                    "maximum": 2048
+                  },
+                  "candidates": {
+                    "maximum": 4096
+                  }
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "properties": {
+              "turns": {
+                "minItems": 8,
+                "maxItems": 8
+              },
+              "exchanges": {
+                "maxItems": 7
+              }
+            }
+          },
+          "review": {
+            "minItems": 8,
+            "maxItems": 8
+          }
+        }
+      }
+    }
+  ]
 }
