@@ -25,3 +25,35 @@ test('0.11: bounded strict data records, no getters, mutation or leaked partial 
  const t={speaker:'a',text:'学生です。'},r=kb.analyzeDialogue([t]);r.turns[0].sentences[0].clauses[0].frame.roles[0].surface='changed';a.equal(kb.analyzeDialogue([t]).turns[0].sentences[0].clauses[0].frame.roles[0].surface,'学生');a.deepEqual(t,{speaker:'a',text:'学生です。'});
  const phrase='本を読んで、学校に行きます。',text=phrase.repeat(Math.floor(1000/phrase.length));a.ok(kb.analyzeDialogue(Array(4).fill({speaker:'a',text})).turns.every(t=>t.sentences.every(r=>r.status==='compound')));
 });
+test('0.11.1: request endings cannot become independent assertions by attaching conjunctions',()=>{
+ for(const t of ['本を読んでくださいから、学校に行きます。','本を読んでくださいが、学校に行きます。','本を読んでください、そして学校に行きます。','本を読んでください。そして、学校に行きます。','はい、本を読んでください。'])
+  a.ok(one(t).every(s=>!['compound','linked','reply'].includes(s.status)),t);
+ // Statement + request is not the same as a malformed request suffix.
+ const positive=one('本を読みますから、待ってください。');
+ a.equal(positive[0].status,'compound');a.equal(positive[0].clauses[1].frame.id,'te-request');
+ a.equal(kb.analyzeGrammarV2('本を読んでください。').sentences[0].frame.id,'te-request');
+});
+test('0.11.1: punctuation runs cannot manufacture reply or discourse assertions',()=>{
+ for(const punctuation of ['?','？','!?','！？','。？','！ ？','。\r\n？','！　？','？！','!?。']){
+  for(const marker of ['はい','いいえ','はい、学生です','いいえ、学生です']){
+   a.ok(one(marker+punctuation).every(s=>s.status!=='reply'),marker+punctuation);
+   a.deepEqual(kb.analyzeDialogue([{speaker:'a',text:'学生ですか。'},{speaker:'b',text:marker+punctuation}]).exchanges,[]);
+  }
+  for(const marker of ['そして','それから','でも'])a.ok(one('学生です'+punctuation+marker+'、学校に行きます。').every(s=>s.status!=='linked'),punctuation);
+  a.deepEqual(kb.analyzeDialogue([{speaker:'a',text:'駅はどこですか。'},{speaker:'b',text:'駅はあそこです'+punctuation}]).exchanges,[]);
+ }
+ for(const punctuation of ['。','！','!','。\n','。　'])a.equal(one('学生です'+punctuation+'そして、学校に行きます。')[1].status,'linked');
+});
+test('0.11.1: a location exchange requires matching literal topic は, not additive も',()=>{
+ for(const [q,r] of [['駅はどこですか。','駅もあそこです。'],['駅もどこですか。','駅はあそこです。'],['駅もどこですか。','駅もあそこです。']])
+  a.deepEqual(kb.analyzeDialogue([{speaker:'a',text:q},{speaker:'b',text:r}]).exchanges,[]);
+ a.equal(kb.analyzeDialogue([{speaker:'a',text:'駅 は どこですか。'},{speaker:'b',text:'駅はあそこです。'}]).exchanges.length,1);
+});
+test('0.11.1: package self-reference resolves identical APIs for CJS, ESM and default import',async()=>{
+ const esm=await import('@worldsleaks/kotobabridge'),cjs=require('@worldsleaks/kotobabridge');
+ a.equal(esm.default,cjs);a.deepEqual(Object.keys(esm).filter(k=>k!=='default').sort(),Object.keys(cjs).sort());
+ for(const key of Object.keys(cjs))a.equal(esm[key],cjs[key],key);
+ for(const key of ['dialogue-schema','grammar-schema','grammar-v2-schema','context-schema','practice-handoff-schema']){
+  const schema=require('@worldsleaks/kotobabridge/'+key);a.equal(schema.$schema,'https://json-schema.org/draft/2020-12/schema');
+ }
+});

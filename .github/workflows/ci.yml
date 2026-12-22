@@ -18,6 +18,20 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm run check
       - run: npm pack --dry-run --json
+      - name: Compile strict CommonJS and ESM package consumers
+        if: matrix.node == 22
+        run: npm exec --yes --package typescript@5.9.3 -- tsc --strict --noEmit --module NodeNext --target ES2022 test/types-import.mts test/types-require.cts
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: e1e5d0add2f9e2dc1a09d63fee078470015f0050
+          path: .baseline-kotobabridge
+          persist-credentials: false
+      - run: test "$(git -C .baseline-kotobabridge rev-parse HEAD)" = e1e5d0add2f9e2dc1a09d63fee078470015f0050
+        if: matrix.node == 22
+      - run: node test/consolidation-parity.cjs .baseline-kotobabridge
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

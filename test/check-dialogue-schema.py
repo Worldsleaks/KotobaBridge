@@ -13,3 +13,21 @@ for row in rows:
  for edit in [{'status':'invented'},{'frame':None},{'status':'compound','clauses':[]},{'status':'simple','connector':{'kind':'te-link','surface':'、','span':unit['span']}}]:
   assert not v.is_valid({**row,'turns':[{**turn,'sentences':[{**unit,**edit}]}]})
 print(f'dialogue schema: {len(rows)} actual payloads passed')
+# The new structural restrictions preserve actual payloads but reject
+# impossible te-frame placement and exchanges outside adjacent real turns.
+import copy
+compound=next(row for row in rows if row['turns'][0]['sentences'][0]['connector'] and row['turns'][0]['sentences'][0]['connector']['kind']=='te-link')
+for side in (0,1):
+ bad=copy.deepcopy(compound);bad['turns'][0]['sentences'][0]['clauses'][side]['frame']['id']='identity' if side==0 else 'te-dependent'
+ assert not v.is_valid(bad)
+bad=copy.deepcopy(compound);bad['turns'][0]['sentences'][0]['connector']['kind']='contrast-marker'
+assert not v.is_valid(bad)
+exchange=next(row for row in rows if row['exchanges'])
+for edit in ({'questionTurn':1},{'replyTurn':2},{'replyTurn':0}):
+ bad=copy.deepcopy(exchange);bad['exchanges'][0].update(edit);assert not v.is_valid(bad)
+bad=copy.deepcopy(exchange);bad['turns']=bad['turns'][:1];assert not v.is_valid(bad)
+print('dialogue shape: invalid dependent positions and out-of-turn exchanges rejected')
+bad=copy.deepcopy(compound);bad['turns'][0]['sentences'][0]['clauses'][0]['history']=[]
+assert not v.is_valid(bad)
+bad=copy.deepcopy(compound);del bad['turns'][0]['sentences'][0]['clauses'][1]['span']
+assert not v.is_valid(bad)

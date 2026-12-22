@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-12-22
+
+- Abstain from request-based assertions, punctuation runs containing a question mark, and additive-topic location exchanges. No new linguistic patterns.
+- Tighten the existing dialogue schema, check CommonJS/ESM package exports and compile strict TypeScript consumers in CI.
+- Compare 1,152 inputs against the pinned 0.11.0 engine for each legacy grammar/context API, and assert only conservative dialogue abstentions. [Audit](docs/AUDIT-0.11.1.md).
+
 ## 0.11.0 — 2026-12-22
 
 - Add opt-in bounded `analyzeDialogue` and separate v1 JSON schema: explicit two-clause から/が/て and discourse connectors, exact turn-local spans and conservative adjacent exchange markers.

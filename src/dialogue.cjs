@@ -2,7 +2,16 @@
 const {scanSentences}=require('./grammar.cjs');
 const DIALOGUE_SCHEMA_VERSION='1.0.0',DIALOGUE_LIMITS=Object.freeze({turns:32,turnUtf16:1000,totalUtf16:4000,sentenceUtf16:160});
 const whitespace=/[ \t\u3000]/u;
-function questionMarkAfter(text,end){while(end<text.length&&whitespace.test(text[end]))end++;return text[end]==='?'||text[end]==='？';}
+// A punctuation run belongs to the preceding unit until the next actual
+// content. Do not treat !?, 。？ or whitespace-separated question punctuation
+// as an affirmative/statement simply because the first delimiter was not ?.
+function questionMarkAfter(text,end){
+ while(end<text.length&&/[ \t\u3000\r\n。！？!?]/u.test(text[end])){
+  if(text[end]==='?'||text[end]==='？')return true;
+  end++;
+ }
+ return false;
+}
 const literalConnectors=[['から','reason-marker'],['が','contrast-marker']];
 const discourseConnectors=[['そして','additive-marker'],['それから','sequence-marker'],['でも','contrast-discourse-marker']];
 function exactRecord(raw,keys){
@@ -37,6 +46,7 @@ function createDialogueAPI(grammar,version,wellFormed){
    }
    const original=grammar.analyzeGrammarV2(text).sentences,units=[];let idx=0;
    const question=c=>c.frame.roles.some(r=>r.role==='question-particle');
+   const statement=c=>!question(c)&&c.frame.id!=='te-request';
    function connector(kind,start,end){return {kind,surface:text.slice(start,end),span:span(start,end)};}
    scanSentences(text,(start,end,blocked)=>{
     [start,end]=trim(start,end);if(start===end)return;
@@ -48,14 +58,14 @@ function createDialogueAPI(grammar,version,wellFormed){
     for(const [marker,kind] of [['はい','affirmative-reply-marker'],['いいえ','negative-reply-marker']]){
      if(questionMarkAfter(text,end))continue;
      if(surface===marker){units.push({...base,status:'reply',connector:connector(kind,start,end)});return;}
-     if(surface.startsWith(marker+'、')&&commas.length===1){const right=parse(start+marker.length+1,end);if(right&&!question(right)){units.push({...base,status:'reply',clauses:[right],connector:connector(kind,start,start+marker.length+1)});return;}}
+     if(surface.startsWith(marker+'、')&&commas.length===1){const right=parse(start+marker.length+1,end);if(right&&statement(right)){units.push({...base,status:'reply',clauses:[right],connector:connector(kind,start,start+marker.length+1)});return;}}
     }
     if(commas.length!==1){units.push(base);return;}
     // Natural sentence-initial connectors are linked only to a previously
     // recognized statement in this turn, never to an arbitrary quoted or
     // unrecognized fragment or a different speaker's words.
     const previous=units.at(-1),prior=previous?.clauses.at(-1);
-    if(prior&&['simple','compound','linked'].includes(previous.status)&&!question(prior)&&!questionMarkAfter(text,previous.span.utf16End)){
+    if(prior&&['simple','compound','linked'].includes(previous.status)&&statement(prior)&&!questionMarkAfter(text,previous.span.utf16End)){
      for(const [marker,kind] of discourseConnectors){
       if(surface.startsWith(marker+'、')){
        const right=parse(start+marker.length+1,end);if(right){units.push({...base,status:'linked',clauses:[right],connector:connector(kind,start,start+marker.length+1)});return;}
@@ -65,7 +75,7 @@ function createDialogueAPI(grammar,version,wellFormed){
     const comma=start+commas[0].index;let matches=[];
     function add(kind,leftEnd,rightStart,cs,ce,dependent=false){
      const left=parse(start,leftEnd,dependent),right=parse(rightStart,end);
-     if(left&&right&&!question(left))matches.push({...base,status:'compound',clauses:[left,right],connector:connector(kind,cs,ce)});
+     if(left&&right&&statement(left))matches.push({...base,status:'compound',clauses:[left,right],connector:connector(kind,cs,ce)});
     }
     for(const [surface,kind] of literalConnectors){
      const before=comma-surface.length;if(before>start&&text.slice(before,comma)===surface)add(kind,before,comma+1,before,comma+1);
@@ -84,9 +94,10 @@ function createDialogueAPI(grammar,version,wellFormed){
    const a=previous.sentences.at(-1),b=next.sentences[0];if(!a||!b||!['simple','compound','linked'].includes(a.status))continue;
    const q=a.clauses.at(-1).frame;if(!q.roles.some(r=>r.role==='question-particle'))continue;
    const f=b.clauses[0]?.frame,topic=x=>x?.roles.find(r=>r.role==='topic-nominal')?.surface;
+   const topical=x=>x.roles.some(r=>r.role==='topic-particle'&&r.surface==='は');
    let kind=null;
    if(q.id==='location-question'){
-    if(b.status==='simple'&&f.id==='location-identification'&&!questionMarkAfter(next.text,b.span.utf16End)&&!f.roles.some(r=>r.role==='question-particle')&&topic(q)&&topic(q)===topic(f))kind='location-topic-reply';
+    if(b.status==='simple'&&f.id==='location-identification'&&!questionMarkAfter(next.text,b.span.utf16End)&&!f.roles.some(r=>r.role==='question-particle')&&topical(q)&&topical(f)&&topic(q)&&topic(q)===topic(f))kind='location-topic-reply';
    }else if(b.status==='reply')kind='explicit-reply-marker';
    if(kind)exchanges.push({questionTurn:i-1,questionSentence:previous.sentences.length-1,replyTurn:i,replySentence:0,kind});
   }
