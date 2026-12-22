@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 0.1.0 (complete) | Text analysis foundation | Lossless spans, bounded input, conservative seed lookup, versioned JSON |
 | 0.2.0 (complete, limited) | Rich lexical and inflection candidates | Authored lexicon expansion, separate selected licensed-pack pipeline, source and span checks; no general parser or contextual sense resolution |
-| 0.3.0 | Course mapping and profile | Reviewed stable mapping to KanaForge anchors; Hikari local prototype with no automatic study credit; authentic licensed dictionary smoke and linguistic review |
+| 0.3.0 | Course mapping and read-only evidence | Stable topic associations, Hikari reader, no automatic study credit; external dictionary smoke and independent linguistic review remain open |
 | 0.4.0 | Context practice | Opt-in prompts/reinforcement and transfer practice; preserve canonical scheduling and learner privacy |
 | 0.5.0 | Reader | Accessible Japanese text import, furigana controls, optional local OCR; test iPad and desktop |
 | 0.6.0 | Subtitle import | Time-aligned original or licensed content, bounded parsing, private local review |

@@ -2,15 +2,23 @@
 
 # KotobaBridge · 言葉の橋
 
-**Japanese text analysis for immersive learning · v0.2.0**
+**Japanese text analysis for immersive learning · v0.3.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.3.0 — Course bridge
+
+- Candidate-level links to stable KanaForge curriculum topics; no automatic sense selection or learner credit.
+- New additive API: `analyzeCourse`, `courseMapping` and CLI `--course`.
+- Local Hikari reader integration using the separate KanaForge read-only evidence projection.
+
+[Course bridge contract](docs/COURSE-BRIDGE.md) · [Deep scan](docs/AUDIT-0.3.0.md)
 
 ## 0.2.0 — Rich lexical and inflection candidates
 
@@ -27,7 +35,7 @@ node cli.cjs --rich-info
 
 [Rich contract](docs/RICH-ANALYSIS.md) · [Dictionary importer](docs/DICTIONARIES.md) · [Linguistic methodology](docs/LINGUISTIC-SOURCES.md) · [Deep scan](docs/AUDIT-0.2.0.md)
 
-Rich candidates are not a contextual parse or resolved meaning; overlapping candidates deliberately remain unresolved. The new IDs are not mapped to progress, and no existing app has been changed. Importer validated on synthetic fixtures, not a live upstream full dictionary.
+Rich candidates are not a contextual parse or resolved meaning; overlapping candidates deliberately remain unresolved. The rich API itself does not map IDs to progress; the separate 0.3.0 course API provides topic associations. Importer validated on synthetic fixtures, not a live upstream full dictionary.
 
 ## 0.1.0 — Text analysis foundation (preserved interface)
 

@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -120,4 +120,5 @@ function listLexemes(){
  return lexicon.entries.map(entry=>({...entry}));
 }
 const rich=require('./rich.cjs').createRichAPI(analyze);
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich});
+const course=require('./course.cjs').createCourseAPI(rich.analyzeRich);
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course});

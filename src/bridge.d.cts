@@ -33,3 +33,9 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
+
+export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
+export interface CourseAnalysis {schemaVersion:'1.0.0';mappingVersion:'1.0.0';analysis:RichAnalysis;links:CourseLink[];limitations:string[];}
+export const COURSE_SCHEMA_VERSION:'1.0.0';
+export function analyzeCourse(text:string,options?:Options):CourseAnalysis;
+export function courseMapping():{mappingVersion:'1.0.0';curriculum:'kanaforge-genki-aligned-g1';conceptIds:string[]};

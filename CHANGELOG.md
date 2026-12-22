@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add versioned candidate-level course links, mapping inventory, CLI/schema/type support.
+- Integrate with KanaForge read-only concept evidence and Hikari local reader; preserve legacy analysis and rich interfaces.
+- Reject conflicting CLI modes and keep ambiguous, overlapping candidates unresolved.
+
 ## 0.2.0 — 2026-12-22
 
 - Rich analysis v2 opt-in, legacy v1 retained without breaking profile or interchange.

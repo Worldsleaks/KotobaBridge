@@ -2,8 +2,8 @@
 'use strict';
 const fs=require('node:fs');
 const {TextDecoder}=require('node:util');
-const {analyze, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16}=require('./src/bridge.cjs');
-const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--rich [--dictionary PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\nOutputs UTF-8 JSON. No automatic upload or storage.';
+const {analyze, analyzeCourse, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16}=require('./src/bridge.cjs');
+const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\nOutputs UTF-8 JSON. No automatic upload or storage.';
 function readBounded(path, max){
  const ownsFd=path!=='-';
  const fd=ownsFd?fs.openSync(path,fs.constants.O_RDONLY|(fs.constants.O_NONBLOCK||0)):0;
@@ -26,9 +26,10 @@ function main(args){
  if(args.length===1 && args[0]==='--version'){console.log(VERSION);return;}
  if(args.length===1 && args[0]==='--lexemes'){console.log(JSON.stringify(listLexemes(),null,2));return;}
  if(args.length===1 && args[0]==='--rich-info'){console.log(JSON.stringify(richLexiconInfo(),null,2));return;}
- let source, inputValue, profilePath, dictionaryPath, rich=false;
+ let source, inputValue, profilePath, dictionaryPath, rich=false, course=false;
  for(let i=0;i<args.length;i++){
    const flag=args[i];
+   if(flag==='--course'){if(course)throw new Error('duplicate --course');course=true;continue;}
    if(flag==='--rich'){if(rich)throw new Error('duplicate --rich');rich=true;continue;}
    if(flag==='--dictionary'){
      if(dictionaryPath!==undefined||i+1>=args.length)throw new Error('invalid --dictionary');
@@ -46,10 +47,11 @@ function main(args){
    }
  }
  if(source===undefined) throw new Error('missing input source; use --help');
+ if(course&&rich)throw new Error('--course and --rich are mutually exclusive');
  if(dictionaryPath!==undefined&&!rich)throw new Error('--dictionary requires --rich');
  const options=profilePath===undefined?undefined:{profile:JSON.parse(readBounded(profilePath,512000))};
  const text=source==='--text'?inputValue:readBounded(source==='--stdin'?'-':inputValue,MAX_UTF16*4);
- const fn=rich?(dictionaryPath===undefined?analyzeRich:createAnalyzer({dictionaryPack:JSON.parse(readBounded(dictionaryPath,32*1024*1024))}).analyzeRich):analyze;
+ const fn=course?analyzeCourse:rich?(dictionaryPath===undefined?analyzeRich:createAnalyzer({dictionaryPack:JSON.parse(readBounded(dictionaryPath,32*1024*1024))}).analyzeRich):analyze;
  console.log(JSON.stringify(fn(text,options),null,2));
 }
 try{main(process.argv.slice(2));}catch(e){console.error('kotobabridge: '+e.message);process.exitCode=2;}
