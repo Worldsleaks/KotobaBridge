@@ -49,3 +49,15 @@ analysis of quoted content. Reviewed alternatives include じゃありません,
 じゃありませんでした; locative demonstratives can be topics
 (ここは学校です), not arbitrary objects. Existing course links and
 portable handoff mapping remain unchanged.
+
+## 0.9.2 delimiter and corpus review
+
+Additional common Japanese half-/full-width brackets, typographic quotation
+marks, double-prime closers and symmetric ASCII/full-width quote characters
+are tracked across sentence boundaries. Inside scope, an odd run of ASCII
+backslashes before a symmetric quote is treated as an escape; an even run
+does not escape it. A mismatched or unclosed scope may deliberately suppress
+later matches. The analyzer is not a JSON, HTML or dialogue parser and does
+not infer meaning from quotations. No normalization of input or offsets.
+The new independent beginner corpus exercises the existing eleven frames
+and abstentions; no new course associations or other runtime surface.

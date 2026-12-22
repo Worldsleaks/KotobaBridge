@@ -86,12 +86,24 @@ function createGrammarAPI(analyzeRich,version,wellFormed){
    // A punctuation/newline inside a quote or bracket does not establish a
    // safe independent clause. Carry scope across all boundaries, even when
    // the opening and closing delimiters are in other sentences.
-   const pairs=new Map([['「','」'],['『','』'],['“','”'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],['[',']'],['{','}']]);
-   const closers=new Set(pairs.values()),scope=[];
-   let start=0,blocked=false;
+   const pairs=new Map([['「','」'],['『','』'],['｢','｣'],['“','”'],['‘','’'],['〝','〞'],
+     ['«','»'],['‹','›'],['（','）'],['(',')'],['【','】'],['〔','〕'],['〈','〉'],['《','》'],
+     ['〖','〗'],['〘','〙'],['〚','〛'],['[',']'],['［','］'],['{','}'],['｛','｝'],['＜','＞'],['｟','｠']]);
+   const closers=new Set(pairs.values()),symmetric=new Set(['"',"'",'＂','＇']),scope=[];
+   let start=0,blocked=false,backslashes=0;
    for(let i=0;i<text.length;i++){
-     const ch=text[i];
-     if(ch==='"'){blocked=true;if(scope.at(-1)==='"')scope.pop();else scope.push('"');}
+     // 〟 is an alternative closing double-prime mark. Interpret only
+     // delimiter identity; never normalize source text or role offsets.
+     const ch=text[i]==='〟'?'〞':text[i],escaped=backslashes%2===1;
+     backslashes=ch==='\\'?backslashes+1:0;
+     if(symmetric.has(ch)){
+       blocked=true;
+       // An escaped symmetric quote within a quoted/bracketed fragment
+       // cannot close (or open) that fragment. Odd/even runs are distinct.
+       if(!(escaped&&scope.length)){
+         if(scope.at(-1)===ch)scope.pop();else scope.push(ch);
+       }
+     }
      else if(pairs.has(ch)){blocked=true;scope.push(pairs.get(ch));}
      else if(closers.has(ch)){blocked=true;if(scope.at(-1)===ch)scope.pop();}
      if(scope.length)blocked=true;

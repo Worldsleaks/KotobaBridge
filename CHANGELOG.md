@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2 — 2026-12-22
+
+- Fix false independent clause matches inside half-/full-width and additional typographic quotations/brackets, including escaped symmetric quotes. Carry exact source offsets and resume only after balanced scope.
+- Add 27 reviewed original everyday grammar positives, 14 intentional abstentions, 864 scope variants and nested/escape regression checks. All 11 frame types and mappings unchanged. [Audit](docs/AUDIT-0.9.2.md).
+
 ## 0.9.1 — 2026-12-22
 
 - Carry quotation/bracket scope across punctuation and line breaks to avoid false grammar frames in quoted fragments; hard stop on exhausted search. Reviewed alternative polite copulas and locative topics. Add 216 deterministic quotation/span regressions. [Audit](docs/AUDIT-0.9.1.md).

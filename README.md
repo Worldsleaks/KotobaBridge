@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.9.1**
+**Japanese text analysis for immersive learning · v0.9.2**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.2-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.9.2 — Reviewed grammar and delimiter hardening
+
+Fix false independent grammar matches inside half-width, full-width and typographic quotations/brackets and escaped symmetric quotes. A new original everyday corpus checks 27 positive clauses, 14 intentional abstentions, 864 balanced/unclosed scope variants and exact spans. No new grammar frame, course mapping, portable contract or learning credit. [Audit](docs/AUDIT-0.9.2.md).
 
 ## 0.9.1 — Grammar regression and scope hardening
 
