@@ -1,0 +1,57 @@
+{
+  "name": "@worldsleaks/kotobabridge",
+  "version": "0.1.0",
+  "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      },
+      "require": {
+        "types": "./src/bridge.d.cts",
+        "default": "./src/bridge.cjs"
+      }
+    },
+    "./schema": "./schemas/analysis-v1.schema.json",
+    "./profile-schema": "./schemas/profile-v1.schema.json"
+  },
+  "main": "./src/bridge.cjs",
+  "types": "./index.d.ts",
+  "bin": {
+    "kotobabridge": "./cli.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "demo": "node cli.cjs --text '\u3053\u308c\u306f\u79c1\u306e\u65b0\u3057\u3044\u81ea\u8ee2\u8eca\u3067\u3059\u3002'",
+    "check": "node --check src/bridge.cjs && node --check cli.cjs && node --test test/*.test.cjs"
+  },
+  "files": [
+    "src",
+    "index.js",
+    "index.d.ts",
+    "cli.cjs",
+    "schemas",
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Worldsleaks/KotobaBridge.git"
+  },
+  "keywords": [
+    "japanese",
+    "tokenization",
+    "language-learning",
+    "offline",
+    "godot"
+  ]
+}

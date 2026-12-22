@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge analysis 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "lexiconVersion",
+    "language",
+    "sourceText",
+    "segmentation",
+    "profileProvided",
+    "tokens",
+    "stats",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "type": "string"
+    },
+    "lexiconVersion": {
+      "type": "string"
+    },
+    "language": {
+      "const": "ja"
+    },
+    "sourceText": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "segmentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "locale",
+        "granularity",
+        "reproducibility"
+      ],
+      "properties": {
+        "method": {
+          "const": "Intl.Segmenter"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "granularity": {
+          "const": "word"
+        },
+        "reproducibility": {
+          "const": "runtime-dependent"
+        }
+      }
+    },
+    "profileProvided": {
+      "type": "boolean"
+    },
+    "tokens": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "surface",
+          "lookupForm",
+          "kind",
+          "span",
+          "lexicalStatus",
+          "profileState",
+          "candidates"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "surface": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lookupForm": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "japanese-word",
+              "other-word",
+              "space",
+              "punctuation",
+              "symbol"
+            ]
+          },
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utf16Start",
+              "utf16End",
+              "codePointStart",
+              "codePointEnd"
+            ],
+            "properties": {
+              "utf16Start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "utf16End": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "codePointStart": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "codePointEnd": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "lexicalStatus": {
+            "enum": [
+              "matched",
+              "ambiguous",
+              "unmatched",
+              "not-applicable"
+            ]
+          },
+          "profileState": {
+            "enum": [
+              "known",
+              "learning",
+              "unspecified",
+              "not-applicable"
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "reading",
+                "pos",
+                "glossEs",
+                "profileState"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^kb\\.lex\\.[a-z][a-z0-9-]{0,62}$"
+                },
+                "reading": {
+                  "type": "string"
+                },
+                "pos": {
+                  "type": "string"
+                },
+                "glossEs": {
+                  "type": "string"
+                },
+                "profileState": {
+                  "enum": [
+                    "known",
+                    "learning",
+                    "unspecified"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "japaneseWords",
+        "otherWords",
+        "spaces",
+        "punctuation",
+        "symbols",
+        "matched",
+        "ambiguous",
+        "unmatched",
+        "profileKnown",
+        "profileLearning",
+        "profileUnspecified"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "japaneseWords": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "otherWords": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spaces": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "punctuation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "symbols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmatched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profileKnown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profileLearning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profileUnspecified": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

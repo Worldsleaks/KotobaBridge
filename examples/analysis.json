@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "engineVersion": "0.1.0",
+  "lexiconVersion": "seed-1",
+  "language": "ja",
+  "sourceText": "これは私の新しい自転車です。",
+  "segmentation": {
+    "method": "Intl.Segmenter",
+    "locale": "ja",
+    "granularity": "word",
+    "reproducibility": "runtime-dependent"
+  },
+  "profileProvided": true,
+  "tokens": [
+    {
+      "index": 0,
+      "surface": "これ",
+      "lookupForm": "これ",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 0,
+        "utf16End": 2,
+        "codePointStart": 0,
+        "codePointEnd": 2
+      },
+      "lexicalStatus": "matched",
+      "profileState": "known",
+      "candidates": [
+        {
+          "id": "kb.lex.kore",
+          "reading": "これ",
+          "pos": "demonstrative",
+          "glossEs": "esto",
+          "profileState": "known"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "surface": "は",
+      "lookupForm": "は",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 2,
+        "utf16End": 3,
+        "codePointStart": 2,
+        "codePointEnd": 3
+      },
+      "lexicalStatus": "matched",
+      "profileState": "unspecified",
+      "candidates": [
+        {
+          "id": "kb.lex.wa-topic",
+          "reading": "わ",
+          "pos": "particle",
+          "glossEs": "posible marcador de tema (se pronuncia wa como partícula)",
+          "profileState": "unspecified"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "surface": "私",
+      "lookupForm": "私",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 3,
+        "utf16End": 4,
+        "codePointStart": 3,
+        "codePointEnd": 4
+      },
+      "lexicalStatus": "matched",
+      "profileState": "known",
+      "candidates": [
+        {
+          "id": "kb.lex.watashi",
+          "reading": "わたし",
+          "pos": "pronoun",
+          "glossEs": "yo",
+          "profileState": "known"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "surface": "の",
+      "lookupForm": "の",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 4,
+        "utf16End": 5,
+        "codePointStart": 4,
+        "codePointEnd": 5
+      },
+      "lexicalStatus": "matched",
+      "profileState": "unspecified",
+      "candidates": [
+        {
+          "id": "kb.lex.no-link",
+          "reading": "の",
+          "pos": "particle",
+          "glossEs": "posible relación nominal",
+          "profileState": "unspecified"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "surface": "新しい",
+      "lookupForm": "新しい",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 5,
+        "utf16End": 8,
+        "codePointStart": 5,
+        "codePointEnd": 8
+      },
+      "lexicalStatus": "matched",
+      "profileState": "learning",
+      "candidates": [
+        {
+          "id": "kb.lex.atarashii",
+          "reading": "あたらしい",
+          "pos": "i-adjective",
+          "glossEs": "nuevo",
+          "profileState": "learning"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "surface": "自転車",
+      "lookupForm": "自転車",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 8,
+        "utf16End": 11,
+        "codePointStart": 8,
+        "codePointEnd": 11
+      },
+      "lexicalStatus": "matched",
+      "profileState": "known",
+      "candidates": [
+        {
+          "id": "kb.lex.jitensha",
+          "reading": "じてんしゃ",
+          "pos": "noun",
+          "glossEs": "bicicleta",
+          "profileState": "known"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "surface": "です",
+      "lookupForm": "です",
+      "kind": "japanese-word",
+      "span": {
+        "utf16Start": 11,
+        "utf16End": 13,
+        "codePointStart": 11,
+        "codePointEnd": 13
+      },
+      "lexicalStatus": "matched",
+      "profileState": "unspecified",
+      "candidates": [
+        {
+          "id": "kb.lex.desu",
+          "reading": "です",
+          "pos": "expression",
+          "glossEs": "forma cortés de cópula, según contexto",
+          "profileState": "unspecified"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "surface": "。",
+      "lookupForm": "。",
+      "kind": "punctuation",
+      "span": {
+        "utf16Start": 13,
+        "utf16End": 14,
+        "codePointStart": 13,
+        "codePointEnd": 14
+      },
+      "lexicalStatus": "not-applicable",
+      "profileState": "not-applicable",
+      "candidates": []
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "japaneseWords": 7,
+    "otherWords": 0,
+    "spaces": 0,
+    "punctuation": 1,
+    "symbols": 0,
+    "matched": 7,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "profileKnown": 3,
+    "profileLearning": 1,
+    "profileUnspecified": 3
+  },
+  "limitations": [
+    "Word boundaries depend on runtime ICU and Unicode data.",
+    "Exact seed-lexicon matches are possible senses, not a contextual morphological parse.",
+    "Profile states are supplied by the caller, not proficiency measurements.",
+    "Unmatched tokens are outside this small lexicon or segmentation, not necessarily unknown to the learner."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "1.0.0",
+  "knownLexemeIds": ["kb.lex.kore", "kb.lex.watashi", "kb.lex.jitensha"],
+  "learningLexemeIds": ["kb.lex.atarashii"]
+}
