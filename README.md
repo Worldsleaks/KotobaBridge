@@ -4,15 +4,24 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.7.0**
+**Japanese text analysis for immersive learning · v0.7.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.7.1 — Native pack hardening
+
+Strict bounded JSON preflight rejects duplicate decoded object keys, malformed
+escapes, trailing commas, raw controls, and excessive nesting before Godot
+parses the bundled asset. The source CLI also rejects duplicate decoded keys.
+The native contract is still v1; valid 0.7.0 packs remain supported.
+Five new original dialogue edge cases pin morphology, ambiguity, Unicode spans
+and explicit cross-engine context requests. [Deep scan](docs/AUDIT-0.7.1.md).
 
 ## 0.7.0 — Native Godot dialogue packs
 

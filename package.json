@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -39,7 +39,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "demo": "node cli.cjs --text 'これは私の新しい自転車です。'",
-    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
+    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",

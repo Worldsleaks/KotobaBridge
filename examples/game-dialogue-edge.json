@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "edge-dialogue",
+  "lines": [
+    {"id": "library.past", "text": "きのう本を読みませんでした。"},
+    {"id": "tea.request", "text": "お茶を飲んでください。"},
+    {"id": "school.past", "text": "学校に行きました。"},
+    {"id": "lexical.ambiguity", "text": "はしと橋"},
+    {"id": "unicode.escape", "text": "𠮷\t病院\\駅 \"日本\""}
+  ]
+}

@@ -84,3 +84,7 @@ generated assets and JavaScript context request vectors. GitHub Actions
 pins an official Godot binary by SHA-256. Local headless Godot 4.8 also
 validated loading; actual game screens/save workflow, exports on Windows
 and device UX require separate testing.
+
+### 0.7.1 wire hardening
+
+The bundled asset loader now checks strict JSON syntax, unique decoded object keys, valid Unicode escapes, depth at most 12, at most 16 members per object (128 encoded characters per key) and 256 elements per array before Godot parses JSON. These bounds cover generated v1 packs. Pretty-print and escaped Unicode are supported. The CLI rejects duplicate keys in source JSON as well. This is format hardening, not authenticity verification or a sandbox for untrusted downloads.

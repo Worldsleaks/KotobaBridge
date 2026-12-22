@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — 2026-12-22
+
+- Reject ambiguous/non-standard JSON before parsing bundled Godot packs; bound nesting, object members, key lengths and arrays. Source CLI rejects duplicate decoded members too.
+- Add five original dialogue edge cases with independently specified readings, ambiguity, spans and associations; native parity now covers 27 exact requests.
+- Preserve v1 schemas, mapping, lexicon and valid previous pack compatibility. [Deep scan](docs/AUDIT-0.7.1.md).
+
 ## 0.7.0 — 2026-12-22
 
 - Add buildGamePack, versioned source/output schemas and kotobabridge-pack local CLI. Original dialogue, exact dual spans, compact authored candidates and existing mapping v1.

@@ -6,20 +6,22 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 cp "$root/godot/kotobabridge_pack.gd" "$tmp/"
 node "$root/scripts/build-game-pack.cjs" --file "$root/examples/game-dialogue.json" > "$tmp/pack.json"
+node "$root/scripts/build-game-pack.cjs" --file "$root/examples/game-dialogue-edge.json" > "$tmp/edge.json"
 node - "$root" "$tmp" <<'JS'
 const [root,tmp]=process.argv.slice(2),fs=require('fs'),path=require('path'),k=require(path.join(root,'src/bridge.cjs'));
 const p=JSON.parse(fs.readFileSync(path.join(tmp,'pack.json'),'utf8'));
 const vectors=[];
-for(const l of p.lines){
- vectors.push({line:l.id,selections:[],expected:k.contextRequest(l.text,[])});
+const edge=JSON.parse(fs.readFileSync(path.join(tmp,"edge.json"),"utf8"));
+for(const [pack,rows] of [["pack",p.lines],["edge",edge.lines]])for(const l of rows){
+ vectors.push({pack,line:l.id,selections:[],expected:k.contextRequest(l.text,[])});
  for(const h of l.hints)for(const [i,c] of h.candidates.entries())if(c.conceptIds.length){
   const selections=[{matchIndex:h.index,candidateIndex:i}];
-  vectors.push({line:l.id,selections,expected:k.contextRequest(l.text,selections)});
+  vectors.push({pack,line:l.id,selections,expected:k.contextRequest(l.text,selections)});
  }
 }
 const q=p.lines[0],linked=q.hints.filter(h=>h.candidates.some(c=>c.conceptIds.length));
 const multi=linked.map(h=>({matchIndex:h.index,candidateIndex:h.candidates.findIndex(c=>c.conceptIds.length)}));
-vectors.push({line:q.id,selections:multi,expected:k.contextRequest(q.text,multi)});
+vectors.push({pack:"pack",line:q.id,selections:multi,expected:k.contextRequest(q.text,multi)});
 fs.writeFileSync(path.join(tmp,'vectors.json'),JSON.stringify(vectors));
 const mutations=[
  ['version',a=>a.schemaVersion='2.0.0'],
@@ -40,6 +42,21 @@ const mutations=[
 for(const [name,mutate] of mutations){const a=structuredClone(p);mutate(a);fs.writeFileSync(path.join(tmp,name+'.json'),JSON.stringify(a));}
 fs.writeFileSync(path.join(tmp,'oversize.json'),Buffer.alloc(k.GAME_PACK_LIMITS.outputBytes+1,32));
 fs.writeFileSync(path.join(tmp,'invalid-utf8.json'),Buffer.from([0xc0,0x80]));
+const compact=JSON.stringify(p),write=(name,value)=>fs.writeFileSync(path.join(tmp,name+'.json'),value);
+write('pretty',JSON.stringify(p,null,2));
+write('escaped',compact.replace('"packId"','"\\u0070ackId"').replace('𠮷','\\uD842\\uDFB7'));
+write('duplicate-root',compact.replace('"packId":','"packId":"other","packId":'));
+write('duplicate-escaped',compact.replace('"packId":','"\\u0070ackId":"other","packId":'));
+write('duplicate-nested',compact.replace('"id":"station.question"','"id":"other","id":"station.question"'));
+write('trailing-comma',compact.slice(0,-1)+',}');
+write('array-trailing-comma',compact.replace('"conceptIds":[]','"conceptIds":[,]'));
+write('raw-control',compact.replace('すみません。','すみません。\n'));
+write('invalid-escape',compact.replace('すみません。','すみません。\\x20'));
+write('lone-surrogate',compact.replace('すみません。','すみません。\\uD800'));
+write('leading-zero',compact.replace('"index":0','"index":00'));
+write('extra-document',compact+'{}');
+write('deep', '['.repeat(1000)+compact+']'.repeat(1000));
+
 JS
 printf 'not json' > "$tmp/invalid.json"
 cat > "$tmp/project.godot" <<'GODOT'
@@ -56,9 +73,18 @@ func _initialize():
 		printerr("valid pack rejected")
 		quit(1)
 		return
+	for name in ["pretty","escaped"]:
+		if Adapter.load_pack("res://"+name+".json").is_empty():
+			printerr("valid alternative JSON rejected: ",name)
+			quit(1)
+			return
+	var edge=Adapter.load_pack("res://edge.json")
+	if edge.is_empty() or edge.stats.lines != 5:
+		quit(1)
+		return
 	var vectors=JSON.parse_string(FileAccess.get_file_as_string("res://vectors.json"))
 	for v in vectors:
-		var actual=Adapter.context_request(pack,v.line,v.selections)
+		var actual=Adapter.context_request(edge if v.pack == "edge" else pack,v.line,v.selections)
 		# Godot JSON parses numeric literals as float; the count is integral.
 		v.expected.selectionCount=int(v.expected.selectionCount)
 		if actual.is_empty() or JSON.stringify(actual) != JSON.stringify(v.expected):
@@ -67,7 +93,8 @@ func _initialize():
 			return
 	var bad=["version","mapping","duplicate-line","stats","utf16-span","cp-span","surface",
 		"order","overlap","concept","duplicate-candidate","candidate-id","privacy","invalid-number",
-		"oversize","invalid-utf8","invalid","missing"]
+		"oversize","invalid-utf8","invalid","missing","duplicate-root","duplicate-escaped","duplicate-nested",
+		"trailing-comma","array-trailing-comma","raw-control","invalid-escape","lone-surrogate","leading-zero","extra-document","deep"]
 	for name in bad:
 		if not Adapter.load_pack("res://"+name+".json").is_empty():
 			printerr("invalid pack accepted: ", name)
@@ -94,7 +121,7 @@ func _initialize():
 	if not Adapter.context_request(pack,"unknown.line",[]).is_empty():
 		quit(1)
 		return
-	print("Native game pack: 1 valid pack, ", vectors.size(), " exact JS context envelopes, ", bad.size(), " rejected files, 5 rejected paths, 5 rejected selections/IDs")
+	print("Native game pack: 4 valid pack files, ", vectors.size(), " exact JS context envelopes, ", bad.size(), " rejected files, 5 rejected paths, 5 rejected selections/IDs")
 	quit(0)
 GDSCRIPT
 "${GODOT:-godot}" --headless --path "$tmp" --script test.gd

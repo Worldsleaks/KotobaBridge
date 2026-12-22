@@ -17,6 +17,174 @@ const POS := ["demonstrative", "interrogative", "pronoun", "particle", "noun", "
 const INFLECTIONS := ["dictionary", "polite-nonpast", "polite-negative", "polite-past",
 	"polite-past-negative", "plain-negative", "plain-past-negative", "plain-past", "te"]
 
+# Godot's JSON parser is intentionally permissive (e.g. trailing commas and
+# duplicate object members). Guard the bundled wire format before parsing,
+# with bounded depth and no ambiguity from escaped keys.
+class WireJSON:
+	const MAX_DEPTH := 12
+	var source: String
+	var pos := 0
+	var size := 0
+
+	func _init(text: String):
+		source = text
+		size = text.length()
+
+	func _peek() -> int:
+		return source.unicode_at(pos) if pos < size else -1
+
+	func _space():
+		while _peek() in [9, 10, 13, 32]:
+			pos += 1
+
+	func _take(c: int) -> bool:
+		if _peek() != c:
+			return false
+		pos += 1
+		return true
+
+	func _hex() -> int:
+		var n := 0
+		for i in range(4):
+			var c := _peek()
+			if c >= 48 and c <= 57:
+				n = n * 16 + c - 48
+			elif c >= 65 and c <= 70:
+				n = n * 16 + c - 55
+			elif c >= 97 and c <= 102:
+				n = n * 16 + c - 87
+			else:
+				return -1
+			pos += 1
+		return n
+
+	func _string() -> bool:
+		if not _take(34):
+			return false
+		while pos < size:
+			var c := _peek()
+			pos += 1
+			if c == 34:
+				return true
+			if c < 32 or (c >= 55296 and c <= 57343):
+				return false
+			if c != 92:
+				continue
+			var escape := _peek()
+			pos += 1
+			if escape in [34, 47, 92, 98, 102, 110, 114, 116]:
+				continue
+			if escape != 117:
+				return false
+			var unit := _hex()
+			if unit < 0 or unit == 0 or (unit >= 56320 and unit <= 57343):
+				return false
+			if unit >= 55296 and unit <= 56319:
+				if not _take(92) or not _take(117):
+					return false
+				var low := _hex()
+				if low < 56320 or low > 57343:
+					return false
+		return false
+
+	func _digit() -> bool:
+		var c := _peek()
+		return c >= 48 and c <= 57
+
+	func _number() -> bool:
+		_take(45)
+		if _take(48):
+			if _digit():
+				return false
+		elif _digit():
+			while _digit():
+				pos += 1
+		else:
+			return false
+		if _take(46):
+			if not _digit():
+				return false
+			while _digit():
+				pos += 1
+		if _peek() in [69, 101]:
+			pos += 1
+			if _peek() in [43, 45]:
+				pos += 1
+			if not _digit():
+				return false
+			while _digit():
+				pos += 1
+		return true
+
+	func _literal(word: String) -> bool:
+		if source.substr(pos, word.length()) != word:
+			return false
+		pos += word.length()
+		return true
+
+	func _value(depth: int) -> bool:
+		if depth > MAX_DEPTH:
+			return false
+		_space()
+		match _peek():
+			34:
+				return _string()
+			123:
+				pos += 1
+				_space()
+				if _take(125):
+					return true
+				var keys := {}
+				while true:
+					_space()
+					var start := pos
+					if not _string() or pos - start > 128 or keys.size() >= 16:
+						return false
+					# Decode only the already-validated key token. This catches
+					# spellings such as "id" and "\u0069d" as the same key.
+					var key = JSON.parse_string(source.substr(start, pos - start))
+					if not key is String or keys.has(key):
+						return false
+					keys[key] = true
+					_space()
+					if not _take(58) or not _value(depth + 1):
+						return false
+					_space()
+					if _take(125):
+						return true
+					if not _take(44):
+						return false
+			91:
+				pos += 1
+				_space()
+				if _take(93):
+					return true
+				var count := 0
+				while true:
+					count += 1
+					if count > 256 or not _value(depth + 1):
+						return false
+					_space()
+					if _take(93):
+						return true
+					if not _take(44):
+						return false
+			116:
+				return _literal("true")
+			102:
+				return _literal("false")
+			110:
+				return _literal("null")
+			_:
+				return _number()
+		return false
+
+	func valid() -> bool:
+		if not _value(0):
+			return false
+		_space()
+		return pos == size
+
 static func _keys(value: Variant, keys: Array) -> bool:
 	if not value is Dictionary or value.size() != keys.size():
 		return false
@@ -201,7 +369,7 @@ static func load_pack(path: String) -> Dictionary:
 	if raw.size() != size:
 		return {}
 	var decoded := raw.get_string_from_utf8()
-	if decoded.to_utf8_buffer() != raw:
+	if decoded.to_utf8_buffer() != raw or not WireJSON.new(decoded).valid():
 		return {}
 	var parser := JSON.new()
 	if parser.parse(decoded) != OK or not validate_pack(parser.data):
