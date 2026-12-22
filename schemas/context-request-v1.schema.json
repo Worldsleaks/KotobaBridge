@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge explicit context practice request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "mappingVersion", "selectionCount", "conceptIds", "limitations"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "mappingVersion": {"const": "1.0.0"},
+    "selectionCount": {"type": "integer", "minimum": 0, "maximum": 12},
+    "conceptIds": {"type": "array", "uniqueItems": true, "maxItems": 13, "items": {"type": "string", "pattern": "^g1\\.l(0[1-9]|1[0-2])\\.[a-z-]+$"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

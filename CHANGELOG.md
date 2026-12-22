@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Explicit, bounded, non-overlapping candidate selections produce minimal concept requests.
+- Add context request schema and CJS/ESM/TypeScript exports; preserve previous analysis.
+- Connect optional contextual practice to canonical KanaForge targets, no reading credit.
+- Add project logo.
+
 ## 0.3.0
 
 - Add versioned candidate-level course links, mapping inventory, CLI/schema/type support.

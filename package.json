@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -19,7 +19,8 @@
     "./profile-schema": "./schemas/profile-v1.schema.json",
     "./rich-schema": "./schemas/rich-analysis-v2.schema.json",
     "./dictionary-schema": "./schemas/dictionary-pack-v1.schema.json",
-    "./course-schema": "./schemas/course-analysis-v1.schema.json"
+    "./course-schema": "./schemas/course-analysis-v1.schema.json",
+    "./context-schema": "./schemas/context-request-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",

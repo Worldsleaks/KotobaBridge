@@ -44,6 +44,32 @@ function createCourseAPI(analyzeRich){
       'Unlinked candidates and unmatched text imply no lack of knowledge.',
       'Links do not record study activity, assess proficiency or modify scheduling.']};
  }
- return {COURSE_SCHEMA_VERSION,analyzeCourse,courseMapping};
+ // The caller must explicitly choose a candidate. Recompute from the original
+ // passage instead of trusting arbitrary external concept IDs or copied links.
+ function contextRequest(text,selections){
+   if(!Array.isArray(selections)||selections.length>12)
+     throw new TypeError('Expected at most 12 explicit candidate selections');
+   const request=Array.from(selections);
+   for(const s of request)if(!s||typeof s!=='object'||Array.isArray(s)||
+     !Number.isInteger(s.matchIndex)||s.matchIndex<0||
+     !Number.isInteger(s.candidateIndex)||s.candidateIndex<0||
+     Object.keys(s).length!==2||!Object.hasOwn(s,'matchIndex')||!Object.hasOwn(s,'candidateIndex'))
+     throw new TypeError('Invalid candidate selection');
+   const result=analyzeCourse(text),byPair=new Map(result.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l]));
+   const spans=[],ids=new Set();
+   for(const s of request){
+     const link=byPair.get(s.matchIndex+':'+s.candidateIndex);
+     if(!link)throw new RangeError('Selection has no authored course association');
+     const {utf16Start:start,utf16End:end}=result.analysis.matches[link.matchIndex].span;
+     if(spans.some(x=>x.start<end&&start<x.end))
+       throw new RangeError('Selections must not overlap or repeat');
+     spans.push({start,end});
+     for(const id of link.conceptIds)ids.add(id);
+   }
+   return {schemaVersion:'1.0.0',mappingVersion:MAPPING_VERSION,selectionCount:spans.length,conceptIds:[...ids].sort(),
+     limitations:['Explicit candidate associations only, not a diagnosis of a difficulty.',
+       'No text, candidate identity, spans, learner history or practice credit is included.']};
+ }
+ return {COURSE_SCHEMA_VERSION,analyzeCourse,courseMapping,contextRequest};
 }
 module.exports={createCourseAPI};

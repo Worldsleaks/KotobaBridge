@@ -39,3 +39,7 @@ export interface CourseAnalysis {schemaVersion:'1.0.0';mappingVersion:'1.0.0';an
 export const COURSE_SCHEMA_VERSION:'1.0.0';
 export function analyzeCourse(text:string,options?:Options):CourseAnalysis;
 export function courseMapping():{mappingVersion:'1.0.0';curriculum:'kanaforge-genki-aligned-g1';conceptIds:string[]};
+
+export interface ContextSelection {matchIndex:number;candidateIndex:number;}
+export interface ContextRequest {schemaVersion:'1.0.0';mappingVersion:'1.0.0';selectionCount:number;conceptIds:string[];limitations:string[];}
+export function contextRequest(text:string,selections:ContextSelection[]):ContextRequest;

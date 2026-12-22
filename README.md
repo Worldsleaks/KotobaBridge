@@ -2,15 +2,25 @@
 
 # KotobaBridge · 言葉の橋
 
-**Japanese text analysis for immersive learning · v0.3.0**
+<img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
+
+**Japanese text analysis for immersive learning · v0.4.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.4.0 — Explicit context practice requests
+
+- Choose up to 12 non-overlapping authored candidates from a passage. The new `contextRequest(text, selections)` returns only versioned concept IDs and a selection count; no source text, glosses, spans, candidate IDs or history.
+- KanaForge can propose existing, unreserved canonical practice that is new or due. Hikari requires explicit confirmation, revalidates the plan before starting and discards the reading. No automatic credit or scheduling changes.
+- Preserve the v1 analysis, rich v2 and course v1 interfaces; no new dependencies.
+
+[Context practice contract](docs/CONTEXT-PRACTICE.md) · [Deep scan](docs/AUDIT-0.4.0.md)
 
 ## 0.3.0 — Course bridge
 
