@@ -93,6 +93,21 @@ jobs:
         if: matrix.node == 22
       - run: node test/editorial-parity.cjs .editorial-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 4c2494839898d43dc988c01875cc58ae1707aa42
+          path: .editorial-hotfix-baseline
+          persist-credentials: false
+      - run: test "$(git -C .editorial-hotfix-baseline rev-parse HEAD)" = 4c2494839898d43dc988c01875cc58ae1707aa42
+        if: matrix.node == 22
+      - run: node test/consumer-parity.cjs .editorial-hotfix-baseline
+        if: matrix.node == 22
+      - run: node test/session-parity.cjs .editorial-hotfix-baseline
+        if: matrix.node == 22
+      - run: node test/editorial-parity.cjs .editorial-hotfix-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

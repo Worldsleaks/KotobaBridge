@@ -68,12 +68,17 @@ function createCourseAPI(analyzeRich){
 // trusted analysis rather than accepting external course associations.
 function indexCourseLinks(result){return new Map(result.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l]));}
 function requestFromCourse(result,selections,byPair){
-   const request=selections;
-   const spans=[],ids=new Set();
-   for(const s of request){
+   return requestFromCandidates(selections,s=>{
      const link=byPair.get(s.matchIndex+':'+s.candidateIndex);
+     return link?{span:result.analysis.matches[link.matchIndex].span,conceptIds:link.conceptIds}:null;
+   });
+}
+function requestFromCandidates(selections,resolve){
+   const spans=[],ids=new Set();
+   for(const s of selections){
+     const link=resolve(s);
      if(!link)throw new RangeError('Selection has no authored course association');
-     const {utf16Start:start,utf16End:end}=result.analysis.matches[link.matchIndex].span;
+     const {utf16Start:start,utf16End:end}=link.span;
      if(spans.some(x=>x.start<end&&start<x.end))
        throw new RangeError('Selections must not overlap or repeat');
      spans.push({start,end});
@@ -83,4 +88,4 @@ function requestFromCourse(result,selections,byPair){
      limitations:['Explicit candidate associations only, not a diagnosis of a difficulty.',
        'No text, candidate identity, spans, learner history or practice credit is included.']};
 }
-module.exports={createCourseAPI,indexCourseLinks,requestFromCourse};
+module.exports={createCourseAPI,indexCourseLinks,requestFromCourse,requestFromCandidates};

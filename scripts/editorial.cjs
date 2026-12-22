@@ -11,7 +11,7 @@ try{
   const mode=args[0],path=args.length===2&&args[1]==='--stdin'?'-':args.length===3&&args[1]==='--file'&&args[2]!=='-'?args[2]:null;
   if(!['--packet','--handoff'].includes(mode)||!path)throw Error('choose exactly one mode and input');
   let input;
-  try{input=parseGamePackSource(readBounded(path,EDITORIAL_INPUT_MAX_BYTES));}catch{throw Error('invalid or oversized editorial JSON');}
+  try{input=parseGamePackSource(readBounded(path,EDITORIAL_INPUT_MAX_BYTES),true);}catch{throw Error('invalid or oversized editorial JSON');}
   const out=mode==='--packet'?buildEditorialPacket(input):(()=>{const e=ownData(input,['source','confirmation']);if(Object.keys(e).length!==2)throw Error('expected source and confirmation');return editorialHandoff(e.source,e.confirmation);})();
   console.log(JSON.stringify(out));
  }

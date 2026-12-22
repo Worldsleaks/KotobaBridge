@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.1
+
+- Confirmations now project directly from the regenerated digest-checked pack, validating metadata before analysis. The editorial CLI rejects rounded or noncanonical numeric tokens. Existing wire shapes and linguistic mappings are unchanged.
+- Added targeted regression and baseline parity coverage.
+
 ## 0.14.0 — 2026-12-22
 
 - Add separate local one-line Studio editorial packet/confirmation API, CLI and v1 schemas; SHA-256 binding over exact regenerated source/candidates/runtime.

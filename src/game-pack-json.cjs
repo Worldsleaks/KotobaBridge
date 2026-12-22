@@ -2,7 +2,7 @@
 // JSON.parse supplies strict syntax. The bounded second pass rejects duplicate
 // decoded object keys (including escaped aliases) and excessive nesting.
 // Used only for bounded game pack source and consumer manifest JSON.
-function parseGamePackSource(text) {
+function parseGamePackSource(text,canonicalIntegers=false) {
   const value=JSON.parse(text);
   let i=0;
   const ws=()=>{while(i<text.length&&/[ \t\r\n]/.test(text[i]))i++;};
@@ -33,7 +33,14 @@ function parseGamePackSource(text) {
       do{visit(depth+1);ws();if(text[i]!==',')break;i++;}while(true);
       i++;
     }else if(text[i]==='"')string();
-    else while(i<text.length&&!/[ \t\r\n,\]}]/.test(text[i]))i++;
+    else{
+      const start=i;
+      while(i<text.length&&!/[ \t\r\n,\]}]/.test(text[i]))i++;
+      if(canonicalIntegers&&/[-0-9]/.test(text[start])){
+        const token=text.slice(start,i);
+        if(!/^(0|[1-9][0-9]{0,15})$/.test(token)||!Number.isSafeInteger(Number(token)))throw new SyntaxError('noncanonical integer');
+      }
+    }
   }
   visit(0);
   return value;

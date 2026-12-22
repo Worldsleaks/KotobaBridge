@@ -1,9 +1,9 @@
-# Offline editorial packet and confirmation v1 (0.14.0)
+# Offline editorial packet and confirmation v1 (0.14.1)
 
 This is a new, opt-in adapter for the **future** editorial workflow of
-Nihongo Studio. Studio 0.4.0 continues pinning KotobaBridge 0.13.0 and rejects
+Nihongo Studio. Studio 0.5.0 still pins KotobaBridge 0.13.0 and rejects
 newer pack engine versions; no compatibility override or application migration
-is provided. An actual Studio version must explicitly adopt and test 0.14.0.
+is provided. An actual Studio version must explicitly adopt and test 0.14.1.
 
 ## Local workflow
 
@@ -40,14 +40,18 @@ is provided. An actual Studio version must explicitly adopt and test 0.14.0.
    ```
    The engine regenerates the entire packet from current source, rejects stale
    or incompatible digest, unlinked/index-invalid/duplicate/overlapping choices,
-   and delegates to the existing reader handoff. No external pack claims are
+   and projects directly from that verified pack into the existing reader handoff.
+   Metadata is validated before rebuilding. No external pack claims are
    trusted. The resulting minimal portable v1 handoff includes only explicit
    mapped concepts and ordinary request metadata; neither raw source nor its
    digest, candidate, authoring IDs, review, learner history or score travels.
 
 CJS/ESM: `buildEditorialPacket(source)`, `editorialHandoff(source, confirmation)`.
 CLI supports `--stdin` instead of `--file PATH` and bounds UTF-8 input to 16 KiB,
-rejecting duplicate JSON members. Existing manifest v1 stays closed; negotiate
+rejecting duplicate JSON members and noncanonical numeric tokens (only nonnegative
+base-10 safe integers without fractions, exponent notation or negative zero). This
+stricter CLI rule avoids JSON number rounding aliases; existing wire schemas and
+other parsers remain unchanged. Existing manifest v1 stays closed; negotiate
 this additional packet contract separately and pin exact engine. See
 `editorial-packet-v1.schema.json` and `editorial-confirmation-v1.schema.json`;
 schemas alone do not validate freshness, source correspondence or span relations.
