@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.15.1**
+**Japanese text analysis for immersive learning · v0.16.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.15.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.16.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.16.0 — Bounded pedagogical corpus audit
+
+Audit authored multi-passage corpora locally for explicit candidate coverage, expected concepts not found, later-lesson candidates, unresolved structures and exact repeated passages. Descriptive flags for human review, never linguistic approval or learner credit. [Guide](docs/CORPUS-AUDIT.md) · [Audit](docs/AUDIT-0.16.0.md).
 
 ## 0.15.1 — Passage contract consistency
 

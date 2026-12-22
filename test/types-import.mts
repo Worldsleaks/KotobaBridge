@@ -51,3 +51,10 @@ passageHandoff(passageSource,{schemaVersion:'1.0.0',packetDigest:passagePacket.p
 // @ts-expect-error a passage selection requires a line identifier
 kb.passageHandoff(passageSource,{schemaVersion:'1.0.0',packetDigest:passagePacket.packetDigest,selections:[{matchIndex:0,candidateIndex:0}],requestId:'a',createdAt:0});
 void turnLimit;
+import {auditCorpus,CORPUS_LIMITS,type CorpusSource,type CorpusAudit} from '@worldsleaks/kotobabridge';
+const corpusSource:CorpusSource={schemaVersion:'1.0.0',corpusId:'example',entries:[{id:'a',lesson:2,expectedConceptIds:['g1.l02.location'],source:passageSource}]};
+const corpusAudit:CorpusAudit=auditCorpus(corpusSource);
+const corpusLimit:16=CORPUS_LIMITS.entries;
+// @ts-expect-error a report is not a source
+kb.auditCorpus(corpusAudit);
+void corpusLimit;

@@ -148,3 +148,12 @@ export interface PassageConfirmation {schemaVersion:'1.0.0';packetDigest:string;
 export interface PassagePacket {schemaVersion:'1.0.0';kind:'editorial-passage-packet';packetDigest:string;pack:ReturnType<typeof buildGamePack>;dialogue:ReturnType<typeof analyzeDialogue>;review:{lineId:string;linkedHints:number;ambiguousHints:number;overlappingHints:number;unmatchedSentences:number}[]}
 export function buildPassagePacket(source:PassageSource):PassagePacket;
 export function passageHandoff(source:PassageSource,confirmation:PassageConfirmation):PracticeHandoff;
+
+export const CORPUS_SCHEMA_VERSION:'1.0.0';
+export const CORPUS_LIMITS:Readonly<{inputBytes:131072;outputBytes:131072;entries:16;turns:32;totalUtf16:8192;expectedConcepts:13}>;
+export interface CorpusSource {schemaVersion:'1.0.0';corpusId:string;entries:readonly {id:string;lesson:number;expectedConceptIds:readonly string[];source:PassageSource}[]}
+export type CorpusReviewFlag='no-linked-hints'|'lexical-ambiguity'|'overlapping-hints'|'unmatched-sentences'|'no-analyzed-sentences'|'expected-concept-not-candidate'|'later-lesson-candidate'|'repeated-passage';
+export interface CorpusCounts {turns:number;sourceUtf16:number;hints:number;candidates:number;linkedHints:number;ambiguousHints:number;overlappingHints:number;sentences:number;unmatchedSentences:number;exchanges:number}
+export interface CorpusEntryAudit {entryId:string;lesson:number;counts:CorpusCounts;expectedConceptIds:string[];candidateConceptIds:string[];absentExpectedConceptIds:string[];laterLessonCandidateIds:string[];duplicateOf:string|null;flags:CorpusReviewFlag[]}
+export interface CorpusAudit {schemaVersion:'1.0.0';kind:'editorial-corpus-audit';corpusId:string;totals:CorpusCounts & {entries:number;entriesWithReviewFlags:number};candidateConceptIds:string[];entries:CorpusEntryAudit[];limitations:string[]}
+export function auditCorpus(source:CorpusSource):CorpusAudit;

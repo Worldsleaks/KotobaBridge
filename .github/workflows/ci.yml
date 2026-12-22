@@ -136,6 +136,23 @@ jobs:
         if: matrix.node == 22
       - run: node test/passage-parity.cjs .passage-hotfix-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: df88f812f3821bea26494dc88202eaa1abb20f40
+          path: .corpus-baseline
+          persist-credentials: false
+      - run: test "$(git -C .corpus-baseline rev-parse HEAD)" = df88f812f3821bea26494dc88202eaa1abb20f40
+        if: matrix.node == 22
+      - run: node test/consumer-parity.cjs .corpus-baseline
+        if: matrix.node == 22
+      - run: node test/session-parity.cjs .corpus-baseline
+        if: matrix.node == 22
+      - run: node test/editorial-parity.cjs .corpus-baseline
+        if: matrix.node == 22
+      - run: node test/passage-parity.cjs .corpus-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -156,6 +173,8 @@ jobs:
       - run: python test/check-editorial-schema.py
       - run: python test/build-passage-schemas.py --check
       - run: python test/check-passage-schemas.py
+      - run: python test/build-corpus-schemas.py --check
+      - run: python test/check-corpus-schemas.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

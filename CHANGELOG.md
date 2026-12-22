@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 — 2026-12-22
+
+- Audit authored multi-passage corpora locally for explicit candidate coverage, expected concepts not found, later-lesson candidates, unresolved structures and exact repeated passages. Descriptive flags for human review, never linguistic approval or learner credit.
+- Add new separate portable v1 schema(s), strict regression checks and prior-commit parity. No application migration, grading or content-bank change.
+
 ## 0.15.1 — 2026-12-22
 
 - Tighten passage schema array/count consistency and budgets; reject impossible parallel lengths and duplicate records. Expanded mixed Unicode and contextual regression coverage; unchanged runtime packet and handoff shapes.

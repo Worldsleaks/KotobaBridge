@@ -1,0 +1,816 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge corpus audit v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "corpusId",
+    "totals",
+    "candidateConceptIds",
+    "entries",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "editorial-corpus-audit"
+    },
+    "corpusId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,63}$(?![\\s\\S])",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries",
+        "entriesWithReviewFlags",
+        "turns",
+        "sourceUtf16",
+        "hints",
+        "candidates",
+        "linkedHints",
+        "ambiguousHints",
+        "overlappingHints",
+        "sentences",
+        "unmatchedSentences",
+        "exchanges"
+      ],
+      "properties": {
+        "entries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "entriesWithReviewFlags": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "sourceUtf16": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "hints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "linkedHints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "ambiguousHints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "overlappingHints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "sentences": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "unmatchedSentences": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8192
+        },
+        "exchanges": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        }
+      }
+    },
+    "candidateConceptIds": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 13,
+      "items": {
+        "enum": [
+          "g1.l01.identity",
+          "g1.l02.demonstratives",
+          "g1.l02.location",
+          "g1.l03.polite-verbs",
+          "g1.l04.existence",
+          "g1.l04.past-polite",
+          "g1.l05.i-adjectives",
+          "g1.l05.na-adjectives",
+          "g1.l06.te-form",
+          "g1.l07.adjective-link",
+          "g1.l08.dictionary",
+          "g1.l08.short-negative",
+          "g1.l09.short-past"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entryId",
+          "lesson",
+          "counts",
+          "expectedConceptIds",
+          "candidateConceptIds",
+          "absentExpectedConceptIds",
+          "laterLessonCandidateIds",
+          "duplicateOf",
+          "flags"
+        ],
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$(?![\\s\\S])",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "lesson": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "turns",
+              "sourceUtf16",
+              "hints",
+              "candidates",
+              "linkedHints",
+              "ambiguousHints",
+              "overlappingHints",
+              "sentences",
+              "unmatchedSentences",
+              "exchanges"
+            ],
+            "properties": {
+              "turns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "sourceUtf16": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3072
+              },
+              "hints": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2048
+              },
+              "candidates": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              "linkedHints": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2048
+              },
+              "ambiguousHints": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2048
+              },
+              "overlappingHints": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2048
+              },
+              "sentences": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3072
+              },
+              "unmatchedSentences": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3072
+              },
+              "exchanges": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              }
+            }
+          },
+          "expectedConceptIds": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 13,
+            "items": {
+              "enum": [
+                "g1.l01.identity",
+                "g1.l02.demonstratives",
+                "g1.l02.location",
+                "g1.l03.polite-verbs",
+                "g1.l04.existence",
+                "g1.l04.past-polite",
+                "g1.l05.i-adjectives",
+                "g1.l05.na-adjectives",
+                "g1.l06.te-form",
+                "g1.l07.adjective-link",
+                "g1.l08.dictionary",
+                "g1.l08.short-negative",
+                "g1.l09.short-past"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "candidateConceptIds": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 13,
+            "items": {
+              "enum": [
+                "g1.l01.identity",
+                "g1.l02.demonstratives",
+                "g1.l02.location",
+                "g1.l03.polite-verbs",
+                "g1.l04.existence",
+                "g1.l04.past-polite",
+                "g1.l05.i-adjectives",
+                "g1.l05.na-adjectives",
+                "g1.l06.te-form",
+                "g1.l07.adjective-link",
+                "g1.l08.dictionary",
+                "g1.l08.short-negative",
+                "g1.l09.short-past"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "absentExpectedConceptIds": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 13,
+            "items": {
+              "enum": [
+                "g1.l01.identity",
+                "g1.l02.demonstratives",
+                "g1.l02.location",
+                "g1.l03.polite-verbs",
+                "g1.l04.existence",
+                "g1.l04.past-polite",
+                "g1.l05.i-adjectives",
+                "g1.l05.na-adjectives",
+                "g1.l06.te-form",
+                "g1.l07.adjective-link",
+                "g1.l08.dictionary",
+                "g1.l08.short-negative",
+                "g1.l09.short-past"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "laterLessonCandidateIds": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 13,
+            "items": {
+              "enum": [
+                "g1.l01.identity",
+                "g1.l02.demonstratives",
+                "g1.l02.location",
+                "g1.l03.polite-verbs",
+                "g1.l04.existence",
+                "g1.l04.past-polite",
+                "g1.l05.i-adjectives",
+                "g1.l05.na-adjectives",
+                "g1.l06.te-form",
+                "g1.l07.adjective-link",
+                "g1.l08.dictionary",
+                "g1.l08.short-negative",
+                "g1.l09.short-past"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "duplicateOf": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,63}$(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "enum": [
+                "no-linked-hints",
+                "lexical-ambiguity",
+                "overlapping-hints",
+                "unmatched-sentences",
+                "no-analyzed-sentences",
+                "expected-concept-not-candidate",
+                "later-lesson-candidate",
+                "repeated-passage"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 2
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 3
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 4
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 5
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 6
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 7
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 7,
+            "maxItems": 7
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 8
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 8,
+            "maxItems": 8
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 8
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 9
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 10
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 10,
+            "maxItems": 10
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 11
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 11,
+            "maxItems": 11
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 11
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 12
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 12,
+            "maxItems": 12
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 13
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 13,
+            "maxItems": 13
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 13
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 14
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 14,
+            "maxItems": 14
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 15
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 15,
+            "maxItems": 15
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 15
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "totals": {
+            "properties": {
+              "entries": {
+                "const": 16
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "minItems": 16,
+            "maxItems": 16
+          },
+          "totals": {
+            "properties": {
+              "entriesWithReviewFlags": {
+                "maximum": 16
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

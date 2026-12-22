@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.15.1';
+const VERSION = '0.16.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -130,6 +130,7 @@ const editorial=require('./editorial.cjs').createEditorialAPI(gamePack.buildGame
 const grammar=require('./grammar.cjs').createGrammarAPI(rich.analyzeRich,VERSION,wellFormed);
 const dialogue=require('./dialogue.cjs').createDialogueAPI(grammar,VERSION,wellFormed);
 const passage=require('./passage.cjs').createPassageAPI(gamePack.buildGamePack,dialogue.analyzeDialogue);
+const corpus=require('./corpus.cjs').createCorpusAPI(passage.buildPassagePacket,course.courseMapping);
 const consumer=require('./consumer.cjs').createConsumerAPI({version:VERSION,courseMapping:course.courseMapping,courseVersion:course.COURSE_SCHEMA_VERSION,contextVersion:'1.0.0',readerVersion:reader.READER_SCHEMA_VERSION,handoffVersion:handoff.HANDOFF_SCHEMA_VERSION,handoffBytes:handoff.HANDOFF_MAX_BYTES,packVersion:gamePack.GAME_PACK_SCHEMA_VERSION,grammarVersion:grammar.GRAMMAR_SCHEMA_VERSION,grammarV2Version:grammar.GRAMMAR_V2_SCHEMA_VERSION,dialogueVersion:dialogue.DIALOGUE_SCHEMA_VERSION,wellFormed});
 const {analyzeDependent,...publicGrammar}=grammar;
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage});
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus});
