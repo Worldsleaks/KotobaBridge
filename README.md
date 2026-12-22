@@ -47,7 +47,7 @@ Rich candidates are not a contextual parse or resolved meaning; overlapping cand
 - Versioned analysis and profile schemas, CommonJS and ESM library entry points, TypeScript declarations and offline CLI.
 - Example JSON interchange for the Godot project; no Node process needed inside a future game integration.
 
-No network calls, telemetry, account, database, external dictionary download or AI API. Node.js 18+ with Japanese segmentation support. This early release is **not** a comprehensive dictionary, morphological parser, JLPT assessment or OCR tool. Browser usage requires a compatible runtime and bundler; native browser/iPad and in-game integration validation remain future gates. An independent Godot 4.8 headless smoke test accepts two valid fixtures and rejects four bad/missing fixtures.
+No network calls, telemetry, account, database, external dictionary download or AI API. Node.js 18+ with Japanese segmentation support. This early release is **not** a comprehensive dictionary, morphological parser, JLPT assessment or OCR tool. Browser usage requires a compatible runtime and bundler; Hikari now bundles the course API locally. Physical iPad and in-game integration validation remain future gates. An independent Godot 4.8 headless smoke test accepts two valid fixtures and rejects four bad/missing fixtures.
 
 ## Quick start
 
