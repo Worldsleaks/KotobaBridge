@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 — 2026-12-23
+
+- 45 exact reviewed surfaces with predicate-local polarity, surface tense and explicit modality (permission, prohibition, obligation, desire). Conditional and dependent forms do not entail actual past events; original spans and abstention.
+
 ## 0.22.1 — 2026-12-23
 
 - 96 authored surfaces; exact temporal てから distinguished from causal から, added relative and conditional examples, quarantine soft line breaks. 672 negative mutations and 256 exact differential passages.

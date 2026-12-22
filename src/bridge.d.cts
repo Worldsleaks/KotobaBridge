@@ -192,3 +192,8 @@ export type SyntaxRelation='reason'|'condition'|'contrast'|'simultaneous'|'befor
 export interface SyntaxStructure {kind:'subordination'|'coordination'|'relative';relation:SyntaxRelation;left:Span;marker:Span|null;separator:Span|null;right:Span}
 export interface CompoundSyntaxReview {schemaVersion:'1.0.0';kind:'editorial-compound-syntax-review';turns:{turnIndex:number;sentences:{span:Span;status:'matched'|'unrecognized'|'quarantined';structure:SyntaxStructure|null}[]}[];limitations:string[]}
 export function analyzeCompoundSyntax(source:PassageSource):CompoundSyntaxReview;
+
+export const SEMANTIC_LIMITS:typeof SYNTAX_LIMITS;
+export interface ScopedPredicate {role:'dependent-or-first'|'matrix-or-second';region:Span;predicate:Span;tense:'nonpast'|'past'|'dependent'|'conditional';polarity:'affirmative'|'negative';modality:'unmarked'|'permission'|'prohibition'|'obligation'|'desire'|'possibility';cue:Span|null}
+export interface SemanticScopeReview {schemaVersion:'1.0.0';kind:'editorial-semantic-scope-review';turns:{turnIndex:number;sentences:{span:Span;status:'matched'|'unrecognized'|'quarantined';relation:SyntaxRelation|null;predicates:ScopedPredicate[]}[]}[];limitations:string[]}
+export function analyzeSemanticScope(source:PassageSource):SemanticScopeReview;

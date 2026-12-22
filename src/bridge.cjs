@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.22.1';
+const VERSION = '0.23.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -132,4 +132,5 @@ const {analyzeDependent,...publicGrammar}=grammar;
 const contextDisambiguation=require('./context-disambiguation.cjs').createContextDisambiguationAPI(passage.buildPassagePacket,editorialContext.analyzeEditorialContext);
 const {REGISTER_LIMITS,analyzeGrammarRegister}=require('./grammar-register.cjs');
 const {SYNTAX_LIMITS,analyzeCompoundSyntax}=require("./compound-syntax.cjs");
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage,...editorialContext,...contextDisambiguation,REGISTER_LIMITS,analyzeGrammarRegister,SYNTAX_LIMITS,analyzeCompoundSyntax});
+const {SEMANTIC_LIMITS,analyzeSemanticScope}=require("./semantic-scope.cjs");
+module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage,...editorialContext,...contextDisambiguation,REGISTER_LIMITS,analyzeGrammarRegister,SYNTAX_LIMITS,analyzeCompoundSyntax,SEMANTIC_LIMITS,analyzeSemanticScope});

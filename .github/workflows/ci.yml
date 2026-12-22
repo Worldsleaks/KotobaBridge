@@ -328,6 +328,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/syntax-parity.cjs .syntax-regression-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: c66de5133b68edde0fd7b8f00b9bbd88f04bba28
+          path: .semantic-baseline
+          persist-credentials: false
+      - run: test "$(git -C .semantic-baseline rev-parse HEAD)" = c66de5133b68edde0fd7b8f00b9bbd88f04bba28
+        if: matrix.node == 22
+      - run: node test/semantic-legacy-parity.cjs .semantic-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -362,6 +373,8 @@ jobs:
       - run: python test/check-register-schema.py
       - run: python test/build-syntax-schema.py --check
       - run: python test/check-syntax-schema.py
+      - run: python test/build-semantic-schema.py --check
+      - run: python test/check-semantic-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.22.1**
+**Japanese text analysis for immersive learning · v0.23.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.22.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.23.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.23.0 — Scoped compound semantics
+
+45 exact reviewed surfaces with predicate-local polarity, surface tense and explicit modality (permission, prohibition, obligation, desire). Conditional and dependent forms do not entail actual past events; original spans and abstention. [Contract](docs/SEMANTIC-SCOPE.md).
 
 ## 0.22.1 — Syntax ambiguity and false-positive audit
 
