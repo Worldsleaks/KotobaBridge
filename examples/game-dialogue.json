@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "station-demo",
+  "lines": [
+    {"id": "station.question", "text": "すみません。駅はどこですか。"},
+    {"id": "station.answer", "text": "駅はあそこです。"},
+    {"id": "station.thanks", "text": "ありがとうございます。"},
+    {"id": "school.routine", "text": "七時に学校に行きます。"},
+    {"id": "cafe.tea", "text": "🍵 お茶を飲みます。"},
+    {"id": "reading.ambiguous", "text": "𠮷　日本。何ですか。"},
+    {"id": "reading.multiline", "text": "がっこう\r\nが"}
+  ]
+}

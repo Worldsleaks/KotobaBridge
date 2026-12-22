@@ -4,15 +4,34 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.6.1**
+**Japanese text analysis for immersive learning · v0.7.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.6.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.7.0 — Native Godot dialogue packs
+
+- Build versioned, bounded JSON packs from original/licensed Japanese
+  dialogue at content-build time. Exact source, dual spans, overlapping
+  authored candidates, Spanish glosses and existing course associations.
+- Read-only Godot 4 adapter loads bundled `res://` assets, checks structure,
+  offsets, overlaps, limits and identifiers, returns detached line hints
+  and produces a minimal context request after an explicit selection.
+- No Node subprocess in the game, external dictionary, learner state or
+  automatic practice credit. No changes to Hikari or Nihongo Life.
+- Native smoke tests compare actual JavaScript context envelopes and reject
+  malformed files and selections.
+
+```bash
+node scripts/build-game-pack.cjs --file examples/game-dialogue.json > dialogue-pack.json
+```
+
+[Godot integration guide](docs/GODOT-PACK.md) · [Deep scan](docs/AUDIT-0.7.0.md)
 
 ## 0.6.1 — Subtitle compatibility and everyday expressions
 

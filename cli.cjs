@@ -1,26 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-const fs=require('node:fs');
-const {TextDecoder}=require('node:util');
+const {readBounded}=require('./src/local-file.cjs');
 const {analyze, analyzeCourse, analyzeReader, analyzeRich, createAnalyzer, richLexiconInfo, listLexemes, VERSION, MAX_UTF16, SUBTITLE_LIMITS, importSubtitles, analyzeSubtitleCue}=require('./src/bridge.cjs');
 const HELP='Usage: kotobabridge [--text TEXT | --file PATH | --stdin] [--profile PATH] [--course | --rich [--dictionary PATH] | --reader [--furigana off|unambiguous|selected] [--selections PATH]]\n       kotobabridge --lexemes | --rich-info | --version | --help\n       kotobabridge --subtitles srt|vtt [--subtitle-compat strict|common] [--cue INDEX] [--file PATH | --stdin | --text TEXT]\nOutputs UTF-8 JSON. No automatic upload or storage.';
-function readBounded(path, max){
- const ownsFd=path!=='-';
- const fd=ownsFd?fs.openSync(path,fs.constants.O_RDONLY|(fs.constants.O_NONBLOCK||0)):0;
- try{
-   if(ownsFd&&(!fs.fstatSync(fd).isFile()||fs.fstatSync(fd).size>max))throw new RangeError('expected a bounded regular input file');
-   const chunks=[];let total=0;
-   while(true){
-     const chunk=Buffer.alloc(Math.min(8192,max+1-total));
-     const n=fs.readSync(fd,chunk,0,chunk.length,null);
-     if(!n) break;
-     total+=n;
-     if(total>max) throw new RangeError('input file exceeds byte limit');
-     chunks.push(chunk.subarray(0,n));
-   }
-   return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Buffer.concat(chunks));
- }finally{if(ownsFd)fs.closeSync(fd);}
-}
 function main(args){
  if(args.length===1 && args[0]==='--help'){ console.log(HELP);return;}
  if(args.length===1 && args[0]==='--version'){console.log(VERSION);return;}

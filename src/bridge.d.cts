@@ -63,3 +63,12 @@ export const SUBTITLE_LIMITS:Readonly<{utf16:number;lines:number;cues:number;cue
 export function importSubtitles(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility}):SubtitleTrack;
 export function analyzeSubtitleCue(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility;cueIndex:number;readerOptions?:ReaderOptions}):SubtitleCueAnalysis;
 export function subtitleCuesAt(input:string|Uint8Array,options:{format:SubtitleFormat;compatibility?:SubtitleCompatibility;timeMs:number}):SubtitleCue[];
+
+export interface GamePackSource {schemaVersion:'1.0.0';packId:string;lines:{id:string;text:string}[];}
+export interface GameCandidate {id:string;lemma:string;lemmaReading:string;reading:string;pos:string;inflection:Inflection;glossEs:string;conceptIds:string[];}
+export interface GameHint {index:number;surface:string;span:Span;overlaps:boolean;candidates:GameCandidate[];}
+export interface GameLine {id:string;text:string;hints:GameHint[];}
+export interface GamePack {schemaVersion:'1.0.0';packId:string;engineVersion:string;lexiconVersion:string;mappingVersion:'1.0.0';curriculum:'kanaforge-genki-aligned-g1';language:'ja';runtime:{node:string;icu:string;unicode:string};lines:GameLine[];stats:{lines:number;sourceUtf16:number;hints:number;candidates:number};limitations:string[];}
+export const GAME_PACK_SCHEMA_VERSION:'1.0.0';
+export const GAME_PACK_LIMITS:Readonly<{inputBytes:number;outputBytes:number;lines:number;lineUtf16:number;totalUtf16:number;hintsPerLine:number;candidatesPerLine:number;hints:number;candidates:number;candidatesPerHint:number;idLength:number}>;
+export function buildGamePack(input:GamePackSource):GamePack;

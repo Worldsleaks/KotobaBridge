@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -23,20 +23,23 @@
     "./context-schema": "./schemas/context-request-v1.schema.json",
     "./reader-schema": "./schemas/reader-v1.schema.json",
     "./subtitle-schema": "./schemas/subtitle-track-v1.schema.json",
-    "./subtitle-cue-schema": "./schemas/subtitle-cue-analysis-v1.schema.json"
+    "./subtitle-cue-schema": "./schemas/subtitle-cue-analysis-v1.schema.json",
+    "./game-pack-schema": "./schemas/game-pack-v1.schema.json",
+    "./game-pack-source-schema": "./schemas/game-pack-source-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",
   "bin": {
-    "kotobabridge": "./cli.cjs"
+    "kotobabridge": "./cli.cjs",
+    "kotobabridge-pack": "./scripts/build-game-pack.cjs"
   },
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "test": "node --test test/*.test.cjs",
-    "demo": "node cli.cjs --text '\u3053\u308c\u306f\u79c1\u306e\u65b0\u3057\u3044\u81ea\u8ee2\u8eca\u3067\u3059\u3002'",
-    "check": "node --check src/bridge.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
+    "demo": "node cli.cjs --text 'これは私の新しい自転車です。'",
+    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",
@@ -49,7 +52,9 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "scripts/import-jmdict.cjs"
+    "scripts/import-jmdict.cjs",
+    "godot",
+    "scripts/build-game-pack.cjs"
   ],
   "repository": {
     "type": "git",

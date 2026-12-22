@@ -57,17 +57,14 @@ KotobaBridge does not import or alter KanaForge at 0.1.0.
 
 ## Nihongo Life (Godot 4)
 
-Use the build-time CLI or library in a content pipeline with original or licensed
-NPC dialogue, and ship JSON content assets. The game can read the original text
-and show an optional hint or dictionary candidate based on code-point spans.
-See `examples/analysis.json` and `examples/godot_import.gd` for a **proposed** read-only
-adapter. It checks version and reconstructed source spans; it is not a full
-schema validator. It passed an independent Godot 4.8 headless smoke test (two
-valid fixtures and four invalid/missing fixtures), not an in-game test. Never launch an external
-executable during play or modify save-game learning state on reading.
-A hint request is not mastery. Verify Godot Unicode indexing behavior at the
-actual target version, test malformed JSON, and keep gameplay independent of
-analysis availability.
+Use the new [Godot dialogue pack adapter](GODOT-PACK.md) from 0.7.0:
+generate bounded JSON from original or licensed NPC lines at build time,
+include the pack as a resource, and present exact source and optional hints.
+The existing v1 example remains available. The new native adapter does not
+execute Node during play or modify save-game state; explicit requests use
+the existing minimal KanaForge mapping envelope. Native headless smoke is
+not an integrated Nihongo Life playtest. Host wiring, export/resource
+filters, layout and device validation remain future work.
 
 ## Compatibility policy
 

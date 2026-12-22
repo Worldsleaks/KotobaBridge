@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-22
+
+- Add buildGamePack, versioned source/output schemas and kotobabridge-pack local CLI. Original dialogue, exact dual spans, compact authored candidates and existing mapping v1.
+- Native Godot 4 read-only adapter for bounded bundled JSON, validated source offsets/overlaps and explicit minimal context requests.
+- Deep scan hotfixes: enforce source bounds before Unicode scanning; exact lexical ID grammar and safe resource paths; native UTF-8 round trip, cross-field counts and overlap validation. Normalize integral JSON counts in native test comparison (Godot parses numerics as floats).
+- Pinned official Godot 4.7.2 native CI plus local 4.8 headless validation. No game repository or host modifications. [Audit](docs/AUDIT-0.7.0.md).
+
 ## 0.6.1 — 2026-12-22
 
 - Opt-in common subtitle compatibility for positive increasing SRT counters and validated, ignored WebVTT positioning settings; strict default preserved.
