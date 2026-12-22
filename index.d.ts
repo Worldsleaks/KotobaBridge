@@ -129,6 +129,7 @@ export interface ReaderSessionChoice {
 export type ReaderSessionView<T> = T extends readonly (infer U)[] ? readonly ReaderSessionView<U>[] : T extends object ? {readonly [K in keyof T]:ReaderSessionView<T[K]>}:T;
 export interface ReaderSession {
  readonly apiVersion:'1.0.0';readonly view:ReaderSessionView<ReaderAnalysis>;readonly choices:readonly ReaderSessionChoice[];
+ close():void;
  annotate(handles:readonly ReaderSessionChoice[]):ReaderSessionView<ReaderAnalysis>;
  handoff(handles:readonly ReaderSessionChoice[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;
 }

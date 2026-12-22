@@ -22,3 +22,5 @@ const choice:kb.ReaderSessionChoice=session.choices[0];
 session.annotate([choice]);
 // @ts-expect-error arbitrary objects cannot masquerade as reader handles
 session.handoff([{matchIndex:0,candidateIndex:0}],{requestId:'a',createdAt:0,source:'reader'});
+
+session.close();

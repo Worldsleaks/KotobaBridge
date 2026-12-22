@@ -37,12 +37,16 @@ function createHandoffAPI(contextRequest,courseMapping,wellFormed){
      context:{schemaVersion:'1.0.0',mappingVersion:'1.0.0',selectionCount:c.selectionCount===0?0:c.selectionCount,conceptIds:[...c.conceptIds].sort(),limitations:[...limitations]}};
  }
  function contextHandoff(text,selections,metadata){
+   return buildReaderHandoff(metadata,()=>contextRequest(text,selections));
+ }
+ return {HANDOFF_SCHEMA_VERSION,HANDOFF_MAX_BYTES,contextHandoff,parsePracticeHandoff};
+}
+// Internal constructor, always accepts a trusted context producer.
+function buildReaderHandoff(metadata,buildContext){
    const {requestId,createdAt,source}=ownData(metadata,['requestId','createdAt','source']);
    if(typeof requestId!=='string'||requestId.length!==36||!UUID_V4.test(requestId)||
       !Number.isSafeInteger(createdAt)||createdAt<0||source!=='reader')throw new TypeError('Invalid reader handoff metadata');
    return {schemaVersion:HANDOFF_SCHEMA_VERSION,kind:'practice-context',requestId,createdAt:createdAt===0?0:createdAt,source,
-     curriculum:'kanaforge-genki-aligned-g1',curriculumVersion:'1.0.0',context:contextRequest(text,selections)};
- }
- return {HANDOFF_SCHEMA_VERSION,HANDOFF_MAX_BYTES,contextHandoff,parsePracticeHandoff};
+     curriculum:'kanaforge-genki-aligned-g1',curriculumVersion:'1.0.0',context:buildContext()};
 }
-module.exports={createHandoffAPI};
+module.exports={createHandoffAPI,buildReaderHandoff};

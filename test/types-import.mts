@@ -35,3 +35,5 @@ local.candidateIndex=1;
 // @ts-expect-error projection is deeply readonly
 session.view.course.links.push(session.view.course.links[0]);
 void sessionVersion;
+
+session.close();

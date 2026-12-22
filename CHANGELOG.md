@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1 — 2026-12-22
+
+- Reuse the exact immutable session analysis for repeated annotation and handoff, with no change to legacy standalone analysis.
+- Add idempotent local session cancellation; closed session callbacks refuse even empty selections. Previously returned immutable views and portable handoffs remain valid data.
+- Preserve v1 wire schemas, candidate mappings, Godot adapter and public standalone APIs; extend prior-commit parity and lifetime tests.
+
 ## 0.13.0 — 2026-12-22
 
 - Add revision-safe local reader session API: detached immutable projection, identity-bound linked candidate handles, selected annotation and explicit v1 handoff.

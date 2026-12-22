@@ -14,6 +14,12 @@ function createReaderAPI(analyzeCourse,MAX_UTF16,wellFormed){
    if(furigana!=='selected'&&selections!==undefined)throw new TypeError('Selections require selected furigana mode');
    const explicit=furigana==='selected'?readSelections(selections):[];
    const course=analyzeCourse(text,profile===undefined?undefined:{profile});
+   return projectReader(text,course,furigana,explicit);
+ }
+ return {READER_SCHEMA_VERSION,importText,analyzeReader};
+}
+// Internal trusted projection: sessions reuse their own immutable analysis.
+function projectReader(text,course,furigana,explicit){
    const matches=course.analysis.matches;
    const selected=[];
    if(furigana==='selected'){
@@ -52,7 +58,5 @@ function createReaderAPI(analyzeCourse,MAX_UTF16,wellFormed){
      limitations:['Reading suggestions are whole-span candidates, not per-kanji readings, resolved senses or learner evidence.',
        'Automatic annotations exclude ambiguous and overlapping matches. Explicit selections are relative to the exact current text.',
        'Unmatched text is preserved verbatim. Consumers must render source and readings as text, never executable HTML.']};
- }
- return {READER_SCHEMA_VERSION,importText,analyzeReader};
 }
-module.exports={createReaderAPI};
+module.exports={createReaderAPI,projectReader};

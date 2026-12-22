@@ -59,7 +59,16 @@ function createCourseAPI(analyzeRich){
  // passage instead of trusting arbitrary external concept IDs or copied links.
  function contextRequest(text,selections){
    const request=readSelections(selections);
-   const result=analyzeCourse(text),byPair=new Map(result.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l]));
+   const result=analyzeCourse(text);
+   return requestFromCourse(result,request,indexCourseLinks(result));
+ }
+ return {COURSE_SCHEMA_VERSION,analyzeCourse,courseMapping,contextRequest};
+}
+// Internal projection only; callers validate selection indices against a
+// trusted analysis rather than accepting external course associations.
+function indexCourseLinks(result){return new Map(result.links.map(l=>[l.matchIndex+':'+l.candidateIndex,l]));}
+function requestFromCourse(result,selections,byPair){
+   const request=selections;
    const spans=[],ids=new Set();
    for(const s of request){
      const link=byPair.get(s.matchIndex+':'+s.candidateIndex);
@@ -73,7 +82,5 @@ function createCourseAPI(analyzeRich){
    return {schemaVersion:'1.0.0',mappingVersion:MAPPING_VERSION,selectionCount:spans.length,conceptIds:[...ids].sort(),
      limitations:['Explicit candidate associations only, not a diagnosis of a difficulty.',
        'No text, candidate identity, spans, learner history or practice credit is included.']};
- }
- return {COURSE_SCHEMA_VERSION,analyzeCourse,courseMapping,contextRequest};
 }
-module.exports={createCourseAPI};
+module.exports={createCourseAPI,indexCourseLinks,requestFromCourse};

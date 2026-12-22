@@ -13,7 +13,7 @@
 | 0.6.1 (complete, limited) | Subtitle quality | Optional bounded common input syntax, fixed formulae and conservative course links; full corpus/UI testing still pending |
 | 0.7.0 (complete, limited) | Immersive content | Build-time dialogue packs, native read-only Godot adapter and explicit practice envelopes; actual Nihongo Life UX integration pending |
 | 0.13.0 (complete, limited) | Revision-safe local reader adapter | Explicit opaque per-session choices, immutable projection, exact v1 handoff parity; no runtime app integration |
-| 0.13.1 (proposed) | Host boundary consolidation | Stress lifetime and cancellation, real host adapter validation and independent linguistic review |
+| 0.13.1 (engine complete, limited) | Host boundary consolidation | Explicit cancellation, snapshot reuse, local stress and pinned parity; actual host and independent linguistic review still pending |
 | 1.0.0 | Consolidation | Documented licensing, external linguistic review, stable interop, measured coverage and platform tests |
 
 Do not build an automatic translator, add telemetry, upload source material,

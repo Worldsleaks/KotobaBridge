@@ -40,3 +40,22 @@ t('0.13 retains strict input/selection bounds, snapshots bytes, rejects accessor
  a.throws(()=>kb.createReaderSession('学生です。'.repeat(4000)),RangeError); // inherited dense result bound
  a.throws(()=>s.handoff([],{...metadata,source:'game'}),TypeError);
 });
+t('0.13.1 cancellation invalidates retained callbacks and cannot reopen or affect other sessions',()=>{
+ const text='駅はどこですか。',s=kb.createReaderSession(text),other=kb.createReaderSession(text);
+ const c=s.choices[0],ann=s.annotate,handoff=s.handoff,close=s.close;
+ const before=ann([c]),h=handoff([c],metadata);
+ a.equal(before.course,s.view.course);a.ok(Object.isFrozen(before.course));
+ close();close();
+ for(const handles of [[],[c]]){a.throws(()=>ann(handles),/closed/);a.throws(()=>handoff(handles,metadata),/closed/);}
+ a.deepEqual(other.handoff([other.choices[0]],metadata),h);
+ a.deepEqual(before,other.annotate([other.choices[0]]));
+ a.deepEqual(other.view,s.view); // close is cancellation, not deletion
+});
+t('0.13.1 reuses one immutable analysis for repeated bounded choice projections',()=>{
+ const text='𠮷は学校に行きました。'.repeat(100),s=kb.createReaderSession(text),selection=s.choices.filter(c=>c.surface==='行きました').slice(0,12);
+ a.equal(selection.length,12);const indices=selection.map(indexOf),reference=kb.analyzeReader(text,{furigana:'selected',selections:indices}),h=kb.contextHandoff(text,indices,metadata);
+ for(let i=0;i<100;i++){
+  const out=s.annotate(selection);a.equal(out.course,s.view.course);a.deepEqual(out,reference);a.deepEqual(s.handoff(selection,metadata),h);
+ }
+ s.close();a.throws(()=>s.annotate(selection),TypeError);
+});
