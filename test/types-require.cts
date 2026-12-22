@@ -43,3 +43,7 @@ const corpusLimit:16=kb.CORPUS_LIMITS.entries;
 // @ts-expect-error a report is not a source
 kb.auditCorpus(corpusAudit);
 void corpusLimit;
+const coverage:kb.CorpusCoverage=kb.mapCorpusCoverage(corpusSource);
+void coverage;
+// @ts-expect-error a coverage map cannot be substituted for source
+kb.mapCorpusCoverage(coverage);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0 — 2026-12-22
+
+Map authored candidate coverage across all 12 lesson scopes. Separate declared expectations, matched/absent candidates, distinct exact passages and cross-lesson candidates; mark unmapped lessons explicitly. Source-only local API, CLI and schema. [Contract](docs/CORPUS-COVERAGE.md).
+
 ## 0.16.1 — 2026-12-22
 
 - Share passage validation and dialogue text checks across pack and corpus paths. Reject late malformed Unicode, controls, duplicate turn IDs and passage limits before any analysis. Add complex mixed-turn and 64 accepted-corpus exact differential regressions.

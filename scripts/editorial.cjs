@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 'use strict';
-const {buildEditorialPacket,editorialHandoff,EDITORIAL_INPUT_MAX_BYTES,buildPassagePacket,passageHandoff,PASSAGE_LIMITS,auditCorpus,CORPUS_LIMITS}=require('../src/bridge.cjs');
+const {buildEditorialPacket,editorialHandoff,EDITORIAL_INPUT_MAX_BYTES,buildPassagePacket,passageHandoff,PASSAGE_LIMITS,auditCorpus,mapCorpusCoverage,CORPUS_LIMITS}=require('../src/bridge.cjs');
 const {readBounded}=require('../src/local-file.cjs');
 const {parseGamePackSource}=require('../src/game-pack-json.cjs');
 const {ownData}=require('../src/selection.cjs');
 try{
  const args=process.argv.slice(2);
- if(args.length===1&&args[0]==='--help')console.log('Usage: kotobabridge-editorial --packet|--handoff|--passage-packet|--passage-handoff|--corpus-audit --file PATH|--stdin\nPacket: current Studio source JSON. Handoff: {source,confirmation}. Writes compact JSON only.');
+ if(args.length===1&&args[0]==='--help')console.log('Usage: kotobabridge-editorial --packet|--handoff|--passage-packet|--passage-handoff|--corpus-audit|--corpus-coverage --file PATH|--stdin\nPacket: current Studio source JSON. Handoff: {source,confirmation}. Writes compact JSON only.');
  else{
   const mode=args[0],path=args.length===2&&args[1]==='--stdin'?'-':args.length===3&&args[1]==='--file'&&args[2]!=='-'?args[2]:null;
-  if(!['--packet','--handoff','--passage-packet','--passage-handoff','--corpus-audit'].includes(mode)||!path)throw Error('choose exactly one mode and input');
+  if(!['--packet','--handoff','--passage-packet','--passage-handoff','--corpus-audit','--corpus-coverage'].includes(mode)||!path)throw Error('choose exactly one mode and input');
   let input;
-  try{input=parseGamePackSource(readBounded(path,mode==='--corpus-audit'?CORPUS_LIMITS.inputBytes:mode.startsWith('--passage-')?PASSAGE_LIMITS.inputBytes:EDITORIAL_INPUT_MAX_BYTES),true);}catch{throw Error('invalid or oversized editorial JSON');}
-  const out=mode==='--packet'?buildEditorialPacket(input):mode==='--passage-packet'?buildPassagePacket(input):mode==='--corpus-audit'?auditCorpus(input):(()=>{const e=ownData(input,['source','confirmation']);if(Object.keys(e).length!==2)throw Error('expected source and confirmation');return (mode==='--passage-handoff'?passageHandoff:editorialHandoff)(e.source,e.confirmation);})();
+  try{input=parseGamePackSource(readBounded(path,mode.startsWith('--corpus-')?CORPUS_LIMITS.inputBytes:mode.startsWith('--passage-')?PASSAGE_LIMITS.inputBytes:EDITORIAL_INPUT_MAX_BYTES),true);}catch{throw Error('invalid or oversized editorial JSON');}
+  const out=mode==='--packet'?buildEditorialPacket(input):mode==='--passage-packet'?buildPassagePacket(input):mode==='--corpus-audit'?auditCorpus(input):mode==='--corpus-coverage'?mapCorpusCoverage(input):(()=>{const e=ownData(input,['source','confirmation']);if(Object.keys(e).length!==2)throw Error('expected source and confirmation');return (mode==='--passage-handoff'?passageHandoff:editorialHandoff)(e.source,e.confirmation);})();
   console.log(JSON.stringify(out));
  }
 }catch(e){console.error('kotobabridge-editorial: '+e.message);process.exitCode=2;}

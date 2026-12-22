@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.16.1**
+**Japanese text analysis for immersive learning · v0.17.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.16.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.17.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.17.0 — Corpus coverage by lesson
+
+Map authored candidate coverage across all 12 lesson scopes. Separate declared expectations, matched/absent candidates, distinct exact passages and cross-lesson candidates; mark unmapped lessons explicitly. Source-only local API, CLI and schema. [Contract](docs/CORPUS-COVERAGE.md).
 
 ## 0.16.1 — Atomic corpus source preflight
 

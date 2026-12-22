@@ -58,6 +58,32 @@ function createCorpusAPI(buildPassagePacket,courseMapping){
   if(Buffer.byteLength(JSON.stringify(out),'utf8')+1>L.outputBytes)throw new RangeError('Corpus report byte budget exceeded');
   return out;
  }
- return {CORPUS_SCHEMA_VERSION,CORPUS_LIMITS,auditCorpus};
+ // Recompute from the source rather than accepting externally supplied audit counts.
+ function mapCorpusCoverage(source){
+  const audit=auditCorpus(source),mapping=courseMapping(),entries=audit.entries;
+  const count=(rows,predicate)=>rows.filter(predicate).length;
+  const distinct=(rows,predicate)=>new Set(rows.filter(predicate).map(e=>e.duplicateOf??e.entryId)).size;
+  const lessons=Array.from({length:12},(_,i)=>{
+   const lesson=i+1,scoped=entries.filter(e=>e.lesson===lesson),outside=entries.filter(e=>e.lesson!==lesson);
+   const concepts=mapping.conceptIds.filter(id=>Number(id.slice(4,6))===lesson).map(conceptId=>{
+    const expected=e=>e.expectedConceptIds.includes(conceptId),candidate=e=>e.candidateConceptIds.includes(conceptId);
+    return {conceptId,expectedEntries:count(scoped,expected),candidateEntries:count(scoped,candidate),
+     distinctCandidatePassages:distinct(scoped,candidate),matchedExpectedEntries:count(scoped,e=>expected(e)&&candidate(e)),
+     missingExpectedEntries:count(scoped,e=>expected(e)&&!candidate(e)),otherLessonExpectedEntries:count(outside,expected),
+     otherLessonCandidateEntries:count(outside,candidate)};
+   });
+   return {lesson,mappingStatus:concepts.length?'mapped':'unmapped',entries:scoped.length,distinctPassages:distinct(scoped,()=>true),
+    entriesWithReviewFlags:count(scoped,e=>e.flags.length>0),unmatchedSentences:scoped.reduce((n,e)=>n+e.counts.unmatchedSentences,0),concepts};
+  });
+  const result={schemaVersion:CORPUS_SCHEMA_VERSION,kind:'editorial-corpus-coverage',corpusId:audit.corpusId,mappingVersion:mapping.mappingVersion,curriculum:mapping.curriculum,
+   entries:entries.length,distinctPassages:distinct(entries,()=>true),lessons,
+   limitations:['Counts describe candidate associations in editor-assigned lessons, not confirmed meanings, grammatical accuracy or learner mastery.',
+    'Unmapped means no authored candidate association for this lesson in the current bridge, not an empty curriculum or a learning gap.',
+    'Entries count editor assignments; distinct passages deduplicate exact ordered texts within each scope. Cross-lesson associations are descriptive, not errors.',
+    'No original text, speaker, passage ID, digest, learner data or individual approval is returned.']};
+  if(Buffer.byteLength(JSON.stringify(result),'utf8')+1>L.outputBytes)throw new RangeError('Corpus coverage byte budget exceeded');
+  return result;
+ }
+ return {CORPUS_SCHEMA_VERSION,CORPUS_LIMITS,auditCorpus,mapCorpusCoverage};
 }
 module.exports={createCorpusAPI};

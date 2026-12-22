@@ -58,3 +58,8 @@ const corpusLimit:16=CORPUS_LIMITS.entries;
 // @ts-expect-error a report is not a source
 kb.auditCorpus(corpusAudit);
 void corpusLimit;
+import {mapCorpusCoverage,type CorpusCoverage} from '@worldsleaks/kotobabridge';
+const coverage:CorpusCoverage=mapCorpusCoverage(corpusSource);
+void coverage;
+// @ts-expect-error a coverage map cannot be substituted for source
+mapCorpusCoverage(coverage);

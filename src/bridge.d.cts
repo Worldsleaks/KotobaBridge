@@ -157,3 +157,8 @@ export interface CorpusCounts {turns:number;sourceUtf16:number;hints:number;cand
 export interface CorpusEntryAudit {entryId:string;lesson:number;counts:CorpusCounts;expectedConceptIds:string[];candidateConceptIds:string[];absentExpectedConceptIds:string[];laterLessonCandidateIds:string[];duplicateOf:string|null;flags:CorpusReviewFlag[]}
 export interface CorpusAudit {schemaVersion:'1.0.0';kind:'editorial-corpus-audit';corpusId:string;totals:CorpusCounts & {entries:number;entriesWithReviewFlags:number};candidateConceptIds:string[];entries:CorpusEntryAudit[];limitations:string[]}
 export function auditCorpus(source:CorpusSource):CorpusAudit;
+
+export interface CorpusConceptCoverage {conceptId:string;expectedEntries:number;candidateEntries:number;distinctCandidatePassages:number;matchedExpectedEntries:number;missingExpectedEntries:number;otherLessonExpectedEntries:number;otherLessonCandidateEntries:number}
+export interface CorpusLessonCoverage {lesson:number;mappingStatus:'mapped'|'unmapped';entries:number;distinctPassages:number;entriesWithReviewFlags:number;unmatchedSentences:number;concepts:CorpusConceptCoverage[]}
+export interface CorpusCoverage {schemaVersion:'1.0.0';kind:'editorial-corpus-coverage';corpusId:string;mappingVersion:string;curriculum:string;entries:number;distinctPassages:number;lessons:CorpusLessonCoverage[];limitations:string[]}
+export function mapCorpusCoverage(source:CorpusSource):CorpusCoverage;
