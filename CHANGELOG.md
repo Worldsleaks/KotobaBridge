@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-22
+
+- Portable practice handoff v1 with opaque host request UUID, creation time, explicit producer category and nested existing context request. JS/ESM/CJS/types and native indexed Godot API.
+- Exact mapping/limitations and cross-field counts in shared JSON schema; reject invalid metadata, overlapping and unlinked selections. 27 native/JS handoffs verified with explicit game category.
+- No credit, storage, network call, or breaking context/pack/mapping changes. [Deep scan](docs/AUDIT-0.8.0.md).
+
 ## 0.7.2 — 2026-12-22
 
 - Opt-in native indexed snapshots for repeated dialogue lookups; validate once, immutable internal line copies and detached outputs. Legacy dictionary path unchanged.

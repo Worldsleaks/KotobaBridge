@@ -4,15 +4,26 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.7.2**
+**Japanese text analysis for immersive learning · v0.8.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.2-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.8.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.8.0 — Portable practice handoffs
+
+The new versioned `contextHandoff(text, selections, metadata)` wraps an
+explicit v1 context request in a minimal transferable envelope. Native
+Godot `context_handoff` accepts the existing indexed pack handle.
+A host-generated opaque UUID v4 and creation time support correlation;
+the envelope includes no user identity, original text, grade or history.
+Reader and game producers are distinguished. The original context v1 API,
+course mapping, dialogue formats and lexical content remain unchanged.
+[Contract and native examples](docs/PRACTICE-HANDOFF.md) · [Deep scan](docs/AUDIT-0.8.0.md).
 
 ## 0.7.2 — Bounded native lookup and load testing
 

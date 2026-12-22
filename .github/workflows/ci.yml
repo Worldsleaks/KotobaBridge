@@ -31,6 +31,7 @@ jobs:
       - run: python -m pip install jsonschema==4.26.0
       - run: python test/check-subtitle-schemas.py
       - run: python test/check-game-pack-schema.py
+      - run: python test/check-handoff-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

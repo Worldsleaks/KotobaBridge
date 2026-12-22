@@ -72,3 +72,7 @@ export interface GamePack {schemaVersion:'1.0.0';packId:string;engineVersion:str
 export const GAME_PACK_SCHEMA_VERSION:'1.0.0';
 export const GAME_PACK_LIMITS:Readonly<{inputBytes:number;outputBytes:number;lines:number;lineUtf16:number;totalUtf16:number;hintsPerLine:number;candidatesPerLine:number;hints:number;candidates:number;candidatesPerHint:number;idLength:number}>;
 export function buildGamePack(input:GamePackSource):GamePack;
+
+export const HANDOFF_SCHEMA_VERSION:'1.0.0';
+export interface PracticeHandoff {schemaVersion:'1.0.0';kind:'practice-context';requestId:string;createdAt:number;source:'reader'|'game';curriculum:'kanaforge-genki-aligned-g1';curriculumVersion:'1.0.0';context:ContextRequest;}
+export function contextHandoff(text:string,selections:ContextSelection[],metadata:{requestId:string;createdAt:number;source:'reader'}):PracticeHandoff;

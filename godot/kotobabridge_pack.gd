@@ -468,3 +468,29 @@ static func context_request(pack: Variant, line_id: String, selections: Array) -
 		"selectionCount": used.size(), "conceptIds": concepts,
 		"limitations": ["Explicit candidate associations only, not a diagnosis of a difficulty.",
 			"No text, candidate identity, spans, learner history or practice credit is included."]}
+
+# Explicit offline handoff (v1): metadata describes a request, never proof
+# of learning, user identity or authorization. The host generates its UUID.
+static func _uuid_v4(value: Variant) -> bool:
+	if not value is String or value.length() != 36:
+		return false
+	for i in range(36):
+		var c: int = value.unicode_at(i)
+		if i in [8, 13, 18, 23]:
+			if c != 45:
+				return false
+		elif not ((c >= 48 and c <= 57) or (c >= 97 and c <= 102)):
+			return false
+	return value[14] == "4" and value[19] in ["8","9","a","b"]
+
+static func context_handoff(pack: Variant, line_id: String, selections: Array, metadata: Variant) -> Dictionary:
+	if not _keys(metadata, ["requestId", "createdAt", "source"]):
+		return {}
+	if not _uuid_v4(metadata.requestId) or not _integer(metadata.createdAt, 0, 9007199254740991) or metadata.source != "game":
+		return {}
+	var context := context_request(pack,line_id,selections)
+	if context.is_empty():
+		return {}
+	return {"schemaVersion":"1.0.0","kind":"practice-context","requestId":metadata.requestId,
+		"createdAt":int(metadata.createdAt),"source":"game","curriculum":"kanaforge-genki-aligned-g1",
+		"curriculumVersion":"1.0.0","context":context}

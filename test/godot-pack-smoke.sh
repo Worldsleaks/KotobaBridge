@@ -22,6 +22,12 @@ for(const [pack,rows] of [["pack",p.lines],["edge",edge.lines]])for(const l of r
 const q=p.lines[0],linked=q.hints.filter(h=>h.candidates.some(c=>c.conceptIds.length));
 const multi=linked.map(h=>({matchIndex:h.index,candidateIndex:h.candidates.findIndex(c=>c.conceptIds.length)}));
 vectors.push({pack:"pack",line:q.id,selections:multi,expected:k.contextRequest(q.text,multi)});
+for (const [i,v] of vectors.entries()){
+ const line=(v.pack==='edge'?edge:p).lines.find(l=>l.id===v.line);
+ const metadata={requestId:'00000000-0000-4000-8000-'+i.toString(16).padStart(12,'0'),createdAt:1700000000000+i,source:'reader'};
+ v.handoff={...k.contextHandoff(line.text,v.selections,metadata),source:'game'};
+ v.metadata={...metadata,source:'game'};
+}
 fs.writeFileSync(path.join(tmp,'vectors.json'),JSON.stringify(vectors));
 const mutations=[
  ['version',a=>a.schemaVersion='2.0.0'],
@@ -82,6 +88,11 @@ func _initialize():
 	if edge.is_empty() or edge.stats.lines != 5:
 		quit(1)
 		return
+	var pack_index=Adapter.index_pack(pack)
+	var edge_index=Adapter.index_pack(edge)
+	if pack_index==null or edge_index==null:
+		quit(1)
+		return
 	var vectors=JSON.parse_string(FileAccess.get_file_as_string("res://vectors.json"))
 	for v in vectors:
 		var actual=Adapter.context_request(edge if v.pack == "edge" else pack,v.line,v.selections)
@@ -91,6 +102,28 @@ func _initialize():
 			printerr("context envelope mismatch: ", v.line, " actual ", JSON.stringify(actual), " expected ", JSON.stringify(v.expected))
 			quit(1)
 			return
+		var indexed=edge_index if v.pack=="edge" else pack_index
+		var handoff=Adapter.context_handoff(indexed,v.line,v.selections,v.metadata)
+		v.handoff.createdAt=int(v.handoff.createdAt)
+		v.handoff.context.selectionCount=int(v.handoff.context.selectionCount)
+		if handoff.is_empty() or JSON.stringify(handoff)!=JSON.stringify(v.handoff):
+			printerr("handoff mismatch: ",v.line, " ", JSON.stringify(handoff))
+			quit(1)
+			return
+	var good_meta={"requestId":"00000000-0000-4000-8000-000000000001","createdAt":0,"source":"game"}
+	for bad_meta in [{},{"requestId":"bad","createdAt":0,"source":"game"},
+		{"requestId":good_meta.requestId,"createdAt":-1,"source":"game"},
+		{"requestId":good_meta.requestId,"createdAt":0.5,"source":"game"},
+		{"requestId":good_meta.requestId,"createdAt":0,"source":"reader"},
+		{"requestId":good_meta.requestId,"createdAt":0,"source":"game","history":[]}]:
+		if not Adapter.context_handoff(pack_index,"station.question",[],bad_meta).is_empty():
+			printerr("invalid handoff metadata accepted")
+			quit(1)
+			return
+	if not Adapter.context_handoff(pack_index,"station.question",[{"matchIndex":999,"candidateIndex":0}],good_meta).is_empty():
+		quit(1)
+		return
+	print("Native handoffs: ",vectors.size()," exact indexed JS parity, 7 invalid metadata/selection cases rejected")
 	var bad=["version","mapping","duplicate-line","stats","utf16-span","cp-span","surface",
 		"order","overlap","concept","duplicate-candidate","candidate-id","privacy","invalid-number",
 		"oversize","invalid-utf8","invalid","missing","duplicate-root","duplicate-escaped","duplicate-nested",
