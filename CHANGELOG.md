@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 — Strict consumer manifest wire parsing
+
+- Add bounded, duplicate-safe JSON/UTF-8 manifest parsing with detached data and forward-compatible version representation.
+- Preserve v1 schemas, handoffs and grammar; extend ESM/CJS and strict TypeScript fixtures.
+- Verify previous releases through pinned differential tests.
+
 ## 0.12.0 — 2026-12-22
 
 - Add detached consumer manifest v1 metadata via CJS, ESM, TypeScript and CLI, plus package schema export. Describe exact wire versions, stable mapping and handoff budget.

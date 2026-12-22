@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.12.0**
+**Japanese text analysis for immersive learning · v0.12.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.12.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.12.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.12.1 — Strict consumer manifest wire parsing
+
+`parseConsumerManifest(textOrUtf8)` rejects malformed UTF-8/JSON, duplicate decoded fields and oversized inputs (8 KiB), preserves syntactically valid unsupported versions, and never grants practice credit. [Consumer guide](docs/CONSUMER-CONTRACT.md) · [Audit](docs/AUDIT-0.12.1.md).
 
 ## 0.12.0 — Consumer contract manifest
 

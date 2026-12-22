@@ -1,7 +1,7 @@
 'use strict';
 // JSON.parse supplies strict syntax. The bounded second pass rejects duplicate
 // decoded object keys (including escaped aliases) and excessive nesting.
-// Used only for the size-limited game pack source CLI, not arbitrary objects.
+// Used only for bounded game pack source and consumer manifest JSON.
 function parseGamePackSource(text) {
   const value=JSON.parse(text);
   let i=0;

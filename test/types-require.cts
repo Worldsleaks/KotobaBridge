@@ -10,3 +10,10 @@ void [version, limit];
 const manifest: kb.ConsumerManifest = kb.consumerManifest();
 const manifestVersion: '1.0.0' = kb.CONSUMER_MANIFEST_VERSION;
 void [manifest, manifestVersion];
+
+const wire: kb.ConsumerManifestWire = kb.parseConsumerManifest(JSON.stringify(manifest));
+const bytes: 8192 = kb.CONSUMER_MANIFEST_MAX_BYTES;
+
+// @ts-expect-error raw objects are not wire inputs
+kb.parseConsumerManifest(manifest);
+void [wire, bytes];

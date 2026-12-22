@@ -108,3 +108,11 @@ export interface ConsumerManifest {
  limits:{handoffBytes:number};
 }
 export function consumerManifest():ConsumerManifest;
+
+export const CONSUMER_MANIFEST_MAX_BYTES:8192;
+export interface ConsumerManifestWire {
+ schemaVersion:'1.0.0';kind:'bridge-consumer-manifest';engine:'kotobabridge';engineVersion:string;
+ curriculumVersion:string;mapping:{mappingVersion:string;curriculum:string;conceptIds:string[]};
+ contracts:{[K in keyof ConsumerManifest['contracts']]:string};limits:{handoffBytes:number};
+}
+export function parseConsumerManifest(input:string|Uint8Array):ConsumerManifestWire;

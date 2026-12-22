@@ -15,3 +15,10 @@ import { consumerManifest, type ConsumerManifest } from '@worldsleaks/kotobabrid
 const manifest: ConsumerManifest = consumerManifest();
 const handoffContract: '1.0.0' = kb.consumerManifest().contracts.practiceHandoff;
 void [manifest, handoffContract];
+
+import { parseConsumerManifest, CONSUMER_MANIFEST_MAX_BYTES, type ConsumerManifestWire } from '@worldsleaks/kotobabridge';
+const wire: ConsumerManifestWire = parseConsumerManifest(new Uint8Array());
+const bytes: 8192 = CONSUMER_MANIFEST_MAX_BYTES;
+// @ts-expect-error wire contracts must not be assumed to have locally supported versions
+const pinned: '1.0.0' = wire.contracts.reader;
+void [wire, bytes, pinned];
