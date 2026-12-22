@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0 — 2026-12-22
+
+- Opt-in local lexical preferences and construction hypotheses from nine reviewed collocation families; exact original candidate set and spans, explicit abstention, no legacy analysis or portable handoff changes.
+
 ## 0.19.1 — 2026-12-22
 
 - Recognize explicit compound reply markers followed by a reviewed late-lesson statement, not questions or unknown tails. Validate local link shape, 256 generated locality cases, 128 exact contextual differential sources and unchanged v1/v2 coverage.

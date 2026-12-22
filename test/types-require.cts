@@ -58,3 +58,8 @@ const contextCap:128=kb.CONTEXT_REVIEW_LIMITS.sentences;
 void contextReview;void contextCap;
 // @ts-expect-error editorial coverage is not a passage source
 kb.analyzeEditorialContext(editorialCoverage);
+const disambiguation:kb.ContextDisambiguation=kb.disambiguateContext(passageSource);
+const disambiguationLimit:256=kb.DISAMBIGUATION_LIMITS.reviews;
+void disambiguation;void disambiguationLimit;
+// @ts-expect-error a context review is not a passage source
+kb.disambiguateContext(contextReview);

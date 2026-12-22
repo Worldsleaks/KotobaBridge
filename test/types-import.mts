@@ -77,3 +77,10 @@ const contextCap:128=CONTEXT_REVIEW_LIMITS.sentences;
 void contextReview;void contextDefault;void contextCap;
 // @ts-expect-error editorial coverage is not a passage source
 analyzeEditorialContext(editorialCoverage);
+import {disambiguateContext,DISAMBIGUATION_LIMITS,type ContextDisambiguation} from '@worldsleaks/kotobabridge';
+const disambiguation:ContextDisambiguation=disambiguateContext(passageSource);
+const disambiguationDefault:ContextDisambiguation=kb.disambiguateContext(passageSource);
+const disambiguationLimit:256=DISAMBIGUATION_LIMITS.reviews;
+void disambiguation;void disambiguationDefault;void disambiguationLimit;
+// @ts-expect-error a context review is not a passage source
+disambiguateContext(contextReview);

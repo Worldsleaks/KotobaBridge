@@ -173,3 +173,9 @@ export interface EditorialContextSentence {span:Span;status:'quarantined'|'ambig
 export interface EditorialContextLink {fromTurn:number;fromSentence:number;toTurn:number;toSentence:number;kind:'additive-marker'|'sequence-marker'|'contrast-discourse-marker'|'question-reply-marker'|'location-topic-reply'|'adjacent-pattern-repeat';sharedConceptIds:string[]}
 export interface EditorialContextReview {schemaVersion:'1.0.0';kind:'editorial-context-review';turns:{turnIndex:number;sentences:EditorialContextSentence[]}[];links:EditorialContextLink[];limitations:string[]}
 export function analyzeEditorialContext(source:PassageSource):EditorialContextReview;
+
+export const DISAMBIGUATION_LIMITS:Readonly<{reviews:256;outputBytes:524288}>;
+export interface ContextDisambiguationHint {span:Span;candidateIds:string[];status:'preferred'|'overlapping'|'unresolved';preferredId:string|null;rule:string|null;construction:'object-verb'|'destination-verb'|'location-existence'|'subject-need'|'subject-adjective'|null}
+export interface ContextDisambiguationSentence {sentenceIndex:number;span:Span;status:'quarantined'|'grammar-ambiguous'|'contextual-preference'|'unresolved'|'no-ambiguous-hints';reviews:ContextDisambiguationHint[]}
+export interface ContextDisambiguation {schemaVersion:'1.0.0';kind:'editorial-context-disambiguation';turns:{turnIndex:number;sentences:ContextDisambiguationSentence[]}[];limitations:string[]}
+export function disambiguateContext(source:PassageSource):ContextDisambiguation;
