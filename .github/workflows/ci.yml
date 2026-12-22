@@ -317,6 +317,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/syntax-legacy-parity.cjs .syntax-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: ad934ac5921aebe2cb4fb53dfd6a5bc91b2eaf3f
+          path: .syntax-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .syntax-regression-baseline rev-parse HEAD)" = ad934ac5921aebe2cb4fb53dfd6a5bc91b2eaf3f
+        if: matrix.node == 22
+      - run: node test/syntax-parity.cjs .syntax-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

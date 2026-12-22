@@ -47,6 +47,23 @@ for(const [left,right] of [
  ['日本語を勉強している','学生です'],['にほんごをべんきょうしている','がくせいです'],
  ['駅の近くに住んでいる','友達に会います'],['母が作った','料理を食べます']
 ])add('noun-modification',left,'',right,'relative',false);
+// Distinguish temporal てから from reason から without splitting a
+// homographic particle anywhere in the input. Additional exact examples.
+for(const [relation,left,marker,right,kind] of [
+ ['after','手を洗っ','てから','ご飯を食べます','subordination'],
+ ['after','てをあらっ','てから','ごはんをたべます','subordination'],
+ ['after','宿題をし','てから','遊びます','subordination'],
+ ['reason','電車が遅れた','ので','遅刻しました','subordination'],
+ ['condition','安かっ','たら','買います','subordination'],
+ ['condition','右に曲がる','と','駅があります','subordination'],
+ ['contrast','小さいです','が','便利です','coordination'],
+ ['simultaneous','コーヒーを飲み','ながら','本を読みます','subordination'],
+ ['before','出かける','前に','電話します','subordination']
+])add(relation,left,marker,right,kind);
+for(const [left,right] of [
+ ['私が撮った','写真を見ます'],['わたしがとった','しゃしんをみます'],
+ ['明日来る','人は田中さんです'],['日本で働いている','友達がいます']
+])add('noun-modification',left,'',right,'relative',false);
 const limitations=[
  'Only exact authored whole sentences and local spans; no general dependency tree, grammaticality verdict, translation or inferred subject.',
  'Segments are surface regions, including bound verb stems and markers; relative examples identify the modifier and following noun phrase/predicate, not a complete matrix tree.',
@@ -59,13 +76,19 @@ function analyzeCompoundSyntax(raw){
  const turns=source.turns.map(({text},ti)=>{
   const cp=new Uint32Array(text.length+1);let at=0,n=0;for(const ch of text){cp[at]=n;at+=ch.length;cp[at]=++n;}
   const span=(a,b)=>({utf16Start:a,utf16End:b,codePointStart:cp[a],codePointEnd:cp[b]});
-  const sentences=[];
+  const sentences=[],softEdges=new Set();
+  // A line break without terminal punctuation is not a trusted clause
+  // boundary. Quarantine both adjacent fragments, not just the suffix.
+  for(const m of text.matchAll(/[ \t\u3000\r\n]+/gu)){
+   const a=m.index,b=a+m[0].length;
+   if(a>0&&b<text.length&&/[\r\n]/u.test(m[0])&&!/[。！？!?]/u.test(text[a-1])&&!/[。！？!?]/u.test(text[b])){softEdges.add(a);softEdges.add(b);}
+  }
   scanSentences(text,(start,end,inside)=>{
    while(start<end&&/[ \t\u3000]/u.test(text[start]))start++;
    while(end>start&&/[ \t\u3000]/u.test(text[end-1]))end--;
    if(start===end)return;
    if(++total>SYNTAX_LIMITS.sentences||sentences.length>=SYNTAX_LIMITS.perTurn)throw new RangeError('Syntax sentence budget exceeded');
-   const outer=span(start,end),quarantine=inside||end-start>SYNTAX_LIMITS.sentenceUtf16||blocked.some(([a,b])=>a<offsets[ti]+end&&b>offsets[ti]+start);
+   const outer=span(start,end),quarantine=inside||softEdges.has(start)||softEdges.has(end)||end-start>SYNTAX_LIMITS.sentenceUtf16||blocked.some(([a,b])=>a<offsets[ti]+end&&b>offsets[ti]+start);
    const entry=quarantine?null:inventory.get(text.slice(start,end));
    if(!entry){sentences.push({span:outer,status:quarantine?'quarantined':'unrecognized',structure:null});return;}
    const a=start+entry.left.length,b=a+entry.marker.length,c=b+entry.separator.length;

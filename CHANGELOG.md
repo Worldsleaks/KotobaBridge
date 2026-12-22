@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.1 — 2026-12-23
+
+- 96 authored surfaces; exact temporal てから distinguished from causal から, added relative and conditional examples, quarantine soft line breaks. 672 negative mutations and 256 exact differential passages.
+
 ## 0.22.0 — 2026-12-23
 
 - 74 authored surfaces over eight relations (reason, condition, contrast, simultaneous action, before, after, sequence and relative modification). Exact source partitions; unknown/nested/quoted clauses abstain. No legacy contract changes.
