@@ -287,6 +287,25 @@ jobs:
         if: matrix.node == 22
       - run: node test/disambiguation-parity.cjs .register-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 97f0332fea6a54a27bde2ae07e8844512ebba39c
+          path: .register-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .register-regression-baseline rev-parse HEAD)" = 97f0332fea6a54a27bde2ae07e8844512ebba39c
+        if: matrix.node == 22
+      - run: node test/coverage-parity.cjs .register-regression-baseline
+        if: matrix.node == 22
+      - run: node test/editorial-coverage-parity.cjs .register-regression-baseline
+        if: matrix.node == 22
+      - run: node test/context-parity.cjs .register-regression-baseline
+        if: matrix.node == 22
+      - run: node test/disambiguation-parity.cjs .register-regression-baseline
+        if: matrix.node == 22
+      - run: node test/register-parity.cjs .register-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

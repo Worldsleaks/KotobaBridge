@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.1 — 2026-12-23
+
+- 249 authored exact forms; reviewed negative i-adjective polite forms, plain nominal and polite questions, selected honorific forms, and rejection of malformed suffixes. No automatic question rewrites. 996 negative mutations and 256 differential passages.
+
 ## 0.21.0 — 2026-12-23
 
 - 224 authored exact whole-clause forms, plain/polite contrasts, selected honorific/humble forms, tense/polarity-preserving alternatives and quoted-scope abstention; no legacy contract changes.

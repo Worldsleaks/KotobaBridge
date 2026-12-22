@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.21.0**
+**Japanese text analysis for immersive learning · v0.21.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.21.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.21.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.21.1 — Register variants and naturalness audit
+
+249 authored exact forms; reviewed negative i-adjective polite forms, plain nominal and polite questions, selected honorific forms, and rejection of malformed suffixes. No automatic question rewrites. 996 negative mutations and 256 differential passages. [Contract](docs/GRAMMAR-REGISTER.md) · [Audit](docs/AUDIT-0.21.1.md).
 
 ## 0.21.0 — Grammatical register review
 

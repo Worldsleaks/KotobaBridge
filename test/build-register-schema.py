@@ -10,7 +10,7 @@ rows=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify
 span=obj({k:integer(0,512) for k in ['utf16Start','utf16End','codePointStart','codePointEnd']})
 variants=[]
 for r in rows:
- for question in [False,True]:
+ for question in ([True] if r.get('questionOnly') else [False,True]):
   form={k:r[k] for k in ['construction','tense','polarity']};form.update({k:r['form'][k] for k in ['register','variant']});form['questionMarked']=question
   variant={'properties':{'form':const(form),'alternatives':const([] if question else r['alternatives'])}}
   if variant not in variants:variants.append(variant)

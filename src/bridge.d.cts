@@ -182,7 +182,7 @@ export function disambiguateContext(source:PassageSource):ContextDisambiguation;
 
 export const REGISTER_LIMITS:Readonly<{sentences:128;perTurn:64;sentenceUtf16:160;outputBytes:524288}>;
 export type RegisterLabel='plain'|'polite'|'honorific-form'|'humble-form';
-export interface RegisterForm {construction:'nominal'|'na-adjective'|'i-adjective'|'verb'|'te-iru'|'request'|'honorific'|'humble';tense:'nonpast'|'past'|'unspecified';polarity:'affirmative'|'negative';register:RegisterLabel;variant:'standard'|'contracted';questionMarked:boolean}
+export interface RegisterForm {construction:'nominal'|'na-adjective'|'i-adjective'|'verb'|'te-iru'|'request'|'honorific'|'humble'|'question';tense:'nonpast'|'past'|'unspecified';polarity:'affirmative'|'negative';register:RegisterLabel;variant:'standard'|'contracted';questionMarked:boolean}
 export interface RegisterAlternative {surface:string;register:RegisterLabel;variant:'standard'|'contracted'}
 export interface GrammarRegisterReview {schemaVersion:'1.0.0';kind:'editorial-grammar-register-review';turns:{turnIndex:number;sentences:{span:Span;status:'matched'|'unrecognized'|'quarantined';form:RegisterForm|null;alternatives:RegisterAlternative[]}[]}[];limitations:string[]}
 export function analyzeGrammarRegister(source:PassageSource):GrammarRegisterReview;
