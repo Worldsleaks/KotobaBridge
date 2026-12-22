@@ -1,0 +1,10 @@
+{
+  "version": "3.6.2+20261221203755",
+  "archive": "jmdict-spa-3.6.2+20261221203755.json.zip",
+  "archiveBytes": 1495518,
+  "archiveSha256": "c87535df0eecade3748cc8f4d66369ddb2cbdc1d58a415b0686eba69558a87aa",
+  "release": "https://github.com/scriptin/jmdict-simplified/releases/tag/3.6.2%2B20261221203755",
+  "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261221203755/jmdict-spa-3.6.2%2B20261221203755.json.zip",
+  "language": "spa",
+  "license": "CC-BY-SA-4.0"
+}

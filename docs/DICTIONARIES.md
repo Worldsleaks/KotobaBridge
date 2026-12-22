@@ -27,7 +27,8 @@ restrictions are applied together. Kana-only forms with explicitly
 kanji-restricted senses are not broadened. Original pos/usage tags are retained,
 but other source fields (relations, gloss qualifiers, dialect explanations,
 examples, and so on) are not imported. Unsupported spelling/reading forms
-are excluded and counted. Source entry and sense index are snapshot-specific;
+are excluded and counted. Blank upstream glosses are omitted and counted;
+blank runtime glosses are rejected. Source entry and sense index are snapshot-specific;
 do not persist them as immutable course anchors.
 
 ```js
@@ -52,3 +53,23 @@ If distributing a derived dictionary pack or incorporating it into an app,
 retain required upstream copyright, documentation and CC BY-SA 4.0 notices,
 and check the [EDRDG license statement](https://www.edrdg.org/edrdg/newlic.html).
 See [methodology and licensing](LINGUISTIC-SOURCES.md).
+
+## Reproduce the pinned Spanish real-data smoke (development checkout)
+
+The separately licensed archive and SHA-256 are pinned in
+[`test/jmdict-snapshot.json`](../test/jmdict-snapshot.json). Obtain the
+specified archive from its release URL. From a repository checkout run:
+
+```bash
+python3 scripts/check-jmdict-snapshot.py /path/to/jmdict-spa-pinned.json.zip
+```
+
+The Python verifier checks the archive's published size and SHA-256 before
+opening its single bounded JSON member into a temporary directory. Node
+checks the extracted bytes, selects a small set of beginner words, invokes
+the actual import CLI, compares permitted source spelling/reading/sense
+tuples and checks exact-form candidates. Only counts, hashes and license
+metadata are reported; the extract and pack are deleted. The separate CI
+job obtains the exact pinned archive; normal runtime and npm tests stay
+offline. Pin refresh must be deliberate. The digest does not replace
+publisher authenticity review or a human linguistic review.

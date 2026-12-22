@@ -242,3 +242,50 @@ test('audit: old schema profile does not silently accept new rich-only IDs',()=>
 test('audit: CLI rejects directory instead of reading it',()=>{
  assert.equal(cli('cli.cjs',['--file',root,'--rich']).status,2);
 });
+
+test('dictionary pack data boundary rejects getters, custom iterators, holes and hidden fields without invoking behavior',()=>{
+ const {pack}=convert(synthetic,['900000001'],syntheticSource);
+ let called=false;
+ const mutate=[
+   p=>{p.entries[Symbol.iterator]=function*(){called=true;yield* [];};},
+   p=>{Object.defineProperty(p.entries,'0',{enumerable:true,get(){called=true;return pack.entries[0];}});},
+   p=>{delete p.entries[0];},
+   p=>{Object.defineProperty(p.entries[0],'reading',{enumerable:true,get(){called=true;return 'こうご';}});},
+   p=>{Object.defineProperty(p.source,'version',{enumerable:true,get(){called=true;return syntheticSource.version;}});},
+   p=>{Object.defineProperty(p.entries[0].glosses[0],'text',{enumerable:true,get(){called=true;return 'bad';}});},
+   p=>{p.entries[0].posTags[Symbol.iterator]=function*(){called=true;yield 'n';};},
+   p=>{Object.defineProperty(p,'hidden',{value:true});},
+   p=>{p.entries[0].usageTags.kana.extra=true;},
+   p=>{p.entries[0].glosses[0][Symbol('hidden')]=1;}
+ ];
+ for(const change of mutate){const p=structuredClone(pack);change(p);assert.throws(()=>validatePack(p),TypeError);assert.throws(()=>b.createAnalyzer({dictionaryPack:p}),TypeError);}
+ const opts={};Object.defineProperty(opts,'dictionaryPack',{enumerable:true,get(){called=true;return pack;}});assert.throws(()=>b.createAnalyzer(opts),TypeError);assert.equal(called,false);
+ assert.deepEqual(validatePack(pack),pack);
+});
+
+test('upstream blank glosses are counted and omitted; no blank pack or synthetic translation is emitted',()=>{
+ const raw=structuredClone(synthetic);
+ raw.words[0].sense[0].gloss.push({lang:'spa',text:''},{lang:'eng',text:'   '});
+ const result=convert(raw,['900000001'],syntheticSource,'both');
+ assert.equal(result.report.skippedBlankGlosses,2);
+ assert.ok(result.pack.entries.every(e=>e.glosses.every(g=>g.text.trim())));
+ raw.words[0].sense[0].gloss=[{lang:'spa',text:''}];
+ assert.equal(convert(raw,['900000001'],syntheticSource).report.skippedSensesWithoutGloss,1);
+ const pack=structuredClone(result.pack);pack.entries[0].glosses[0].text=' ';
+ assert.throws(()=>validatePack(pack),/invalid dictionary gloss/);
+ raw.words[0].sense[0].gloss=[{lang:'spa',text:'\u0000'}];
+ assert.throws(()=>convert(raw,['900000001'],syntheticSource),/invalid gloss/);
+});
+
+test('snapshot source-pair auditor detects false sense, false reading and omissions',()=>{
+ const {audit}=require('../scripts/check-jmdict-snapshot.cjs');
+ const {pack}=convert(synthetic,['900000001'],syntheticSource,'spa'),ids=new Set(['900000001']);
+ audit(synthetic,pack,ids);
+ for(const mutate of [
+  p=>p.entries.pop(),
+  p=>{p.entries[0].reading='おつご';},
+  p=>{p.entries[0].senseIndex=2;},
+  p=>{p.entries[0].glosses[0].text='incorrect';},
+  p=>{p.entries[0].posTags=['v1'];}
+ ]){const p=structuredClone(pack);mutate(p);assert.throws(()=>audit(synthetic,p,ids));}
+});

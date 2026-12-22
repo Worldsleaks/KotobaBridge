@@ -4,15 +4,23 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.5.1**
+**Japanese text analysis for immersive learning · v0.5.2**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.2-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.5.2 — Real-dictionary validation and data integrity
+
+- Pin a separately licensed upstream Spanish JMdict-simplified release archive by exact size and SHA-256. A dedicated CI job checks a deterministic selection of beginner words, spelling/reading restrictions, Spanish gloss preservation and exact-form candidate lookup.
+- Harden the dictionary pack boundary against sparse, accessor-backed and customized data arrays/records. Omit and report upstream blank translations; never invent a translation.
+- No dictionary is bundled or distributed, no new runtime dependency or automatic downloads, and the original authored catalogue, course mapping, schema versions and v1 contract are unchanged.
+
+[Deep scan and reproducible snapshot smoke](docs/AUDIT-0.5.2.md) · [Dictionary contract](docs/DICTIONARIES.md)
 
 ## 0.5.1 — Reading and morphology quality
 
@@ -65,7 +73,7 @@ node cli.cjs --rich-info
 
 [Rich contract](docs/RICH-ANALYSIS.md) · [Dictionary importer](docs/DICTIONARIES.md) · [Linguistic methodology](docs/LINGUISTIC-SOURCES.md) · [Deep scan](docs/AUDIT-0.2.0.md)
 
-Rich candidates are not a contextual parse or resolved meaning; overlapping candidates deliberately remain unresolved. The rich API itself does not map IDs to progress; the separate 0.3.0 course API provides topic associations. Importer validated on synthetic fixtures, not a live upstream full dictionary.
+Rich candidates are not a contextual parse or resolved meaning; overlapping candidates deliberately remain unresolved. The rich API itself does not map IDs to progress; the separate 0.3.0 course API provides topic associations. Importer covered by synthetic fixtures and a separate pinned Spanish snapshot smoke; only selected entries are imported, not the full dictionary.
 
 ## 0.1.0 — Text analysis foundation (preserved interface)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 — 2026-12-22
+
+- Dedicated release-pinned Spanish JMdict smoke: cryptographic archive verification, bounded member extraction, deterministic beginner-word selection and comparison of source restriction tuples against exact dictionary candidates.
+- Hotfix: snapshot and validate plain own enumerable data, dense bounded arrays and glosses; reject accessor-backed or customized inputs at the external pack boundary.
+- Hotfix: count and omit blank upstream translations and reject blank runtime glosses.
+- Authored lexicon and course mapping unchanged; no third-party dictionary data distributed. [Audit](docs/AUDIT-0.5.2.md).
+
 ## 0.5.1 — 2026-12-22
 
 - Split 何 candidate readings and add the alternative reading of 日本, preserving sense IDs and v1 behavior.

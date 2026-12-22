@@ -2,7 +2,7 @@
 const authored=require('./rich-lexicon.cjs');
 const legacy=require('./lexicon.cjs');
 const {generate}=require('./morphology.cjs');
-const {validatePack,MAX_SURFACE,plainObject}=require('./dictionary.cjs');
+const {validatePack,MAX_SURFACE,shape}=require('./dictionary.cjs');
 const RICH_SCHEMA_VERSION='2.0.0', MAX_TOKENS_PER_MATCH=16,MAX_MATCHES=4000,MAX_CANDIDATES=12000,MAX_SURFACE_CANDIDATES=64, MAX_RESULT_CANDIDATE_CHARS=4_000_000;
 function emptyUsage(){return {kanji:[],kana:[],misc:[],field:[],dialect:[]};}
 const SOURCE=Object.freeze({
@@ -107,8 +107,7 @@ function createRichAPI(analyze){
    return run(text,options,baseCompiled);
  }
  function createAnalyzer(options){
-   if(!plainObject(options)||Object.keys(options).length!==1||!Object.hasOwn(options,'dictionaryPack'))throw new TypeError('expected only dictionaryPack option');
-   const {dictionaryPack}=options;
+   const {dictionaryPack}=shape(options,['dictionaryPack'],'analyzer options');
    if(dictionaryPack===undefined)throw new TypeError('dictionaryPack is required; use analyzeRich for the authored lexicon');
    const compiled=compile(dictionaryPack);
    return Object.freeze({analyzeRich:(text,options)=>run(text,options,compiled)});

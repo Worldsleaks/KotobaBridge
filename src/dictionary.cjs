@@ -12,8 +12,27 @@ const CONVERTER_URL='https://github.com/scriptin/jmdict-simplified';
 const ATTRIBUTION='JMdict, James William Breen and the Electronic Dictionary Research and Development Group (EDRDG); converted from JMdict-simplified JSON. Adaptation: explicitly selected entries, permitted writing/reading pairs and glosses; omitted other fields and senses without selected languages.';
 const JAPANESE=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 function plainObject(o){return o!==null && typeof o==='object'&&!Array.isArray(o)&&(Object.getPrototypeOf(o)===Object.prototype||Object.getPrototypeOf(o)===null);}
+// Pack API accepts data, not behavior. Snapshot only enumerable own values;
+// do not invoke getters, custom iterators, or accept gaps/hidden properties.
 function shape(o,keys,label){
- if(!plainObject(o)||Object.keys(o).length!==keys.length||keys.some(k=>!Object.hasOwn(o,k))) throw new TypeError('invalid '+label+' fields');
+ if(!plainObject(o)||Reflect.ownKeys(o).length!==keys.length)throw new TypeError('invalid '+label+' fields');
+ const copy=Object.create(null);
+ for(const k of keys){
+   const d=Object.getOwnPropertyDescriptor(o,k);
+   if(!d?.enumerable||!Object.hasOwn(d,'value'))throw new TypeError('invalid '+label+' fields');
+   copy[k]=d.value;
+ }
+ return copy;
+}
+function dataArray(v,max,label,allowEmpty=false){
+ if(!Array.isArray(v)||v.length>max||(!allowEmpty&&!v.length)||Reflect.ownKeys(v).length!==v.length+1)throw new TypeError('invalid '+label);
+ const copy=[];
+ for(let i=0;i<v.length;i++){
+   const d=Object.getOwnPropertyDescriptor(v,String(i));
+   if(!d?.enumerable||!Object.hasOwn(d,'value'))throw new TypeError('invalid '+label);
+   copy.push(d.value);
+ }
+ return copy;
 }
 function goodText(s,max){
  if(typeof s!=='string'||!s.length||s.length>max||/[\u0000-\u001f\u007f]/u.test(s))return false;
@@ -29,31 +48,31 @@ function sourceFor(sha,version){
   licenseUrl:LICENSE_URL,licenseStatementUrl:LICENSE_STATEMENT,attribution:ATTRIBUTION};
 }
 function tags(v,name,allowEmpty=false){
- if(!Array.isArray(v)||(!allowEmpty&&!v.length)||v.length>32||v.some(x=>typeof x!=='string'||!/^[-a-zA-Z0-9]{1,32}$/.test(x))||new Set(v).size!==v.length)throw new TypeError('invalid '+name);
- return [...v];
+ const list=dataArray(v,32,name,allowEmpty);
+ if(list.some(x=>typeof x!=='string'||!/^[-a-zA-Z0-9]{1,32}$/.test(x))||new Set(list).size!==list.length)throw new TypeError('invalid '+name);
+ return list;
 }
 function usageTags(o){
- const keys=['kanji','kana','misc','field','dialect'];shape(o,keys,'usageTags');
+ const keys=['kanji','kana','misc','field','dialect'];o=shape(o,keys,'usageTags');
  return Object.fromEntries(keys.map(k=>[k,tags(o[k],k,true)]));
 }
 function validatePack(pack){
- shape(pack,['schemaVersion','source','entries'],'dictionary pack');
+ pack=shape(pack,['schemaVersion','source','entries'],'dictionary pack');
  if(pack.schemaVersion!=='1.0.0')throw new TypeError('unsupported dictionary pack schemaVersion');
- if(!plainObject(pack.source))throw new TypeError('invalid dictionary source');
- const source=sourceFor(pack.source.sourceSha256,pack.source.version);
- shape(pack.source,Object.keys(source),'dictionary source');
- for(const k of Object.keys(source))if(pack.source[k]!==source[k])throw new TypeError('dictionary source metadata mismatch: '+k);
- if(!Array.isArray(pack.entries)||!pack.entries.length||pack.entries.length>MAX_PACK_ENTRIES)throw new TypeError('dictionary pack entries outside supported bounds');
+ const supplied=shape(pack.source,Object.keys(sourceFor('0'.repeat(64),'shape')),'dictionary source');
+ const source=sourceFor(supplied.sourceSha256,supplied.version);
+ for(const k of Object.keys(source))if(supplied[k]!==source[k])throw new TypeError('dictionary source metadata mismatch: '+k);
+ const rawEntries=dataArray(pack.entries,MAX_PACK_ENTRIES,'dictionary pack entries');
  const seen=new Set(), senses=new Map(), entries=[];let textChars=0;
- for(const e of pack.entries){
-   shape(e,['entryId','senseIndex','form','reading','posTags','glosses','usageTags'],'dictionary entry');
+ for(const raw of rawEntries){
+   const e=shape(raw,['entryId','senseIndex','form','reading','posTags','glosses','usageTags'],'dictionary entry');
    if(typeof e.entryId!=='string'||!/^[1-9][0-9]{0,11}$/.test(e.entryId)||
       !Number.isSafeInteger(e.senseIndex)||e.senseIndex<1||e.senseIndex>1000||
-      !surface(e.form)||!kana(e.reading)||!Array.isArray(e.glosses)||!e.glosses.length||e.glosses.length>16)
+      !surface(e.form)||!kana(e.reading))
       throw new TypeError('invalid dictionary entry values');
-   const glosses=e.glosses.map(g=>{
-     shape(g,['lang','text'],'dictionary gloss');
-     if(!['spa','eng'].includes(g.lang)||!goodText(g.text,512))throw new TypeError('invalid dictionary gloss');
+   const glosses=dataArray(e.glosses,16,'dictionary glosses').map(raw=>{
+     const g=shape(raw,['lang','text'],'dictionary gloss');
+     if(!['spa','eng'].includes(g.lang)||(!goodText(g.text,512)||!g.text.trim()))throw new TypeError('invalid dictionary gloss');
      return {lang:g.lang,text:g.text};
    });
    if(new Set(glosses.map(g=>g.lang+'\0'+g.text)).size!==glosses.length)throw new TypeError('duplicate dictionary gloss');
@@ -72,4 +91,4 @@ function validatePack(pack){
  }
  return {schemaVersion:'1.0.0',source,entries};
 }
-module.exports={MAX_PACK_ENTRIES,MAX_SURFACE,sourceFor,validatePack,surface,kana,goodText,plainObject,tags};
+module.exports={MAX_PACK_ENTRIES,MAX_SURFACE,sourceFor,validatePack,surface,kana,goodText,plainObject,tags,shape};

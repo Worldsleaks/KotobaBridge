@@ -18,3 +18,21 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm run check
       - run: npm pack --dry-run --json
+  spanish-dictionary-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 test/check-jmdict-archive.py
+      - name: Validate pinned Spanish JMdict snapshot (ephemeral, no data artifacts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(mktemp "$RUNNER_TEMP/kb-jmdict.XXXXXX.zip")"
+          trap 'rm -f "$archive"' EXIT
+          url="$(node -p "require('./test/jmdict-snapshot.json').url")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --max-filesize 2000000 -o "$archive" "$url"
+          python3 scripts/check-jmdict-snapshot.py "$archive"

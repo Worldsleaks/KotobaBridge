@@ -46,7 +46,7 @@ function convert(data,selectedIds,source,language='spa'){
  for(const w of data.words){
    if(w&&ids.has(w.id)){if(selected.has(w.id))throw new TypeError('duplicate selected source word');selected.set(w.id,w);}
  }
- const entries=[],notImportedIds=[];let skippedUnsupportedPairs=0,skippedSensesWithoutGloss=0;
+ const entries=[],notImportedIds=[];let skippedUnsupportedPairs=0,skippedSensesWithoutGloss=0,skippedBlankGlosses=0;
  for(const id of selectedIds){
    const w=selected.get(id);if(!w)throw new TypeError('selected JMdict ID not found: '+id);
    const kanjiRecords=records(w.kanji,'kanji',128,true);
@@ -66,7 +66,11 @@ function convert(data,selectedIds,source,language='spa'){
      const senseUsage={misc:tags(s.misc,'misc',true),field:tags(s.field,'field',true),dialect:tags(s.dialect,'dialect',true)};
      const glosses=[];
      for(const g of records(s.gloss,'sense gloss',128,true)){
-       if(!g||typeof g.lang!=='string'||!goodText(g.text,512))throw new TypeError('invalid gloss');
+       if(!g||typeof g.lang!=='string'||typeof g.text!=='string')throw new TypeError('invalid gloss');
+       // Upstream may emit an empty translation for an otherwise valid sense.
+       // Count and omit blank text; never publish an empty translation.
+       if(g.text===''||(goodText(g.text,512)&&!g.text.trim())){skippedBlankGlosses++;continue;}
+       if(!goodText(g.text,512))throw new TypeError('invalid gloss');
        if((language==='both'?['spa','eng'].includes(g.lang):g.lang===language)&&!glosses.some(x=>x.lang===g.lang&&x.text===g.text))glosses.push({lang:g.lang,text:g.text});
      }
      if(!glosses.length){skippedSensesWithoutGloss++;continue;}
@@ -87,7 +91,7 @@ function convert(data,selectedIds,source,language='spa'){
    if(entries.length===before)notImportedIds.push(id);
  }
  const pack=validatePack({schemaVersion:'1.0.0',source,entries});
- return {pack,report:{selectedIds:selectedIds.length,entries:pack.entries.length,notImportedIds,skippedUnsupportedPairs,skippedSensesWithoutGloss}};
+ return {pack,report:{selectedIds:selectedIds.length,entries:pack.entries.length,notImportedIds,skippedUnsupportedPairs,skippedSensesWithoutGloss,skippedBlankGlosses}};
 }
 function main(args){
  const allowed=['--input','--ids','--sha256','--version','--out','--language'];

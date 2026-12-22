@@ -8,6 +8,7 @@
 | 0.4.0 (complete, limited) | Context practice | Explicit candidate selection, minimal topic request, optional due/new canonical reinforcement; verified transfer from arbitrary text remains a later goal |
 | 0.5.0 (complete, limited) | Local reader projection | Strict UTF-8, lossless exact spans, conservative/selected furigana, safe renderer guidance; OCR and physical-device UI tests deferred |
 | 0.5.1 (complete, limited) | Linguistic and reader quality | Targeted sourced reading fixes, independent paradigm vectors, selection hardening; real dictionary sample, independent human review and reader accessibility validation remain open |
+| 0.5.2 (selected-data quality) | Pinned Spanish dictionary smoke | Verify selected real-data restriction/reading pairs and runtime pack data integrity; full import, contextual parsing and human review remain outside scope |
 | 0.6.0 | Subtitle import | Time-aligned original or licensed content, bounded parsing, private local review |
 | 0.7.0 | Immersive content | Godot build-time JSON packs, optional in-game contextual help, offline game-native validation |
 | 1.0.0 | Consolidation | Documented licensing, external linguistic review, stable interop, measured coverage and platform tests |

@@ -49,8 +49,10 @@ attribution requirements. The optional adapter targets the JSON representation
 described by [JMdict-simplified](https://github.com/scriptin/jmdict-simplified)
 and the [published types](https://github.com/scriptin/jmdict-simplified/blob/master/node/packages/jmdict-simplified-types/index.ts).
 No upstream dictionary data has been copied into this repository.
-The adapter and restrictions tests use explicitly fictional synthetic records;
-there has not been a live full-dictionary import or professional lexical audit.
+The offline adapter tests use explicitly fictional synthetic records. A separate
+pinned Spanish snapshot smoke verifies a small deterministic selection in CI;
+no full-dictionary import or professional lexical audit is claimed. See
+[AUDIT-0.5.2](AUDIT-0.5.2.md).
 
 Imported data must remain separately identified and licensed. The source hash
 verifies the supplied local bytes against the expected SHA-256, not their origin
