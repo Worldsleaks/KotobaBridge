@@ -79,3 +79,10 @@ export function contextHandoff(text:string,selections:ContextSelection[],metadat
 
 export const HANDOFF_MAX_BYTES:4096;
 export function parsePracticeHandoff(input:string|Uint8Array):PracticeHandoff;
+
+export const GRAMMAR_SCHEMA_VERSION:'1.0.0';
+export const GRAMMAR_MAX_UTF16:4000;
+export interface GrammarRole {role:string;surface:string;span:Span;}
+export interface GrammarSentence {span:Span;status:'matched'|'ambiguous'|'unrecognized';frame:{id:string;roles:GrammarRole[]}|null;}
+export interface GrammarAnalysis {schemaVersion:'1.0.0';engineVersion:string;sourceText:string;sentences:GrammarSentence[];limitations:string[];}
+export function analyzeGrammar(text:string):GrammarAnalysis;

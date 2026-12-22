@@ -33,7 +33,7 @@ export function analyzeRich(text:string,options?:Options):RichAnalysis;
 export function createAnalyzer(options:{dictionaryPack:DictionaryPack}):{analyzeRich:typeof analyzeRich};
 export function richLexiconInfo():RichLexiconInfo;
 
-declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff;HANDOFF_MAX_BYTES:typeof HANDOFF_MAX_BYTES;parsePracticeHandoff:typeof parsePracticeHandoff};
+declare const bridge: {VERSION:typeof VERSION;SCHEMA_VERSION:typeof SCHEMA_VERSION;MAX_UTF16:typeof MAX_UTF16;analyze:typeof analyze;listLexemes:typeof listLexemes;RICH_SCHEMA_VERSION:typeof RICH_SCHEMA_VERSION;analyzeRich:typeof analyzeRich;createAnalyzer:typeof createAnalyzer;richLexiconInfo:typeof richLexiconInfo;COURSE_SCHEMA_VERSION:typeof COURSE_SCHEMA_VERSION;analyzeCourse:typeof analyzeCourse;courseMapping:typeof courseMapping;contextRequest:typeof contextRequest;READER_SCHEMA_VERSION:typeof READER_SCHEMA_VERSION;importText:typeof importText;analyzeReader:typeof analyzeReader;SUBTITLE_SCHEMA_VERSION:typeof SUBTITLE_SCHEMA_VERSION;SUBTITLE_LIMITS:typeof SUBTITLE_LIMITS;importSubtitles:typeof importSubtitles;analyzeSubtitleCue:typeof analyzeSubtitleCue;subtitleCuesAt:typeof subtitleCuesAt;GAME_PACK_SCHEMA_VERSION:typeof GAME_PACK_SCHEMA_VERSION;GAME_PACK_LIMITS:typeof GAME_PACK_LIMITS;buildGamePack:typeof buildGamePack;HANDOFF_SCHEMA_VERSION:typeof HANDOFF_SCHEMA_VERSION;contextHandoff:typeof contextHandoff;HANDOFF_MAX_BYTES:typeof HANDOFF_MAX_BYTES;parsePracticeHandoff:typeof parsePracticeHandoff;GRAMMAR_SCHEMA_VERSION:typeof GRAMMAR_SCHEMA_VERSION;GRAMMAR_MAX_UTF16:typeof GRAMMAR_MAX_UTF16;analyzeGrammar:typeof analyzeGrammar};
 export default bridge;
 
 export interface CourseLink {matchIndex:number;candidateIndex:number;conceptIds:string[];}
@@ -81,3 +81,10 @@ export function contextHandoff(text:string,selections:ContextSelection[],metadat
 
 export const HANDOFF_MAX_BYTES:4096;
 export function parsePracticeHandoff(input:string|Uint8Array):PracticeHandoff;
+
+export const GRAMMAR_SCHEMA_VERSION:'1.0.0';
+export const GRAMMAR_MAX_UTF16:4000;
+export interface GrammarRole {role:string;surface:string;span:Span;}
+export interface GrammarSentence {span:Span;status:'matched'|'ambiguous'|'unrecognized';frame:{id:string;roles:GrammarRole[]}|null;}
+export interface GrammarAnalysis {schemaVersion:'1.0.0';engineVersion:string;sourceText:string;sentences:GrammarSentence[];limitations:string[];}
+export function analyzeGrammar(text:string):GrammarAnalysis;

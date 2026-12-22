@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge: a red bridge connecting conversation and reading" width="180">
 
-**Japanese text analysis for immersive learning · v0.8.1**
+**Japanese text analysis for immersive learning · v0.9.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.8.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.9.0 — Conservative N5 grammar frames
+
+`analyzeGrammar(text)` identifies 11 bounded whole-clause grammar frame types using exact authored lexical slots and contextual particles. Each matched role carries original UTF-16/code-point spans; unsupported or ambiguous clauses abstain. No automatic course links, correction, grades or native pack changes. [Grammar guide](docs/GRAMMAR.md) · [Audit](docs/AUDIT-0.9.0.md).
 
 ## 0.8.1 — Strict portable wire boundary
 

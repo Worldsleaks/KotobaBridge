@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 — 2026-12-22
+
+- Add opt-in conservative N5 whole-clause grammar frame analysis, exact original spans and role labels, 11 frame types, explicit abstention, 4,000 UTF-16 boundary and JSON schema. Existing lexical, reader, handoff and native pack contracts unchanged. [Audit](docs/AUDIT-0.9.0.md).
+
 ## 0.8.1 — 2026-12-22
 
 - Strict bounded UTF-8/JSON handoff decoding, duplicate decoded-key rejection, canonical concept ordering and sanitized parse errors; original handoff and native pack shapes unchanged. [Audit](docs/AUDIT-0.8.1.md).

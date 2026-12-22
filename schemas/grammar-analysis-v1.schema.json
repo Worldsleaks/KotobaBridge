@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KotobaBridge conservative grammar analysis v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "sourceText",
+    "sentences",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "engineVersion": {
+      "type": "string"
+    },
+    "sourceText": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "sentences": {
+      "type": "array",
+      "maxItems": 4000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "span",
+          "status",
+          "frame"
+        ],
+        "properties": {
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utf16Start",
+              "utf16End",
+              "codePointStart",
+              "codePointEnd"
+            ],
+            "properties": {
+              "utf16Start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4000
+              },
+              "utf16End": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4000
+              },
+              "codePointStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4000
+              },
+              "codePointEnd": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4000
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "ambiguous",
+              "unrecognized"
+            ]
+          },
+          "frame": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "roles"
+                ],
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "identity",
+                      "location-identification",
+                      "location-question",
+                      "nominal-link",
+                      "i-adjective-noun",
+                      "na-adjective-noun",
+                      "destination",
+                      "direct-object",
+                      "action-location",
+                      "existence-animate",
+                      "existence-inanimate"
+                    ]
+                  },
+                  "roles": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 9,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "role",
+                        "surface",
+                        "span"
+                      ],
+                      "properties": {
+                        "role": {
+                          "type": "string"
+                        },
+                        "surface": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "span": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "utf16Start",
+                            "utf16End",
+                            "codePointStart",
+                            "codePointEnd"
+                          ],
+                          "properties": {
+                            "utf16Start": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4000
+                            },
+                            "utf16End": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4000
+                            },
+                            "codePointStart": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4000
+                            },
+                            "codePointEnd": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4000
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "matched"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "frame": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "roles"
+                  ],
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "identity",
+                        "location-identification",
+                        "location-question",
+                        "nominal-link",
+                        "i-adjective-noun",
+                        "na-adjective-noun",
+                        "destination",
+                        "direct-object",
+                        "action-location",
+                        "existence-animate",
+                        "existence-inanimate"
+                      ]
+                    },
+                    "roles": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 9,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "role",
+                          "surface",
+                          "span"
+                        ],
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "surface": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "span": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "utf16Start",
+                              "utf16End",
+                              "codePointStart",
+                              "codePointEnd"
+                            ],
+                            "properties": {
+                              "utf16Start": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4000
+                              },
+                              "utf16End": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4000
+                              },
+                              "codePointStart": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4000
+                              },
+                              "codePointEnd": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4000
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "frame": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
