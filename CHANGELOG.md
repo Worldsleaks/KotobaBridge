@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0 — 2026-12-23
+
+- Twelve authored adjacent sentence pairs covering explicit discourse connectors, anaphoric candidates, location references, question/reply fragments and omitted objects. Speaker-aware links and original offsets; no inferred truth or automatic handoff.
+
 ## 0.24.1 — 2026-12-23
 
 - Six explicit contrast controls; conservative abstention on orphan question punctuation across line breaks. Ten ambiguous surfaces retained; 502 negative mutations and 256 exact differential passages.

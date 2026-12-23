@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.24.1**
+**Japanese text analysis for immersive learning · v0.25.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.24.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.25.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.25.0 — Adjacent discourse context
+
+Twelve authored adjacent sentence pairs covering explicit discourse connectors, anaphoric candidates, location references, question/reply fragments and omitted objects. Speaker-aware links and original offsets; no inferred truth or automatic handoff. [Contract](docs/DISCOURSE-CONTEXT.md).
 
 ## 0.24.1 — Uncertainty and alternative interpretation audit
 

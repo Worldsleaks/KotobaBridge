@@ -50,7 +50,7 @@ test('overlap and ambiguity remain unresolved; explicit user-selected candidate 
  assert.deepEqual(kb.analyzeReader(s,{furigana:'selected',selections:[]}).segments.map(x=>x.annotation),[null]);
 });
 test('reader respects caller profiles and returns new independent data',async()=>{
- const esm=await import('../index.js');assert.equal(esm.VERSION,'0.24.1');assert.equal(esm.READER_SCHEMA_VERSION,'1.0.0');assert.equal(esm.importText('病院'),'病院');
+ const esm=await import('../index.js');assert.equal(esm.VERSION,'0.25.0');assert.equal(esm.READER_SCHEMA_VERSION,'1.0.0');assert.equal(esm.importText('病院'),'病院');
  const s='自転車',options={furigana:'unambiguous',profile:{schemaVersion:'1.0.0',knownLexemeIds:['kb.lex.jitensha']}};
  const r=esm.analyzeReader(s,options),copy=kb.analyzeReader(s,options);assert.deepEqual(r,copy);assert.equal(r.course.analysis.base.tokens[0].profileState,'known');
  r.segments[0].annotation.reading='invalid';r.course.analysis.matches[0].candidates[0].surfaceReading='invalid';assert.notEqual(copy.segments[0].annotation.reading,'invalid');assert.deepEqual(copy,kb.analyzeReader(s,options));
