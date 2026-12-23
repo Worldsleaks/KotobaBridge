@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0 — 2026-12-23
+
+- Ten exact authored ambiguous surfaces with temporal/subject attachment and connector-role alternatives; 62 existing scoped examples project one reviewed reading. Original Unicode spans, no ranking or factual inference.
+
 ## 0.23.1 — 2026-12-23
 
 - 62 exact surfaces. Distinguish negative permission, positive prohibition/obligation and positive/negative possibility; abstain on explicitly marked questions and unsupported scope. 496 negative mutations and 256 exact differential passages.

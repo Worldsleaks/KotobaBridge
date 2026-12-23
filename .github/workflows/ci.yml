@@ -386,6 +386,8 @@ jobs:
       - run: python test/check-syntax-schema.py
       - run: python test/build-semantic-schema.py --check
       - run: python test/check-semantic-schema.py
+      - run: python test/build-hypotheses-schema.py --check
+      - run: python test/check-hypotheses-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5
