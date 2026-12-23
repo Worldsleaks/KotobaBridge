@@ -28,3 +28,16 @@ t('0.26 abstains on questions, unknowns, quote, soft fragments and unrelated top
  a.throws(()=>run(['あ。'.repeat(65),'a']),/budget/);a.throws(()=>run(['\ud800','a']));
 });
 module.exports={source,run};
+t('0.26.1 malformed boundary mutations and skipped turns cannot connect reviewed blocks',()=>{
+ const inv=variantInventory();
+ for(const {surface} of inv.single)for(const text of ['？'+surface+'。',surface+'！？','「'+surface+'」',surface+'と思います。'])
+  a.ok(run([text,'a']).units.every(q=>q.status!=='reviewed'),text);
+ for(const {surfaces:[left,right]} of inv.composite){
+  for(const rows of [[[left+'。','a'],['。','a'],[right+'。','a']],[[left+'？','a'],[right+'。','a']],[[left+'。','a'],['？'+right+'。','a']]])
+   a.ok(run(...rows).units.every(q=>q.refs.length===1));
+ }
+ for(const rows of [[['この店は高いです。','a'],['。','a'],['この店は高い。','a']],[['？この店は高いです。','a'],['この店は高い。','a']],[['この店は高いです','a'],['この店は高い。','a']]])
+  a.equal(run(...rows).comparisons.length,0);
+ a.equal(run(['この店は高いです。','a'],['この店は高くなかった。','a']).comparisons[0].status,'multiple-differences');
+ a.equal(run(['未知？この店は高いです。','a'],['この店は高い。','a']).comparisons.length,1);
+});

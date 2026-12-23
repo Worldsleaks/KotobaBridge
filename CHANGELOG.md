@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.1 — 2026-12-23
+
+- Reject ignored opening punctuation; break comparisons across skipped turns and missing cross-turn stops. 6,200 negative single-form mutations, 12 composite boundary controls and 256 exact differential passages. Preserve v1 wire shape.
+
 ## 0.26.0 — 2026-12-23
 
 - 1,550 generated closed-template single-sentence forms and four reviewed two-sentence structures; compare explicit predicate, polarity, tense, comparison direction and construction across bounded same-speaker discourse.

@@ -1,6 +1,6 @@
 'use strict';
 const a=require('node:assert/strict'),path=require('node:path'),kb=require('../src/bridge.cjs'),old=require(path.resolve(process.argv[2],'src','bridge.cjs'));
-a.equal(kb.VERSION,'0.26.0');a.ok(['0.13.1','0.14.0','0.14.1','0.15.0','0.15.1'].includes(old.VERSION));
+a.equal(kb.VERSION,'0.26.1');a.ok(['0.13.1','0.14.0','0.14.1','0.15.0','0.15.1'].includes(old.VERSION));
 const phrases=['駅はどこですか','これは新しい時計です','本を読んでください','学校に行きました','大きいです','良かったです','ありがとう','何ですか','𠮷は学生です'];
 let packs=0,choices=0;
 const normalized=({engineVersion,...rest})=>rest;

@@ -19,3 +19,7 @@ The 1,550 generated forms are bounded template outputs, not individually
 native-reviewed utterances. No automatic translation, rewrite, handoff or credit.
 Use the separate existing passage packet and explicit confirmed selection for
 a practice-context handoff; report input is not a handoff.
+
+0.26.1: ignored prefix punctuation is quarantined. A skipped turn or missing
+cross-turn sentence stop breaks continuity. 1,550 × 4 negative mutations and
+12 composite boundaries are covered by regression tests.

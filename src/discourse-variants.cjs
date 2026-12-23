@@ -71,7 +71,7 @@ for(const [topic,feature,leftPlain,leftPolite,right,marker,connectors] of [
 }
 const limitations=[
  'Finite reviewed templates and lexeme combinations; matching frames describe explicit surface content, never open-ended paraphrase, actual truth, real-world identity, causation or register equivalence.',
- 'Comparisons link the nearest matching frame in an uninterrupted same-speaker reviewed block, at most three preceding units. Matching topics do not resolve demonstrative referents.',
+ 'Comparisons link the nearest matching frame in an uninterrupted same-speaker reviewed block, at most three preceding units; skipped turns and missing cross-turn stops break comparisons. Matching topics do not resolve demonstrative referents.',
  'Unknown, quoted, marked-question or inconsistent punctuation units abstain. No automatic translation, practice handoff, learning credit or mastery.'
 ];
 function analyzeDiscourseVariants(raw){
@@ -79,20 +79,22 @@ function analyzeDiscourseVariants(raw){
  const marks=text=>/^[ \t\u3000\r\n。！？!?]*/u.exec(text)[0].replace(/[ \t\u3000\r\n]/gu,'');
  for(const t of syntax.turns){const text=source.turns[t.turnIndex].text;
   for(const [si,s] of t.sentences.entries()){
-   const end=s.span.utf16End,terminal=marks(text.slice(end));
+   const start=s.span.utf16Start,end=s.span.utf16End,terminal=marks(text.slice(end));
+   const prefix=text.slice(si?t.sentences[si-1].span.utf16End:0,start).replace(/[ \t\u3000\r\n]/gu,'');
+   const validPrefix=si?/^[。！？!?]$/u.test(prefix):prefix==='';
    sentences.push({turnIndex:t.turnIndex,sentenceIndex:si,span:s.span,speaker:source.turns[t.turnIndex].speaker,
-    surface:text.slice(s.span.utf16Start,end),terminal,blocked:s.status==='quarantined'||!['','。'].includes(terminal)});
+    surface:text.slice(s.span.utf16Start,end),terminal,blocked:!validPrefix||s.status==='quarantined'||!['','。'].includes(terminal)});
   }
  }
  const ref=s=>({turnIndex:s.turnIndex,sentenceIndex:s.sentenceIndex,span:s.span}),units=[],comparisons=[],previous=new Map();
- let lastSpeaker=null;
+ let lastSpeaker=null,lastSentence=null;
  for(let i=0;i<sentences.length;i++){
   const a=sentences[i],b=sentences[i+1];let f=a.blocked?null:one.get(a.surface),refs=[ref(a)];
   if(!a.blocked&&b&&!b.blocked&&a.speaker===b.speaker&&a.terminal==='。'&&b.turnIndex-a.turnIndex<=1){
    const composite=two.get(a.surface+'\0'+b.surface);if(composite){f=composite;refs.push(ref(b));i++;}
   }
-  if(a.speaker!==lastSpeaker||!f)previous.clear();
-  lastSpeaker=a.speaker;
+  if(a.speaker!==lastSpeaker||!f||lastSentence&&(a.turnIndex-lastSentence.turnIndex>1||a.turnIndex!==lastSentence.turnIndex&&lastSentence.terminal!=='。'))previous.clear();
+  lastSpeaker=a.speaker;lastSentence=refs.length===2?b:a;
   const index=units.length;
   units.push({refs,status:f?'reviewed':a.blocked?'quarantined':'unrecognized',frame:f?{...f}:null});
   if(!f)continue;
