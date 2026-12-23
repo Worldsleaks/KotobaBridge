@@ -13,3 +13,10 @@ A single-reviewed row means one reviewed annotation, not proof of uniqueness.
 Unknown text, quoted and soft-line quarantined sentences, and marked questions
 abstain; there is no productive parser or automatic learning handoff.
 Existing semantic, syntax, register and passage contracts are unchanged.
+
+## 0.24.1 uncertainty audit
+Explicit temporal and subject context contrasts annotate the reviewed cue target
+even when only one reading is emitted. Quotative contrast examples are reviewed,
+not a new general grammar rule. An orphan question mark separated only by
+whitespace (including CR/LF) and sentence punctuation conservatively suppresses
+the preceding hypothesis. A separate textual question does not suppress it.

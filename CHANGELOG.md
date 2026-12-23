@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.1 — 2026-12-23
+
+- Six explicit contrast controls; conservative abstention on orphan question punctuation across line breaks. Ten ambiguous surfaces retained; 502 negative mutations and 256 exact differential passages.
+
 ## 0.24.0 — 2026-12-23
 
 - Ten exact authored ambiguous surfaces with temporal/subject attachment and connector-role alternatives; 62 existing scoped examples project one reviewed reading. Original Unicode spans, no ranking or factual inference.

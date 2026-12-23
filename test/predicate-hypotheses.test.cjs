@@ -30,3 +30,23 @@ t('0.24 every existing scoped annotation projects exactly; unsupported text abst
  a.throws(()=>run('あ。'.repeat(65)),/budget/);a.throws(()=>run('\ud800'));
 });
 module.exports={gold,source,run};
+t('0.24.1 explicit alternative contrasts and conservative orphan question punctuation',()=>{
+ const controls=[
+ ['明日来る人に、今日電話します','今日','noun-modification',1],
+ ['今日、明日来る人に電話します','今日','noun-modification',1],
+ ['母が、私が作った料理を食べます','母が','noun-modification',1],
+ ['私が、母が作った料理を食べます','母が','noun-modification',0],
+ ['先生が来たと母が言いました','と','reported-content',null],
+ ['先生が来るって母が言いました','って','reported-content',null]
+ ];
+ for(const [text,cue,relation,cueTarget] of controls){const q=run(text)[0];a.equal(q.status,'single-reviewed',text);a.equal(text.slice(q.cue.utf16Start,q.cue.utf16End),cue);a.deepEqual(q.hypotheses,[{from:0,to:1,relation,cueTarget}]);}
+ const surfaces=[...gold.map(q=>q[0]),...controls.map(q=>q[0]),...semanticInventory().map(q=>q.surface)];
+ let n=0;for(const s of surfaces){for(const end of ['\n？','\r\n？','。\n？','\n。？','　\n ?']){a.ok(run(s+end).every(q=>q.hypotheses.length===0),s+end);n++;}
+  // A real subsequent question must not invalidate prior evidence.
+  a.ok(run(s+'。\n別の文？')[0].hypotheses.length>0,s);
+ }a.equal(n,390);
+});
+t('0.24.1 malformed disambiguating controls remain uninterpreted',()=>{
+ for(const s of ['明日来る人に、今日電話します','今日、明日来る人に電話します','母が、私が作った料理を食べます','私が、母が作った料理を食べます','先生が来たと母が言いました','先生が来るって母が言いました'])
+ for(const bad of ['未知'+s,s+'と思います','「'+s+'」','もし\n'+s,s+'か',s+'？',s+'ですでした'])a.ok(run(bad).every(q=>q.hypotheses.length===0),bad);
+});

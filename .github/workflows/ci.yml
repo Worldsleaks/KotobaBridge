@@ -350,6 +350,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/semantic-parity.cjs .semantic-regression-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 086cec07e5aa030d23c8b9c3aca5db1c2e04750f
+          path: .hypotheses-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .hypotheses-regression-baseline rev-parse HEAD)" = 086cec07e5aa030d23c8b9c3aca5db1c2e04750f
+        if: matrix.node == 22
+      - run: node test/hypotheses-parity.cjs .hypotheses-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

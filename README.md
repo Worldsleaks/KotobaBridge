@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.24.0**
+**Japanese text analysis for immersive learning · v0.24.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.24.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.24.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.24.1 — Uncertainty and alternative interpretation audit
+
+Six explicit contrast controls; conservative abstention on orphan question punctuation across line breaks. Ten ambiguous surfaces retained; 502 negative mutations and 256 exact differential passages. [Contract](docs/PREDICATE-HYPOTHESES.md) · [Audit](docs/AUDIT-0.24.1.md).
 
 ## 0.24.0 — Alternative predicate hypotheses
 
