@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.25.1**
+**Japanese text analysis for immersive learning · v0.26.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.25.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.26.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.26.0 — Closed-template discourse variants
+
+1,550 generated closed-template single-sentence forms and four reviewed two-sentence structures; compare explicit predicate, polarity, tense, comparison direction and construction across bounded same-speaker discourse. [Contract](docs/DISCOURSE-VARIANTS.md).
 
 ## 0.25.1 — Discourse boundary and reference audit
 

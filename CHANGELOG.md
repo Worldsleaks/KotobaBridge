@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.0 — 2026-12-23
+
+- 1,550 generated closed-template single-sentence forms and four reviewed two-sentence structures; compare explicit predicate, polarity, tense, comparison direction and construction across bounded same-speaker discourse.
+
 ## 0.25.1 — 2026-12-23
 
 - Six additional explicit reference/ellipsis controls (18 reviewed pairs total). Reject orphan punctuation or ignored prefixes at adjacency boundaries; 228 negative mutations and 256 exact differential passages.

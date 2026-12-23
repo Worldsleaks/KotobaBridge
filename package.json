@@ -1,6 +1,6 @@
 {
   "name": "@worldsleaks/kotobabridge",
-  "version": "0.25.1",
+  "version": "0.26.0",
   "description": "Local-first Japanese text segmentation and evidence-aware learning bridge",
   "license": "MIT",
   "type": "module",
@@ -47,7 +47,8 @@
     "./compound-syntax-schema": "./schemas/compound-syntax-v1.schema.json",
     "./semantic-scope-schema": "./schemas/semantic-scope-v1.schema.json",
     "./predicate-hypotheses-schema": "./schemas/predicate-hypotheses-v1.schema.json",
-    "./discourse-context-schema": "./schemas/discourse-context-v1.schema.json"
+    "./discourse-context-schema": "./schemas/discourse-context-v1.schema.json",
+    "./discourse-variants-schema": "./schemas/discourse-variants-v1.schema.json"
   },
   "main": "./src/bridge.cjs",
   "types": "./index.d.ts",
@@ -62,7 +63,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "demo": "node cli.cjs --text '\u3053\u308c\u306f\u79c1\u306e\u65b0\u3057\u3044\u81ea\u8ee2\u8eca\u3067\u3059\u3002'",
-    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/consumer.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader-session.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --check src/editorial.cjs && node --check scripts/editorial.cjs && node --check src/passage.cjs && node --check src/corpus.cjs && node --check src/editorial-patterns.cjs && node --check src/editorial-context.cjs && node --check src/context-disambiguation.cjs && node --check src/grammar-register.cjs && node --check src/compound-syntax.cjs && node --check src/semantic-scope.cjs && node --check src/predicate-hypotheses.cjs && node --check src/discourse-context.cjs && node --test test/*.test.cjs"
+    "check": "node --check src/bridge.cjs && node --check src/game-pack.cjs && node --check src/grammar.cjs && node --check src/dialogue.cjs && node --check src/consumer.cjs && node --check src/handoff.cjs && node --check src/game-pack-json.cjs && node --check scripts/build-game-pack.cjs && node --check src/course.cjs && node --check src/text-input.cjs && node --check src/subtitles.cjs && node --check src/reader-session.cjs && node --check src/reader.cjs && node --check src/rich.cjs && node --check src/morphology.cjs && node --check scripts/import-jmdict.cjs && node --check cli.cjs && node --check src/editorial.cjs && node --check scripts/editorial.cjs && node --check src/passage.cjs && node --check src/corpus.cjs && node --check src/editorial-patterns.cjs && node --check src/editorial-context.cjs && node --check src/context-disambiguation.cjs && node --check src/grammar-register.cjs && node --check src/compound-syntax.cjs && node --check src/semantic-scope.cjs && node --check src/predicate-hypotheses.cjs && node --check src/discourse-context.cjs && node --check src/discourse-variants.cjs && node --test test/*.test.cjs"
   },
   "files": [
     "src",

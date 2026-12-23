@@ -412,6 +412,8 @@ jobs:
       - run: python test/check-hypotheses-schema.py
       - run: python test/build-discourse-schema.py --check
       - run: python test/check-discourse-schema.py
+      - run: python test/build-variants-schema.py --check
+      - run: python test/check-variants-schema.py
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5
