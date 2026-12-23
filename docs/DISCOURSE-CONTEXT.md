@@ -15,3 +15,11 @@ claims of causation, correctness, actual events or speaker belief.
 Unknown examples, unsafe boundaries and quoted regions abstain. A reviewed
 relation is editorial only, not a general discourse parser, or exhaustive
 resolution. No handoff, automatic learning credit or legacy API changes.
+
+## 0.25.1 audit
+Six contrast pairs include explicitly repeated names or objects, additional
+fragment answers and object omissions. A full contiguous terminator run must
+be valid; mixed punctuation, ignored leading punctuation and orphan question
+marks cannot establish a relationship. A single ordinary question mark on a
+different real sentence does not suppress valid earlier links. Explicit
+reference tags surface repetition in a reviewed pair, not identity proof.

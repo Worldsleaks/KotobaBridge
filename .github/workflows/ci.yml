@@ -361,6 +361,17 @@ jobs:
         if: matrix.node == 22
       - run: node test/hypotheses-parity.cjs .hypotheses-regression-baseline
         if: matrix.node == 22
+      - uses: actions/checkout@v4
+        if: matrix.node == 22
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 99fbdcef380021955bfab3d24f83e0eaa387c055
+          path: .discourse-regression-baseline
+          persist-credentials: false
+      - run: test "$(git -C .discourse-regression-baseline rev-parse HEAD)" = 99fbdcef380021955bfab3d24f83e0eaa387c055
+        if: matrix.node == 22
+      - run: node test/discourse-parity.cjs .discourse-regression-baseline
+        if: matrix.node == 22
   subtitle-schema-smoke:
     runs-on: ubuntu-latest
     steps:

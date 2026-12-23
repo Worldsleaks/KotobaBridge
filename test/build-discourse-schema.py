@@ -9,7 +9,7 @@ def ar(v,lo,hi):return {'type':'array','items':v,'minItems':lo,'maxItems':hi}
 def when(spec,then):return {'if':{'properties':spec},'then':{'properties':then}}
 sp=obj({k:i(0,512) for k in ['utf16Start','utf16End','codePointStart','codePointEnd']});ref={'$ref':'#/$defs/span'}
 loc=obj({'turnIndex':i(0,7),'sentenceIndex':i(0,63),'span':ref})
-relations=['reason','contrast','sequence','anaphoric-reference','place-reference','reply-affirmation','reply-denial','answer-fragment','omitted-object']
+relations=['reason','contrast','sequence','anaphoric-reference','explicit-reference','place-reference','reply-affirmation','reply-denial','answer-fragment','omitted-object']
 pair=obj({'from':{'$ref':'#/$defs/location'},'to':{'$ref':'#/$defs/location'},'scope':en('within-turn','between-turns'),'status':en('reviewed','ambiguous','unrecognized','quarantined'),'relation':en(*relations,None),'cue':{'oneOf':[ref,c(None)]},'candidates':{**ar(ref,0,2),'uniqueItems':True}},allOf=[
  when({'status':c('reviewed')},{'relation':en(*relations),'cue':ref,'candidates':ar(ref,1,1)}),
  when({'status':c('ambiguous')},{'relation':c('anaphoric-reference'),'cue':ref,'candidates':ar(ref,2,2)}),

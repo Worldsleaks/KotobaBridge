@@ -1,6 +1,6 @@
 'use strict';
 const a=require('node:assert/strict'),path=require('node:path'),kb=require('../src/bridge.cjs'),old=require(path.resolve(process.argv[2],'src/bridge.cjs'));
-a.ok(['0.20.0','0.20.1','0.21.0'].includes(old.VERSION));a.equal(kb.VERSION,'0.25.0');
+a.ok(['0.20.0','0.20.1','0.21.0'].includes(old.VERSION));a.equal(kb.VERSION,'0.25.1');
 const texts=['写真をとります。','服をきます。','紙をきる。','色をかえる。','ここにいる。','お金がいる。','おちゃがあついです。','家にかえる。','はしです。','きる。','写真をとりますか。','未知語をとる。','「写真をとる。」','𠮷　カタカナ！？','駅はどこですか。','はい、ここです。'];
 for(let i=0;i<256;i++){
  const raw={schemaVersion:'1.0.0',passageId:'studio.'+'a'.repeat(48),turns:Array.from({length:1+i%8},(_,j)=>({id:'t'+j,speaker:'s'+(j%2),text:texts[(i+j*7+Math.floor(i/16))%texts.length]}))};

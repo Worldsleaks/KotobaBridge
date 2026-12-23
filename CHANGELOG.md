@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.1 — 2026-12-23
+
+- Six additional explicit reference/ellipsis controls (18 reviewed pairs total). Reject orphan punctuation or ignored prefixes at adjacency boundaries; 228 negative mutations and 256 exact differential passages.
+
 ## 0.25.0 — 2026-12-23
 
 - Twelve authored adjacent sentence pairs covering explicit discourse connectors, anaphoric candidates, location references, question/reply fragments and omitted objects. Speaker-aware links and original offsets; no inferred truth or automatic handoff.

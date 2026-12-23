@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.25.0**
+**Japanese text analysis for immersive learning · v0.25.1**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.25.0-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.25.1-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.25.1 — Discourse boundary and reference audit
+
+Six additional explicit reference/ellipsis controls (18 reviewed pairs total). Reject orphan punctuation or ignored prefixes at adjacency boundaries; 228 negative mutations and 256 exact differential passages. [Contract](docs/DISCOURSE-CONTEXT.md) · [Audit](docs/AUDIT-0.25.1.md).
 
 ## 0.25.0 — Adjacent discourse context
 

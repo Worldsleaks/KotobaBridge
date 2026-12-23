@@ -39,3 +39,33 @@ t('0.25 no guessed reference from near match, speaker mismatch, intervening turn
  a.equal(n,84);a.throws(()=>run(source(['あ。'.repeat(65),'a'])),/budget/);a.throws(()=>run(source(['\ud800','a'])));
 });
 module.exports={gold,source,run};
+t('0.25.1 explicit reference and omitted-object contrast controls',()=>{
+ const controls=[
+ ['昨日、田中さんと山田さんに会いました','田中さんは先生です','explicit-reference','田中さん','田中さん',false],
+ ['昨日、田中さんと山田さんに会いました','山田さんは先生です','explicit-reference','山田さん','山田さん',false],
+ ['赤い傘と青い傘を買いました','赤い傘を使いました','explicit-reference','赤い傘','赤い傘',false],
+ ['どこで晩ご飯を食べましたか','家で食べました','omitted-object','食べました','晩ご飯',true],
+ ['何時に起きましたか','七時です','answer-fragment','七時','何時',true],
+ ['今日は寒いです','だから、窓を閉めます','reason','だから','今日は寒いです',false]
+ ];
+ for(const [l,r,relation,cue,candidate,exchange] of controls){const raw=exchange?source([l+'？','a'],[r+'。','b']):source([l+'。'+r+'。','a']),q=run(raw)[0];a.equal(q.status,'reviewed');a.equal(q.relation,relation);a.equal(slice(raw,q.to,q.cue),cue);a.equal(slice(raw,q.from,q.candidates[0]),candidate);}
+});
+t('0.25.1 144 orphan/mixed punctuation and ignored prefix mutations never link',()=>{
+ const controls=[['昨日、田中さんと山田さんに会いました','田中さんは先生です',false],['昨日、田中さんと山田さんに会いました','山田さんは先生です',false],['赤い傘と青い傘を買いました','赤い傘を使いました',false],['どこで晩ご飯を食べましたか','家で食べました',true],['何時に起きましたか','七時です',true],['今日は寒いです','だから、窓を閉めます',false]];
+ let n=0;for(const [l,r,exchange] of [...gold.map(q=>[q[0],q[1],q[5]]),...controls]){
+  const m=exchange?'？':'。',raws=[
+   source([l+m+'？','a'],[r+'。',exchange?'b':'a']),
+   source([l+m+'\n？','a'],[r+'。',exchange?'b':'a']),
+   source([l+m,'a'],['？'+r+'。',exchange?'b':'a']),
+   source([l+m,'a'],['。'+r+'。',exchange?'b':'a']),
+   source([l+m,'a'],[r+'。？',exchange?'b':'a']),
+   source([l+m,'a'],[r+'。\n？',exchange?'b':'a']),
+   source([l+m+'。','a'],[r+'。',exchange?'b':'a']),
+   exchange?source([l+m,'a'],[r+'！？','b']):source([l+'。？'+r+'。','a'])
+  ];
+  for(const raw of raws){a.ok(run(raw).every(q=>q.relation===null&&q.candidates.length===0),JSON.stringify(raw));n++;}
+  // A text-bearing separate question is not an orphan mark.
+  const legitimate=exchange?source([l+m,'a'],[r+'。別の質問？','b']):source([l+m+r+'。別の質問？','a']);
+  a.ok(run(legitimate)[0].relation!==null);
+ }a.equal(n,144);
+});

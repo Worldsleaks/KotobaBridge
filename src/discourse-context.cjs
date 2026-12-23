@@ -24,6 +24,13 @@ add('田中さんは学生ですか','いいえ、違います','reply-denial','
 add('田中さんはどこですか','図書館です','answer-fragment','図書館',['どこ'],true);
 add('何を飲みましたか','お茶です','answer-fragment','お茶',['何'],true);
 add('どこで昼ご飯を食べましたか','学校で食べました','omitted-object','食べました',['昼ご飯'],true);
+// Contrasts: references explicitly repeated rather than resolved by guesswork.
+add('昨日、田中さんと山田さんに会いました','田中さんは先生です','explicit-reference','田中さん',['田中さん']);
+add('昨日、田中さんと山田さんに会いました','山田さんは先生です','explicit-reference','山田さん',['山田さん']);
+add('赤い傘と青い傘を買いました','赤い傘を使いました','explicit-reference','赤い傘',['赤い傘']);
+add('どこで晩ご飯を食べましたか','家で食べました','omitted-object','食べました',['晩ご飯'],true);
+add('何時に起きましたか','七時です','answer-fragment','七時',['何時'],true);
+add('今日は寒いです','だから、窓を閉めます','reason','だから',['今日は寒いです']);
 const limitations=[
  'Only exact adjacent authored sentence pairs; same-speaker continuation and distinct-speaker question/reply are different reviewed contexts. No skipped utterances or free-form discourse resolution.',
  'A reviewed relation or antecedent candidate is editorial support, not a truth assertion, answer correctness, causal proof or exhaustively resolved reference. Ambiguous candidates are unordered.',
@@ -38,10 +45,17 @@ function analyzeDiscourseContext(raw){
     surface:text.slice(s.span.utf16Start,s.span.utf16End),spanAt:([a,b])=>({utf16Start:s.span.utf16Start+a,utf16End:s.span.utf16Start+b,codePointStart:cp[s.span.utf16Start+a],codePointEnd:cp[s.span.utf16Start+b]})}));
  });
  const locator=r=>({turnIndex:r.turnIndex,sentenceIndex:r.sentenceIndex,span:r.span});
- const trailing=r=>/^[ \t\u3000\r\n]*([。！？!?])?/u.exec(r.text.slice(r.span.utf16End))[1]??'';
+ // Inspect the entire contiguous terminator run, not the first mark.
+ // Never infer adjacency through orphan marks or an ignored prefix.
+ const punctuation=text=>/^[ \t\u3000\r\n。！？!?]*/u.exec(text)[0].replace(/[ \t\u3000\r\n]/gu,'');
+ const trailing=r=>punctuation(r.text.slice(r.span.utf16End));
+ const cleanBoundary=(a,b,scope)=>{
+  if(scope==='within-turn')return /^[ \t\u3000\r\n]*[。！？!?][ \t\u3000\r\n]*$/u.test(a.text.slice(a.span.utf16End,b.span.utf16Start));
+  return /^[ \t\u3000\r\n。！？!?]*$/u.test(a.text.slice(a.span.utf16End))&&/^[ \t\u3000\r\n]*$/u.test(b.text.slice(0,b.span.utf16Start));
+ };
  function pair(a,b){
   const scope=a.turnIndex===b.turnIndex?'within-turn':'between-turns',blank={from:locator(a),to:locator(b),scope,status:'unrecognized',relation:null,cue:null,candidates:[]};
-  if(a.status==='quarantined'||b.status==='quarantined'){pairs.push({...blank,status:'quarantined'});return;}
+  if(a.status==='quarantined'||b.status==='quarantined'||!cleanBoundary(a,b,scope)){pairs.push({...blank,status:'quarantined'});return;}
   const entry=inventory.get(a.surface+'\0'+b.surface),same=a.speaker===b.speaker;
   if(!entry||entry.exchange!==(scope==='between-turns'&&!same)||(!entry.exchange&&!same)||
      (entry.exchange?!['','。','？','?'].includes(trailing(a)):trailing(a)!=='。')||!['','。'].includes(trailing(b))){pairs.push(blank);return;}

@@ -203,5 +203,5 @@ export interface PredicateHypothesisReview {schemaVersion:'1.0.0';kind:'editoria
 export function analyzePredicateHypotheses(source:PassageSource):PredicateHypothesisReview;
 
 export interface DiscourseSentenceRef {turnIndex:number;sentenceIndex:number;span:Span}
-export interface DiscourseContextReview {schemaVersion:'1.0.0';kind:'editorial-discourse-context-review';pairs:{from:DiscourseSentenceRef;to:DiscourseSentenceRef;scope:'within-turn'|'between-turns';status:'reviewed'|'ambiguous'|'unrecognized'|'quarantined';relation:'reason'|'contrast'|'sequence'|'anaphoric-reference'|'place-reference'|'reply-affirmation'|'reply-denial'|'answer-fragment'|'omitted-object'|null;cue:Span|null;candidates:Span[]}[];limitations:string[]}
+export interface DiscourseContextReview {schemaVersion:'1.0.0';kind:'editorial-discourse-context-review';pairs:{from:DiscourseSentenceRef;to:DiscourseSentenceRef;scope:'within-turn'|'between-turns';status:'reviewed'|'ambiguous'|'unrecognized'|'quarantined';relation:'reason'|'contrast'|'sequence'|'anaphoric-reference'|'explicit-reference'|'place-reference'|'reply-affirmation'|'reply-denial'|'answer-fragment'|'omitted-object'|null;cue:Span|null;candidates:Span[]}[];limitations:string[]}
 export function analyzeDiscourseContext(source:PassageSource):DiscourseContextReview;

@@ -1,6 +1,6 @@
 'use strict';
 const a=require('node:assert/strict'),path=require('node:path'),kb=require('../src/bridge.cjs'),old=require(path.resolve(process.argv[2],'src/bridge.cjs')),inventory=require('../src/grammar-register.cjs').registerInventory(),o=require(path.resolve(process.argv[2],'src/grammar-register.cjs')).registerInventory();
-a.equal(old.VERSION,'0.21.0');a.equal(kb.VERSION,'0.25.0');
+a.equal(old.VERSION,'0.21.0');a.equal(kb.VERSION,'0.25.1');
 const newBy=new Map(inventory.map(x=>[x.form.surface,x])),texts=o.map(x=>x.form.surface+'。').concat(['「学生だ。」','未知語です。','𠮷　カタカナ！？','駅はどこですか。','本を読んでください。']);
 for(let i=0;i<256;i++){
  const raw={schemaVersion:'1.0.0',passageId:'studio.'+'a'.repeat(48),turns:Array.from({length:1+i%8},(_,j)=>({id:'t'+j,speaker:'s'+(j%2),text:texts[(i+j*7+Math.floor(i/16))%texts.length]}))};
