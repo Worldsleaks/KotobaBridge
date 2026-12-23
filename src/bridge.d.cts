@@ -209,3 +209,12 @@ export function analyzeDiscourseContext(source:PassageSource):DiscourseContextRe
 export interface DiscourseVariantFrame {kind:'i-adjective'|'na-adjective'|'preference'|'comparison'|'discourse-relation';topic:string;feature:string;polarity:'affirmative'|'negative';tense:'nonpast'|'past';direction:'a'|'b'|null;register:'plain'|'polite'|'mixed';construction:string}
 export interface DiscourseVariantsReview {schemaVersion:'1.0.0';kind:'editorial-discourse-variants-review';units:{refs:DiscourseSentenceRef[];status:'reviewed'|'unrecognized'|'quarantined';frame:DiscourseVariantFrame|null}[];comparisons:{from:number;to:number;status:'same-reviewed-content'|'polarity-change'|'tense-change'|'reversed-direction'|'multiple-differences';differences:('polarity'|'tense'|'direction')[];formChanges:('register'|'construction')[]}[];limitations:string[]}
 export function analyzeDiscourseVariants(source:PassageSource):DiscourseVariantsReview;
+
+export interface IntegratedLearningManifest {schemaVersion:'1.0.0';kind:'integrated-learning-manifest';engine:'kotobabridge';engineVersion:string;curriculum:'kanaforge-genki-aligned-g1';curriculumVersion:'1.0.0';mappingVersion:'3.0.0';conceptIds:string[];limits:{selections:12;handoffBytes:4096}}
+export interface IntegratedLearningCandidate {index:number;turnIndex:number;span:Span;source:'lexical'|'reviewed-clause'|'reviewed-variant';conceptId:string;rule:string;label:string}
+export interface IntegratedLearningPacket {schemaVersion:'1.0.0';kind:'integrated-learning-packet';packetDigest:string;passageDigest:string;manifest:IntegratedLearningManifest;candidates:IntegratedLearningCandidate[];exposedConceptIds:string[]}
+export interface IntegratedReadingContext {schemaVersion:'1.0.0';kind:'integrated-reading-context';engineVersion:string;curriculum:'kanaforge-genki-aligned-g1';curriculumVersion:'1.0.0';mappingVersion:'3.0.0';requestId:string;createdAt:number;focusConceptIds:string[];exposedConceptIds:string[]}
+export const INTEGRATED_LEARNING_LIMITS:Readonly<{candidates:2048;selections:12;packetBytes:2097152;handoffBytes:4096}>;
+export function integratedManifest():IntegratedLearningManifest;
+export function buildLearningPacket(source:PassageSource):IntegratedLearningPacket;
+export function learningHandoff(source:PassageSource,confirmation:{schemaVersion:'1.0.0';packetDigest:string;candidateIndices:readonly number[];requestId:string;createdAt:number}):IntegratedReadingContext;

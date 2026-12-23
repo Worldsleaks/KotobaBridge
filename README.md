@@ -4,15 +4,19 @@
 
 <img src="assets/kotobabridge-logo.png" alt="KotobaBridge — illustrated Japanese bridge across a river" width="320">
 
-**Japanese text analysis for immersive learning · v0.26.1**
+**Japanese text analysis for immersive learning · v0.27.0**
 
 A small, local-first bridge between Japanese encountered in everyday life and learning software.
 
 [![MIT](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.26.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.27.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![CI](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Worldsleaks/KotobaBridge/actions/workflows/ci.yml)
 
 </div>
+
+## 0.27.0 — Integrated Learning Engine
+
+Integrated reading manifest (29 mapped concepts), local digest-bound learning packet, 91 exact reviewed clauses and existing reviewed variants, explicit concept selection, conservative possible-exposure set, and a private handoff for KanaForge 0.51.0. [Contract](docs/INTEGRATED-LEARNING.md).
 
 ## 0.26.0 — Closed-template discourse variants
 

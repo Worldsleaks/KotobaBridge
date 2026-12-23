@@ -91,3 +91,10 @@ const registerLimit:128=REGISTER_LIMITS.sentences;
 void registerReview;void registerDefault;void registerLimit;
 // @ts-expect-error a context review is not a passage source
 analyzeGrammarRegister(contextReview);
+
+const learningPacket=kb.buildLearningPacket(passageSource);
+const integratedPin:'3.0.0'=kb.integratedManifest().mappingVersion;
+const integratedHandoff=kb.learningHandoff(passageSource,{schemaVersion:'1.0.0',packetDigest:learningPacket.packetDigest,candidateIndices:[0],requestId:'00000000-0000-4000-8000-000000000001',createdAt:0});
+void [integratedPin,integratedHandoff];
+// @ts-expect-error a learning packet is not the source passage
+kb.buildLearningPacket(learningPacket);

@@ -1,6 +1,6 @@
 'use strict';
 const lexicon = require('./lexicon.cjs');
-const VERSION = '0.26.1';
+const VERSION = '0.27.0';
 const SCHEMA_VERSION = '1.0.0';
 const MAX_UTF16 = 20000;
 const MAX_PROFILE_IDS = 5000;
@@ -136,4 +136,5 @@ const {SEMANTIC_LIMITS,analyzeSemanticScope}=require("./semantic-scope.cjs");
 const {analyzePredicateHypotheses}=require("./predicate-hypotheses.cjs");
 const {analyzeDiscourseContext}=require("./discourse-context.cjs");
 const {analyzeDiscourseVariants}=require("./discourse-variants.cjs");
-module.exports=Object.freeze({VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage,...editorialContext,...contextDisambiguation,REGISTER_LIMITS,analyzeGrammarRegister,SYNTAX_LIMITS,analyzeCompoundSyntax,SEMANTIC_LIMITS,analyzeSemanticScope,analyzePredicateHypotheses,analyzeDiscourseContext,analyzeDiscourseVariants});
+const integrated=require("./integrated-learning.cjs").createIntegratedLearning(passage.buildPassagePacket,course.courseMapping,VERSION);
+module.exports=Object.freeze({...integrated,VERSION,SCHEMA_VERSION,MAX_UTF16,analyze,listLexemes,...rich,...course,...reader,...subtitles,...gamePack,...handoff,...publicGrammar,...dialogue,...consumer,...session,...editorial,...passage,...corpus,editorialCoverageMapping,mapEditorialCoverage,...editorialContext,...contextDisambiguation,REGISTER_LIMITS,analyzeGrammarRegister,SYNTAX_LIMITS,analyzeCompoundSyntax,SEMANTIC_LIMITS,analyzeSemanticScope,analyzePredicateHypotheses,analyzeDiscourseContext,analyzeDiscourseVariants});

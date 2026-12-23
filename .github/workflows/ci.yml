@@ -414,6 +414,16 @@ jobs:
       - run: python test/check-discourse-schema.py
       - run: python test/build-variants-schema.py --check
       - run: python test/check-variants-schema.py
+      - run: python test/build-integrated-schemas.py --check
+      - run: python test/check-integrated-schemas.py
+      - uses: actions/checkout@v4
+        with:
+          repository: Worldsleaks/KotobaBridge
+          ref: 270ff4ca48c47440dce1752d112b4835a5d6d4a0
+          path: .integrated-baseline
+          persist-credentials: false
+      - run: test "$(git -C .integrated-baseline rev-parse HEAD)" = 270ff4ca48c47440dce1752d112b4835a5d6d4a0
+      - run: node test/integrated-parity.cjs .integrated-baseline
   spanish-dictionary-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

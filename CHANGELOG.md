@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0 — 2026-12-23
+
+- Integrated learning packet and private confirmed reading context with 29 mapped concepts. 91 authored whole clauses and existing reviewed variant/lexical candidates; separate focus and possible-exposure sets, exact source/version digest, stale/conflicting confirmation rejection; CJS/ESM/TypeScript/CLI and three schemas. 455 negative clause mutations and 256 legacy differential passages.
+
 ## 0.26.1 — 2026-12-23
 
 - Reject ignored opening punctuation; break comparisons across skipped turns and missing cross-turn stops. 6,200 negative single-form mutations, 12 composite boundary controls and 256 exact differential passages. Preserve v1 wire shape.

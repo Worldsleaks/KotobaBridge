@@ -2,7 +2,7 @@
 const a=require('node:assert/strict'),path=require('node:path'),kb=require('../src/bridge.cjs');
 if(process.argv.length!==3)throw Error('Usage: node test/consumer-parity.cjs KB-0.11.1-or-0.12.0-or-0.12.1-or-0.13.0');
 const old=require(path.resolve(process.argv[2],'src','bridge.cjs')),scrub=({engineVersion,...rest})=>rest;
-a.ok(['0.11.1','0.12.0','0.12.1','0.13.0','0.13.1','0.14.0','0.14.1','0.15.0','0.15.1'].includes(old.VERSION));a.equal(kb.VERSION,'0.26.1');
+a.ok(['0.11.1','0.12.0','0.12.1','0.13.0','0.13.1','0.14.0','0.14.1','0.15.0','0.15.1'].includes(old.VERSION));a.equal(kb.VERSION,'0.27.0');
 const phrases=['学生です','駅はどこですか','駅はあそこです','本を読んでください','学校に行きます','本を読んで','はい','いいえ','大きいです','よかったです','ありがとう','𠮷'];
 const separators=['。','、','から、','が、','。そして、','！？','。？','\n'];let count=0;
 for(const left of phrases)for(const right of phrases)for(const sep of separators){
